@@ -437,10 +437,10 @@ macro-seal — for the citation fix + optional framing) · `nostril_pattern.dart
 | Priority | Status | Item |
 |----------|--------|------|
 | 🔴 | ⬜ | End-to-end feature integration testing (all layers together) |
-| 🟡 | ⬜ | Performance optimization (startup time, animation smoothness) |
-| 🔴 | ⬜ | Comprehensive smoke test plan for v2.0.0 (all features) |
+| 🟡 | ✅ #315 | Performance optimization (startup time, animation smoothness) (`performance-pass`) |
+| 🔴 | ✅ #322 | Comprehensive smoke test plan for v2.0.0 (all features) (`smoke-plan-v2.0.0`; owner run pending) |
 | 🟡 | ✅ | User Guide refresh — light content refresh covering all v2.0 features (`user-guide-refresh`) |
-| 🟢 | ⬜ | Wire Sprint 26 deferred widgets (WhatsNew startup, PresetSelector, StreakCelebration, isPinned star) |
+| 🟢 | ✅ #312 | Wire Sprint 26 deferred widgets (WhatsNew startup, PresetSelector, StreakCelebration, isPinned star) |
 
 ---
 
