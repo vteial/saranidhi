@@ -7,7 +7,7 @@
 | **Current Health** | 🟢 On Track |
 | **Dev Environment** | 💻 Local |
 | **Owner / Lead** | Eialarasu |
-| **Last Updated** | 2026-10-25 |
+| **Last Updated** | 2026-12-03 |
 
 ---
 
@@ -22,7 +22,7 @@ A local-first, zero-backend Flutter app for daily spiritual guidance — Sara Ka
 - **~48 sprints · 299 merged PRs · ~162 engineering hours.**
 
 ### 3. Current Focus & Next Milestone
-- **v2.0.0 release readiness** — the next milestone. Five backlog items on the critical path: E2E feature-integration testing, a comprehensive v2.0 smoke-test plan, User Guide refresh, performance pass, and wiring the Sprint-26 deferred widgets. None depend on the open per-yama sequence question.
+- **v2.0.0 release readiness** — the next milestone. Shipped since Oct 25: Sprint-26 widgets wired (#312), performance pass (#315), l10n polish (#317), User Guide refresh (#319), v2.0.0 smoke plan (#322). Remaining on the critical path: E2E feature-integration testing, then the owner-run smoke plan and the v2.0.0 release branch.
 - **One open doctrinal gate (non-blocking): CONF-PP-007** — the per-yama bird-state *sequence* lineage decision. Firewalled from the shipped scoring/day-block layer; awaits a pre-Pulippani primary-source grid **or** an owner ruling to adopt Align27/Drik as canonical. Owner may research in parallel; it blocks nothing toward 2.0.
 - Standing quality-gate candidates: AST/architecture-boundary fitness tests; `verify-bundle` deploy check; exhaustive 27-nakshatra / 24-hora / 5×5 bird-state coverage (deferred from `TSK-golden-02` §4).
 
@@ -34,4 +34,4 @@ A local-first, zero-backend Flutter app for daily spiritual guidance — Sara Ka
 - 2-tier CI: `flutter analyze --fatal-infos` (zero issues) + `flutter test` (green except the 4 known CloudKit macOS failures) + `flutter build web`; coverage **≥ 19%**; web integration gate (`flutter drive`) blocking.
 - Every merge human-gated (`/review-pr`); Operator (Kiro) never merges/tags; prod + staging in sync on v1.13.0-web. *(This session's #296–#309 were spec/test/docs-class — no pubspec bump; next bump is the v2.0 release branch.)*
 
-<!-- Canonical path: ~/dev-home/personal/saranidhi/STATUS.md · cetana 35-line schema · consumed by the personal cetana-labs portfolio dashboard (PRJ-001 row) · updated at /sprint-update + /release-update · Last verified: 2026-10-25 (v1.13.0-web; Accuracy & Validation epic resolved, #296–#309) -->
+<!-- Canonical path: ~/dev-home/personal/saranidhi/STATUS.md · cetana 35-line schema · consumed by the personal cetana-labs portfolio dashboard (PRJ-001 row) · updated at /sprint-update + /release-update · Last verified: 2026-12-03 (v1.13.0-web; Accuracy & Validation epic resolved, #296–#309) -->

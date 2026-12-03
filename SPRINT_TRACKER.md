@@ -44,12 +44,12 @@ Owner: **Eialarasu (@vteial)** for all sprints (solo, AI-assisted via Kiro).
 | — | Golden-Fixture Correctness Gate (`TSK-golden-01`) | *internal* | ✅ Done (PR #280) |
 | — | Golden-Fixture Gate Hardening — independent-truth + branch coverage (`TSK-golden-02`) | *internal* | ✅ Done (PR #290) |
 | — | Practice Sync Auto-on-Open Fast-Follow (`practice-sync-auto-on-open`) | *fast-follow / unreleased* | ✅ Done (PR #294) |
-| — | Saranidhi Diagnostic Dump (`diagnostic-dump`) | *internal / accuracy calibration* | 👀 In Review |
-| — | Pakshi Scoring Corpus Alignment (`pakshi-scoring-corpus-alignment`) | *correctness-critical / CONF-PP-007* | 👀 In Review |
-| — | Wire Sprint-26 Deferred Widgets (`deferred-widgets-wiring`) | *v2.0 freeze deliverable* | 👀 In Review |
-| — | Performance Pass — Startup & Animations (`performance-pass`) | *v2.0 release polish* | 👀 In Review |
-| — | Localization Polish Sweep (`l10n-polish-sweep`) | *v2.0 polish* | 👀 In Review |
-| — | User Guide Light Refresh (`user-guide-refresh`) | *v2.0 user-facing content* | 👀 In Review |
+| — | Saranidhi Diagnostic Dump (`diagnostic-dump`) | *internal / accuracy calibration* | ✅ Done (PR #298) |
+| — | Pakshi Scoring Corpus Alignment (`pakshi-scoring-corpus-alignment`) | *correctness-critical / CONF-PP-007* | ✅ Done (PR #304) |
+| — | Wire Sprint-26 Deferred Widgets (`deferred-widgets-wiring`) | *v2.0 freeze deliverable* | ✅ Done (PR #312) |
+| — | Performance Pass — Startup & Animations (`performance-pass`) | *v2.0 release polish* | ✅ Done (PR #315) |
+| — | Localization Polish Sweep (`l10n-polish-sweep`) | *v2.0 polish* | ✅ Done (PR #317) |
+| — | User Guide Light Refresh (`user-guide-refresh`) | *v2.0 user-facing content* | ✅ Done (PR #319) |
 | 48+ | Native "Now" surface (next — owner-chosen), Accuracy Calibration, v2.0 polish, App Store | *see [backlog](BACKLOG.md)* | ⬜ |
 
 > **Current state:** **v1.12.1-web is now live in production (2026-09-15)** — Sprint 45, the
