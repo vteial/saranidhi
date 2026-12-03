@@ -387,14 +387,14 @@ macro-seal — for the citation fix + optional framing) · `nostril_pattern.dart
 |----------|--------|------|
 | 📋 | → S37 | **CONF-PP-001/002 + re-migration + 003/004/005** — birth-bird engine correction. **Scheduled as Sprint 37 (v1.7.0)** — see [sprint-tracker](SPRINT_TRACKER.md) + [dossier](sprints/sprint-37-birth-bird/README.md). Implemented in the coding setup; Kiro Web reviews. |
 | 🟡 | ⬜ | **CONF-PP-006 fix** (deferred past Sprint 37) — `_subYamaDuration` supports both models: default equal 28.8-min (workshop), classical weighted (48/36/30/18/12) as a user-selectable option + settings toggle. *Owner-confirmed; a new user option, not a correction.* |
-| 🔴 | ⬜ | Collect 7 consecutive days of Align27 Pancha Pakshi states (all 10 yamas, times, moon phase) for Owl/Pushya *(owner's corrected bird per CONF-PP-001/002)* *[owner task]* |
-| 🔴 | ⬜ | Collect the same 7 days from a Tamil Panchangam (drikpanchang.com or physical calendar) *[owner task]* |
-| 🟡 | ⬜ | Saranidhi diagnostic dump — generate matching 7-day output (bird states, sunrise/sunset, lunar phase, weekday) |
-| 🟡 | ⬜ | Three-way comparison matrix — Saranidhi vs Align27 vs Panchangam; identify divergence points |
-| 🟡 | ⬜ | Root-cause diagnosis — lookup tables / lunar-phase calc / weekday convention / phase-swap timing |
-| 🔴 | ⬜ | Calibration fix based on diagnosis |
-| 🟡 | ⬜ | Re-run the 7-day comparison; confirm match with the most authentic source |
-| 🟢 | ⬜ | Document findings in `docs/research/accuracy-calibration.md` |
+| 🔴 | ✅ #299 | Collect 7 consecutive days of Align27 Pancha Pakshi states (all 10 yamas, times, moon phase) for Owl/Pushya *(owner's corrected bird per CONF-PP-001/002)* *[owner task]* |
+| 🔴 | ✅ #309 | Collect the same 7 days from a Tamil Panchangam (drikpanchang.com or physical calendar) *[owner task]* *(Drik Panchang used)* |
+| 🟡 | ✅ #298/#300 | Saranidhi diagnostic dump — generate matching 7-day output (bird states, sunrise/sunset, lunar phase, weekday) |
+| 🟡 | ✅ #300/#309 | Three-way comparison matrix — Saranidhi vs Align27 vs Panchangam; identify divergence points |
+| 🟡 | ✅ → CONF-PP-007 | Root-cause diagnosis — lookup tables / lunar-phase calc / weekday convention / phase-swap timing |
+| 🔴 | 🔄 #304/#306 | Calibration fix based on diagnosis *(scoring + day-blocks shipped; per-yama sequence gated on CONF-PP-007)* |
+| 🟡 | 🔄 #309 | Re-run the 7-day comparison; confirm match with the most authentic source *(re-run done; day-blocks 14/14 vs primary source; cross-engine 24.3%)* |
+| 🟢 | ✅ #309 | Document findings in `docs/research/accuracy-calibration.md` *(shipped as `accuracy-calibration-owl.md`)* |
 | 🟡 | ⬜ | Validate the dual-table birth-bird derivation against a labeled 7-day dataset. |
 
 ---
