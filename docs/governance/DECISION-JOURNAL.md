@@ -205,3 +205,9 @@ project and spends attention on product, not on re-learning process per repo.
 - **Decision:** add a production guard hook, launched with an absolute `--hooksDir` and confirmed by a failing run. Owner decision. _(Contributor: Eialarasu)_
 
 > **Session meta.** Not possible as asked, and recorded instead: extra palettes (new Tamil), automatic carry-over of practice data to the private site (browser storage is per site address; export/import or sync move it), an OAuth redirect URI (not used). The GitHub settings (MH-012 C) are the owner's to change.
+
+### D8 — PocketBase version for the private instance (added 2026-12-22, after Entry 005 was written)
+- **Trigger:** the Operator found that `~/prod-home/_shared/bin/pocketbase` is v0.40.6 while Fly runs v0.22.21, and Saranidhi's migrations use the v0.22 `Dao` API that v0.23 removed. The app's Dart SDK (0.25.3) already targets v0.23+.
+- **Options:** pin v0.22.21 for Saranidhi only; upgrade Saranidhi to v0.40 first; separate v0.40 migrations for the private instance only.
+- **Decision:** upgrade Saranidhi to v0.40 first, as its own Spec-tier unit before the private deploy. Owner decision. _(Contributor: Eialarasu)_
+- **Outcome:** Spec `pocketbase-v040-upgrade` (`TSK-pbupgrade-01`).

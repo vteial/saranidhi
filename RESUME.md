@@ -112,6 +112,10 @@ Unshipped `[Unreleased]` CHANGELOG entries go into the v2.0.0 notes.
     and `launchctl` command.
   - Repo hygiene (MH-012 C): GitHub settings are the owner's to change.
   - After the deploy: a note to the home-hub chat for Saranidhi's card (MH-012 D).
+  - **PocketBase upgrade first (owner decision 2026-12-22):** the shared binary is v0.40.6 and Fly runs
+    v0.22.21, whose migrations use the removed `Dao` API. Spec `pocketbase-v040-upgrade`
+    (`TSK-pbupgrade-01`) upgrades Saranidhi to v0.40.6; `TSK-private-01` then uses the shared binary.
+    The Fly upgrade is run by the owner from the hosting runbook.
 - **`validate-docs` is a scripted gate** (`scripts/validate_docs.py` + `scripts/validate-docs.config.json`):
   checks relative links, anchors, freshness stamps and deprecated command names; wired into
   `just validate-docs`, `scripts/validate-local.sh` and `.github/workflows/docs-check.yml` (`TSK-docsgate-01`).
