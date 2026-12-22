@@ -12,8 +12,8 @@ inclusion: always
 > **Vocabulary note (cetana-labs family, adopted 2026-10-03 — see
 > [`docs/process/PROCESS_MIGRATION.md`](../../docs/process/PROCESS_MIGRATION.md)).**
 > Roles are **Operator** (Kiro) · **Executor** (Antigravity) · **Human** (owner).
-> Lifecycle commands are `/plan-start · /plan-done · /sprint-start · /spec-run ·
-> /verification-done · /review-pr · /sprint-done · /sprint-update · /release-*`.
+> Lifecycle commands are `/plan-start · /plan-done · /spec-run · /verification-done ·
+> /review-pr · /release-*` (`/sprint-start`, `/sprint-done`, `/sprint-update` retired 2026-12-22).
 > This is firm-wide so one process carries across every project.
 
 ## 1. Authority — the single most important rule
@@ -124,8 +124,11 @@ migration) is still a **sprint deliverable** when it touches the governance/engi
 ## 5. Protocols (cetana-labs family vocabulary — the `{phase|domain}-{action}` convention)
 
 **Lifecycle (per unit of work):** `/plan-start` · `/plan-done` (merges the Spec,
-merge-first; Spec tier only) · `/sprint-start` · `/spec-run <id>` or a brief (Executor) ·
-`/verification-done` (Executor, Spec tier) · `/review-pr <PR>` (gate) · `/sprint-done`.
+merge-first; Spec tier only) · `/spec-run <id>` or a brief (Executor) ·
+`/verification-done` (Executor, Spec tier) · `/review-pr <PR>` (gate) · owner merge.
+**Sprints retired (owner decision 2026-12-22): the release is the container.** The plan for the
+next release is a table in `RESUME.md`; each unit is one row in `SPRINT_TRACKER.md`. `/sprint-start`
+and `/sprint-done` are retired; completed sprints 0 to 47 stay as history.
 **Close-out rides the build PR (owner decision 2026-12-22):** the build PR itself carries the
 `CHANGELOG.md [Unreleased]` entry, the `SPRINT_TRACKER.md` row set to ✅ Done (this PR), the
 `BACKLOG.md` row closed, and any user-guide, smoke-scenario, architecture or testing-plan edit the

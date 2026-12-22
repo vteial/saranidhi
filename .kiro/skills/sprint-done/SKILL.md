@@ -1,11 +1,23 @@
 ---
 name: sprint-done
 description: >-
-  Closes out an active sprint in Saranidhi (PRJ-001), the Record phase on the Operator surface
-  (Kiro Web). Archives completed tasks in root SPRINT_TRACKER.md, moves [Unreleased] CHANGELOG items,
-  synchronizes STATUS.md wins + focus, and opens the closeout as an owner-merged docs PR. Pairs with
-  /sprint-start. Use when the user runs /sprint-done or asks to wrap up the sprint.
+  RETIRED 2026-12-22 for Saranidhi (PRJ-001): sprints are retired and the release is the
+  container. Use only to explain the retirement when the user runs /sprint-done.
 ---
+
+# Skill: /sprint-done — RETIRED (2026-12-22)
+
+Owner decision 2026-12-22 (process re-validation, decision 4): **sprints are retired; the release
+is the container.** The plan for the next release is the table in `RESUME.md`; each unit of work
+is one row in `SPRINT_TRACKER.md` and closes inside its own build PR. Completed sprints 0 to 47 stay
+as history.
+
+If invoked: say it is retired. Per-unit close-out rides the build PR; leftovers go into the batched tidy.
+
+The text below is the pre-retirement procedure, kept for reference only.
+
+---
+
 
 # Skill: Sprint Closeout (`/sprint-done`)
 

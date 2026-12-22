@@ -6,8 +6,9 @@
 
 > **Vocabulary (cetana-labs family, adopted 2026-10-03).** Roles are **Operator** (Kiro) ·
 > **Executor** (Antigravity) · **Human** (owner). Lifecycle commands:
-> `/plan-start · /plan-done · /sprint-start · /spec-run · /verification-done · /review-pr ·
-> /sprint-done · /sprint-update · /release-start|finish|update`, with **merge-first** Specs
+> `/plan-start · /plan-done · /spec-run · /verification-done · /review-pr ·
+> /release-start|finish|update` (`/sprint-start`, `/sprint-done`, `/sprint-update` retired
+> 2026-12-22; the release is the container), with **merge-first** Specs
 > (`.kiro/specs/<id>/`) and **phase-aware state guards**. Deprecated: `/plan`,
 > `/sprint-finish`, `/delegate`. Full map + rationale:
 > [`PROCESS_MIGRATION.md`](PROCESS_MIGRATION.md).
@@ -30,25 +31,28 @@
 
 ---
 
-## Sprint Development Flow
+## Unit Development Flow (sprints retired 2026-12-22; the release is the container)
 
 ```
 main ──────────────────────────────────────────────►
        \                          /
-        ├── sprint/sprintX-topic ┤  ← PR reviewed → merge
+        ├── sprint/<spec-id> or fix/<topic> ┤  ← PR reviewed → merge
 ```
 
-### Per Sprint
+The plan for the next release is a table in `RESUME.md`. Each unit of work is one row there and one
+row in `SPRINT_TRACKER.md`. The `sprint/` branch prefix stays because it drives the Vercel preview.
 
-1. **Branch:** `sprint/sprintX-topic` from `main` *(code branch — gets a Vercel preview)*
-2. **Develop:** Implement all sprint tasks
+### Per Unit
+
+1. **Branch:** `sprint/<spec-id>` (Spec tier) or `fix/<topic>` from `main` *(code branch — gets a Vercel preview)*
+2. **Develop:** Implement the unit's deliverables
 3. **Validate locally:**
    - `dart analyze` — zero issues
    - `flutter test` — all pass
    - `flutter build web` — compiles
-4. **Push & PR:** One PR per sprint targeting `main`
+4. **Push & PR:** One PR per unit targeting `main`
 5. **Vercel Preview:** Verify UI visually on the preview URL (auto-generated for each PR)
-6. **CI gates:** Analyze + Test + Coverage (≥19% feature sprints) + Build Web + Integration Tests
+6. **CI gates:** Analyze + Test + Coverage (≥19%) + Build Web + Integration Tests
 7. **Review:** Owner verifies on Vercel preview + reviews PR on GitHub
 8. **Merge:** Owner merges after visual QA + CI passes
 9. **Vercel deploys:** `main` auto-deploys to [saranidhi.vercel.app](https://saranidhi.vercel.app/)
@@ -75,14 +79,14 @@ main ─────────────────────────
 
 **Why:** Card styling, alignment, empty space issues only surface when a human looks at the app.
 
-**Rule:** Before issuing `/sprint-done`:
+**Rule:** Before the owner merges a UI change:
 - [ ] User checks Vercel preview on narrow screen (mobile viewport)
 - [ ] User checks Vercel preview on wide screen (tablet/desktop)
 - [ ] User opens any new bottom sheets/dialogs/modals
 - [ ] User switches to Tamil and repeats all above
 - [ ] New cards visually match the weight/style of existing cards
 
-**Process:** Issues found → fixes go into the SAME PR branch (not a separate hotfix). Only issue `/sprint-done` after preview testing passes.
+**Process:** Issues found → fixes go into the SAME PR branch (not a separate hotfix). Merge only after preview testing passes.
 
 ### 3. l10n Completeness Check
 
@@ -138,17 +142,9 @@ Opens a per-feature planning session within a sprint (brainstorm, scope, author 
 3. Open a **docs PR merging the Spec to `main`**. Owner merges → state `READY_TO_BUILD`.
    This is the first Human gate; it makes `/spec-run` a clean one-liner.
 
-### `/sprint-start`
+### `/sprint-start` — retired (2026-12-22)
 
-Opens the sprint **container** (holds many plans).
-
-1. Create feature branch from `main` (`sprint/sprintN-<topic>`).
-2. Flip root `SPRINT_TRACKER.md` → "🚧 In Progress".
-
-> **Two handoff tiers (owner decision 2026-12-22).** `/plan-done` and `/spec-run` below are the
-> **Spec tier**. Brief-tier units skip the Spec PR: the Operator writes an Executor brief in chat
-> (`docs/process/brief-template.md` §2b) and the Executor opens one build PR. Routing rules:
-> `collaboration-guardrails.md` §3.
+The release is the container. Add the unit to the release plan table in `RESUME.md` instead.
 
 ### `/spec-run <id>` *(Executor — Antigravity, on the owner's Mac)*
 
@@ -201,9 +197,9 @@ Journal entry, a link fix) go into **one docs-only tidy PR**, not one PR per mer
   the owner merges it like any PR. While a tidy PR is open, add further leftovers to it.
 - Never delete a merged branch before reading its PR live as `MERGED`.
 
-### `/sprint-done`
+### `/sprint-done` — retired (2026-12-22)
 
-Closes the sprint **container** only (archive the sprint block, seed the next). No per-unit work.
+There is no sprint container to close. Close-out rides the build PR; leftovers go into the batched tidy.
 
 ### `/sprint-update` — retired (2026-12-22)
 

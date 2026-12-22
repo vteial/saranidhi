@@ -15,13 +15,14 @@ prep the backlog, and (for correctness-critical work) author a **Kiro Spec** at
 `.kiro/specs/<id>/`. Runs on the **Operator** surface (Kiro Web) and produces **no code** —
 its output is a plan that `/plan-done` later merges to `main`.
 
-### Granularity — nested under the sprint
+### Granularity — nested under the release (sprints retired 2026-12-22)
 ```
-/sprint-start  ── opens the SPRINT container          [once per sprint]
-   └── /plan-start …/plan-done   ── a PLANNING session, per feature   [many per sprint]
+release plan table in RESUME.md  ── the container for the next release
+   └── /plan-start …/plan-done   ── a PLANNING session, per Spec-tier unit
           └── output: a MERGED Spec (.kiro/specs/<id>/)
-                 └── /spec-run <id>  →  /verification-done  →  /review-pr  →  /sprint-done
+                 └── /spec-run <id>  →  /verification-done  →  /review-pr  →  owner merge (close-out in the build PR)
 ```
+Brief-tier units skip `/plan-done`: the Operator writes the brief in chat.
 
 ## Trigger Patterns
 - `/plan-start [topic]`
@@ -30,7 +31,7 @@ its output is a plan that `/plan-done` later merges to `main`.
 ## Steps
 ### 1. State guard (phase-aware)
 - **Already PLANNING (redundant) ⇒ skip + continue:** fold the new topic in; don't re-open.
-- **No active sprint (missing prerequisite) ⇒ ALERT (soft):** steer to `/sprint-start` first, or confirm unscoped planning.
+- **Unit not in the release plan table (`RESUME.md`) ⇒ ALERT (soft):** add it to the table, or confirm unscoped planning.
 - **Mid-build / in-review ⇒ ALERT:** confirm the context-switch, then proceed.
 
 ### 2. Frame the planning session
@@ -47,5 +48,5 @@ its output is a plan that `/plan-done` later merges to `main`.
 ## Rules
 - **Operator / Kiro Web only** — no code, no branch, no build. Stateful execution is `/spec-run` (Executor).
 - **Optional/implicit** — never block a free-form brainstorm waiting for the command.
-- **Nested under a sprint** — steer to `/sprint-start` if none is active.
+- **Nested under the release** — the unit appears in the release plan table in `RESUME.md`.
 - **State-guard:** redundant ⇒ skip+continue; missing prerequisite ⇒ alert.

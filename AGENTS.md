@@ -54,8 +54,9 @@
 ## Process
 
 - **Lifecycle per unit:** `/plan-start`, `/plan-done` (merges the Spec to `main` first),
-  `/sprint-start`, `/spec-run <id>`, `/verification-done`, `/review-pr <PR>`, `/sprint-done`
-  (`/sprint-update` retired 2026-12-22). **Release:** `/release-start`, `/release-finish`, `/release-update`.
+  `/spec-run <id>`, `/verification-done`, `/review-pr <PR>`, owner merge. Sprints are retired
+  (owner decision 2026-12-22): the release is the container, planned in a table in `RESUME.md`;
+  `/sprint-start`, `/sprint-done` and `/sprint-update` are retired. **Release:** `/release-start`, `/release-finish`, `/release-update`.
   Deprecated names (`/plan`, `/sprint-finish`, `/delegate`, `/start-sprint`, `/finish-sprint`,
   `/project-update`, `/release-complete`) map in `docs/process/PROCESS_MIGRATION.md` §4.
 - **Two handoff tiers (owner decision 2026-12-22; `collaboration-guardrails.md` §3):**

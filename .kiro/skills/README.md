@@ -17,11 +17,11 @@ contract for one slash command. Vocabulary + roles are defined in
 | `plan-start` | Kiro Web | Operator — open brainstorm/Scope |
 | `plan-done` | Kiro Web | Operator — finalize + **merge** the Spec (merge-first) |
 | `brainstorm-save` | Kiro Web | Operator — curate session decisions → Decision Journal (prompted at `/plan-done`) |
-| `sprint-start` | Kiro Web | Operator — open the sprint container |
+| `sprint-start` | Kiro Web | **Retired 2026-12-22** — the release is the container (plan table in `RESUME.md`) |
 | `spec-run` | Antigravity | Executor — build, open PR, STOP |
 | `verification-done` | Antigravity | Executor — record human verify, STOP |
 | `review-pr` | Kiro Web | Operator gate (owner merges) |
-| `sprint-done` | Kiro Web | Operator — close the sprint container |
+| `sprint-done` | Kiro Web | **Retired 2026-12-22** — close-out rides the build PR |
 | `sprint-update` | Kiro Web | **Retired 2026-12-22** — close-out rides the build PR; STATUS.md at `/release-update` |
 
 ## Environment / ops DX (mirror the `just` recipes)

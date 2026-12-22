@@ -54,6 +54,15 @@
 | #338 | QA-Verify prompt moved to Operator / Executor roles |
 | #339 | Wave 3: `../saranidhi-bkp` moved to the macOS Trash (nothing unique); this RESUME refresh |
 
+## v2.0.0 plan (the release is the container; one row per unit)
+
+| Unit | Tier | Status |
+| :-- | :-- | :-- |
+| End-to-end feature-integration testing (all layers together) | to route (Spec if it adds integration tests that gate CI; Brief otherwise) | ⬜ not started |
+| `/release-start` v2.0.0: pubspec bump, release dossier (notes, docs-audit, qa-verify prompt) | release | ⬜ |
+| Owner smoke run on the release PR preview | owner | ⬜ |
+| `/release-finish`, owner tag `v2.0.0-web`, `/release-update` | release | ⬜ |
+
 ## Path to v2.0.0
 
 1. **End-to-end feature-integration testing** (all layers together). Not started. Backlog row
@@ -86,7 +95,7 @@ Unshipped `[Unreleased]` CHANGELOG entries go into the v2.0.0 notes.
   2. **Adopted:** close-out rides the build PR; `/sprint-update` retired; `STATUS.md` at `/release-update`;
      valuation and evaluation reports retired and frozen.
   3. **Adopted:** batched tidy (one docs PR per session or every 2 to 3 merges).
-  4. Pending: drop `/sprint-start`.
+  4. **Adopted:** sprints retired; the release is the container (plan table below).
   5. Pending: release freeze.
 - **`validate-docs` is a scripted gate** (`scripts/validate_docs.py` + `scripts/validate-docs.config.json`):
   checks relative links, anchors, freshness stamps and deprecated command names; wired into

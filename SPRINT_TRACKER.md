@@ -18,6 +18,10 @@ live here; **candidate / future** work lives in the
 
 Owner: **Eialarasu (@vteial)** for all sprints (solo, AI-assisted via Kiro).
 
+> **Sprints retired 2026-12-22 (owner decision): the release is the container.** Sprints 0 to 47 are
+> history. From Sprint 47 on, each unit is one row marked `—`, closed in its own build PR; the plan for
+> the next release is the table in `RESUME.md`.
+
 | Sprint | Theme | Release | Status |
 | :-- | :-- | :-- | :--: |
 | 0 | Pre-Development & Project Init | — | ✅ |
