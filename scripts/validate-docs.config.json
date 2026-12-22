@@ -1,0 +1,74 @@
+{
+  "frozen": [
+    "docs/process/sprints/**",
+    "docs/testing/releases/**"
+  ],
+  "link_exempt": [
+    "docs/process/templates/**"
+  ],
+  "stamp_exempt": [
+    "docs/research/**",
+    "docs/process/templates/**"
+  ],
+  "durable_root": [
+    "README.md",
+    "CONTRIBUTING.md",
+    "AGENTS.md",
+    "RESUME.md",
+    "STATUS.md",
+    "SPRINT_TRACKER.md",
+    "BACKLOG.md",
+    "AI_COLLABORATION_FRAMEWORK.md",
+    "ANTIGRAVITY_ONBOARDING.md"
+  ],
+  "durable_globs": [
+    "docs/**/*.md"
+  ],
+  "prod_tag_regex": "^v(\\d+)\\.(\\d+)\\.(\\d+)-web$",
+  "deprecated_names": [
+    "/start-sprint",
+    "/finish-sprint",
+    "/delegate",
+    "/sprint-finish",
+    "/project-update",
+    "/release-complete"
+  ],
+  "deprecated_allow": [
+    {
+      "path": "CHANGELOG.md",
+      "reason": "historical release and sprint records keep original command names"
+    },
+    {
+      "path": "SPRINT_TRACKER.md",
+      "reason": "completed sprint checklists keep original command names"
+    },
+    {
+      "path": "docs/process/PROCESS_MIGRATION.md",
+      "reason": "command-name migration mapping table"
+    },
+    {
+      "path": "docs/governance/DECISION-JOURNAL.md",
+      "reason": "historical decision entries keep original command names"
+    },
+    {
+      "path": "docs/process/docs-cleanup-plan.md",
+      "reason": "plan references deprecated names being cleaned up"
+    },
+    {
+      "path": "docs/process/dev-workflow.md",
+      "reason": "mapping note documenting deprecated lifecycle names"
+    },
+    {
+      "path": ".kiro/steering/*.md",
+      "reason": "steering mapping notes documenting deprecated lifecycle names"
+    },
+    {
+      "path": "AGENTS.md",
+      "reason": "mapping note pointing to PROCESS_MIGRATION.md"
+    },
+    {
+      "path": ".kiro/specs/validate-docs-gate/requirements.md",
+      "reason": "spec defining the deprecated-name check lists the names"
+    }
+  ]
+}

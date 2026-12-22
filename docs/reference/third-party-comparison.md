@@ -2,6 +2,8 @@
 
 # Saranidhi — Third-Party Comparison & Sources
 
+> **Reviewed:** v1.13.0-web
+>
 > Internal reference documenting bird state mapping differences between
 > Saranidhi, Align27, and traditional Tamil Panchapakshi texts.
 

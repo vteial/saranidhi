@@ -2,6 +2,8 @@
 
 # Saranidhi — Offline Functionality Verification (Sprint 10)
 
+> **Reviewed:** v1.13.0-web
+
 ## Architecture: Zero Network Dependency
 
 Saranidhi is designed as a **local-first, offline-capable** application. All core features work without network connectivity.

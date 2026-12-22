@@ -8,7 +8,7 @@
 #   just stop-local   # free the dev-server port
 #   just status-local # is the dev server up?
 #   just status-staging  # probe the staging + prod Vercel URLs
-#   just validate-docs   # docs freshness / link audit
+#   just validate-docs   # scripted docs gate (--strict for release-update)
 #
 # Family vocabulary shared across the owner's repos (cetana-labs). Same verbs
 # everywhere; bodies are stack-specific. Saranidhi is LOCAL-FIRST — no backing
@@ -75,8 +75,6 @@ status-staging:
         if [ "$code" = "200" ]; then echo "  ✅ $u → $code ($t)"; else echo "  ❌ $u → $code"; fi; \
         done
 
-# Docs freshness / link audit (the docs-audit gate — placeholder until scripted).
-validate-docs:
-    @echo "docs audit: check every durable doc's '> Reviewed:' stamp vs current prod,"
-    @echo "and that internal links resolve. (Scripted gate is a follow-up — tracked in BACKLOG.)"
-    @grep -rL "> \*\*Reviewed:\*\*" docs --include="*.md" 2>/dev/null | sed 's/^/  · no Reviewed stamp: /' || true
+# Docs freshness, link, anchor and deprecated-name gate (pass --strict to promote stale stamps).
+validate-docs *args:
+    python3 scripts/validate_docs.py {{args}}

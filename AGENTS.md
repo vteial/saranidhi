@@ -105,8 +105,8 @@ The six standard verbs are fixed by the firm-wide spine; these are the Flutter b
 | `just status-local` | is the dev server up |
 | `just validate-local` | `flutter analyze --fatal-infos`, `flutter test --coverage` (at least 19%), `flutter build web` |
 
-Extras: `just status-staging` (probe Vercel staging and prod), `just validate-docs` (currently a
-placeholder that only prints guidance; the scripted gate is a pending Spec).
+Extras: `just status-staging` (probe Vercel staging and prod), `just validate-docs` (scripted gate:
+links, anchors, freshness stamps, deprecated command names; `--strict` for `/release-update`).
 
 ## Invariants
 

@@ -2,6 +2,8 @@
 
 # Saranidhi — App Store & Play Store Listing
 
+> **Reviewed:** v1.13.0-web
+
 ## App Identity
 
 | Field | Value |
