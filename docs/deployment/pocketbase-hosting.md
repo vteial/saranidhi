@@ -163,28 +163,39 @@ PocketBase v0.40 automatically upgrades an existing v0.22 `pb_data/data.db` on f
 new migration `tool/dev/pb_migrations/1797947000_practice_sync_v040.js` is idempotent: when
 `sessions` and `journal` already exist, it leaves them untouched.
 
-#### Step 1 — Take and verify a Fly `pb_data` backup (mandatory before deploy)
+#### Step 1 — Take and verify backups (mandatory before deploy)
 ```bash
-# Ensure the machine is awake so SSH/SFTP works (auto_stop_machines may have stopped it).
+# Ensure the machine is awake (auto_stop_machines may have stopped it).
 curl -fsS https://saranidhi-pb.fly.dev/api/health
 
-# Snapshot the Fly volume for quick infrastructure visibility.
-fly volumes snapshots create pb_data --app saranidhi-pb
-
-# Copy pb_data off the volume to a private folder OUTSIDE the repo (never commit user data).
+# 1a. Primary backup: PocketBase's own consistent SQLite backup (WAL-safe).
+#     Admin UI: open https://saranidhi-pb.fly.dev/_/ -> Settings -> Backups ->
+#     "Initialize new backup" -> download the generated .zip to
+#     ~/saranidhi-pb-backups/pre-v040/ (outside the repo; never commit user data).
+#
+#     Or via REST with a superuser token (v0.22 admin auth):
 mkdir -p ~/saranidhi-pb-backups/pre-v040
-fly sftp get /pb/pb_data/data.db ~/saranidhi-pb-backups/pre-v040/data.db --app saranidhi-pb
+#     POST /api/backups                (Authorization: <superuser token>)
+#     GET  /api/backups/{backupKey}    (save zip to ~/saranidhi-pb-backups/pre-v040/)
 
-# Verify the backup opens cleanly with SQLite.
-sqlite3 ~/saranidhi-pb-backups/pre-v040/data.db "PRAGMA integrity_check; SELECT name FROM _collections ORDER BY name;"
+# 1b. Second copy: Fly volume snapshot (for fast restore-based rollback in Step 5).
+fly volumes snapshots create pb_data --app saranidhi-pb
+fly volumes snapshots list pb_data --app saranidhi-pb   # record the snapshot ID
 ```
-Expect `ok` and the collection names (`_superusers` or `users`, `sessions`, `journal`). Keep the
-backup file name and timestamp for `RESUME.md`.
-
-#### Step 2 — Optional local rehearsal on your copy (outside the repo)
+Verify the downloaded backup zip opens cleanly with SQLite:
 ```bash
+mkdir -p ~/saranidhi-pb-backups/pre-v040/extracted
+unzip ~/saranidhi-pb-backups/pre-v040/<backup>.zip -d ~/saranidhi-pb-backups/pre-v040/extracted
+sqlite3 ~/saranidhi-pb-backups/pre-v040/extracted/data.db "PRAGMA integrity_check; SELECT name FROM _collections ORDER BY name;"
+```
+Expect `ok` and the collection names (`users`, `sessions`, `journal`). Keep both the backup zip
+filename and the Fly snapshot ID for `RESUME.md`.
+
+#### Step 2 — Optional local rehearsal on your unzipped backup (outside the repo)
+```bash
+# Rehearse on the whole unzipped pb_data folder (not a lone data.db).
 mkdir -p ~/saranidhi-pb-backups/rehearsal-dir
-cp ~/saranidhi-pb-backups/pre-v040/data.db ~/saranidhi-pb-backups/rehearsal-dir/data.db
+cp -R ~/saranidhi-pb-backups/pre-v040/extracted/. ~/saranidhi-pb-backups/rehearsal-dir/
 # Start your local v0.40.6 binary with the new migration against the copy:
 /path/to/pocketbase-0.40.6 serve --http=127.0.0.1:18099 \
   --dir=$HOME/saranidhi-pb-backups/rehearsal-dir \
@@ -219,26 +230,38 @@ fly ssh console --app saranidhi-pb -C "/pb/pocketbase migrate history-sync --dir
 
 #### Step 5 — Rollback (restore-based; mandatory if anything fails)
 > **Critical:** a database opened by PocketBase v0.40 **cannot** be reopened by v0.22. Rolling
-> back the image alone is NOT enough — you must redeploy the previous v0.22.21 commit **and**
-> restore the Step 1 `data.db` backup to the volume.
+> back the image alone is NOT enough — you must restore the Step 1b snapshot volume **and**
+> redeploy the previous v0.22.21 commit (`ff7fb92`).
 
 ```bash
-# 1. Check out the last v0.22.21 commit in a clean temporary worktree (pre-upgrade main: ff7fb92).
-git worktree add /tmp/saranidhi-pb-v022 ff7fb92
-cd /tmp/saranidhi-pb-v022
+# 1. From the repo root, check out the last v0.22.21 commit in a worktree under ~/saranidhi-pb-backups/.
+git worktree add ~/saranidhi-pb-backups/saranidhi-pb-v022 ff7fb92
 
-# 2. Restore the Step 1 backup onto the Fly volume (stop/replace carefully while idle).
-fly ssh console --app saranidhi-pb -C "rm -f /pb/pb_data/data.db /pb/pb_data/data.db-wal /pb/pb_data/data.db-shm"
-fly sftp put ~/saranidhi-pb-backups/pre-v040/data.db /pb/pb_data/data.db --app saranidhi-pb
+# 2. Record the current (upgraded v0.40) volume ID, then stop/detach it by scaling to 0.
+fly volumes list --app saranidhi-pb
+fly scale count 0 --app saranidhi-pb
 
-# 3. Redeploy the v0.22.21 image from the pre-upgrade commit.
+# 3. Create a NEW pb_data volume from the Step 1b snapshot ID.
+fly volumes create pb_data --snapshot-id <snapshot-id> --region sin --app saranidhi-pb
+
+# 4. Destroy the old upgraded v0.40 pb_data volume so only the restored snapshot volume exists.
+#    (Verify the ID carefully — do NOT destroy the newly created restored volume.)
+fly volumes destroy <old-v040-volume-id> --app saranidhi-pb
+
+# 5. Deploy the v0.22.21 image from the pre-upgrade worktree onto the restored volume.
+cd ~/saranidhi-pb-backups/saranidhi-pb-v022
 fly deploy --config deploy/pocketbase/fly.toml --dockerfile deploy/pocketbase/Dockerfile .
 
-# 4. Confirm health 200 and remove the temporary worktree.
+# 6. Confirm health 200 and remove the temporary worktree.
 curl -fsS https://saranidhi-pb.fly.dev/api/health
 cd -
-git worktree remove /tmp/saranidhi-pb-v022
+git worktree remove ~/saranidhi-pb-backups/saranidhi-pb-v022
 ```
+
+*Fallback (if restoring from the Step 1a zip instead of the Fly snapshot):* with the v0.22.21
+image running (on a fresh/clean `pb_data` volume), open `https://saranidhi-pb.fly.dev/_/` →
+**Settings → Backups** → upload the Step 1a `.zip` → **Restore**, then confirm
+`curl -fsS https://saranidhi-pb.fly.dev/api/health` returns 200.
 
 ---
 
