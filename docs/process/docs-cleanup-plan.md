@@ -55,7 +55,7 @@ Process text lives in several places: `AGENTS.md`, `.kiro/steering/collaboration
 | :-- | :-- | :-- |
 | `.kiro/reports/golden-fixture-gate-investigation.md` | One-off Workflows report. Cited as the source by `golden-fixture-gate-v2/requirements.md` | Keep (it is a cited source). Add it to the specs README as provenance |
 | `docs/research/accuracy-collection*/day-0N.md` | Collected calibration data, referenced by #309 | Keep. Mark as frozen data in `docs/research/README` |
-| `../saranidhi-bkp` (24 MB) | Sibling folder outside this repo; an older copy of the project | Owner decides: archive or move to Trash after confirming it holds nothing unique |
+| `../saranidhi-bkp` (24 MB) | Sibling folder outside this repo; a clone of this repo stopped at PR #165 (2026-09) | **DONE 2026-12-22: moved to the macOS Trash** (owner decision). Checked first: all 16 branches and the tag exist in the main clone except one commit (`be8d1054d`, media ignore patterns already on `main`); no stash; the tracked export inside is byte-identical to the blob in history; `worknotes` was a broken symlink. Empty the Trash to delete it for good. |
 | `../saranidhi-ide` | A separate Kiro IDE working copy used by agent-harness Workflows | Keep. Document it in `RESUME.md` if the owner still uses it |
 | `build/` (912 MB), `coverage/` | Ignored, regenerable | `flutter clean` when disk matters. No repo change |
 | `.DS_Store` files | Ignored | None |

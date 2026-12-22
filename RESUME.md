@@ -16,8 +16,8 @@
 - **Production and staging:** `v1.13.0-web` (Sprint 47, Practice Sync Phase 1). Tag `v1.13.0-web`
   exists. `pubspec.yaml` reads `1.13.0+1`. *(Per `STATUS.md`; live health not re-probed on
   2026-12-22. Run `just status-staging`.)*
-- **`main`** is at PR #324 (docs). No open PRs. The last code merges were the v2.0 polish batch
-  (#312 to #322, 2026-10-23 to 2026-10-27).
+- **`main`** is at PR #338 (2026-12-22). The last feature code merges were the v2.0 polish batch
+  (#312 to #322, 2026-10-27). On 2026-12-22 only process, docs and CI tooling changed (#325 to #339).
 - **Next milestone: `v2.0.0`.** No release branch exists yet and `pubspec` is not bumped.
 - **Paused, then resumed 2026-12-22.** The last commit before the gap is 2026-12-03. On
   2026-12-09 the owner excluded Saranidhi from the Parchment theme and private-deploy rollout
@@ -39,6 +39,21 @@
 | #322 | v2.0.0 smoke plan (`docs/testing/releases/v2.0.0/smoke-test.md`) | `smoke-plan-v2.0.0` |
 | #323, #324 | Backlog, tracker and STATUS reconcile (docs) | n/a |
 
+## 2026-12-22 session (resume after the gap; no app behaviour changed)
+
+| PR | What |
+| :-- | :-- |
+| #325 | `RESUME.md`, expanded `AGENTS.md`, Operator checklists (`docs/process/brief-template.md`), cleanup plan |
+| #326 | Removed the tracked journal export from the public repo; `data/exports/*` gitignored (history kept, owner decision) |
+| #327 | Wave 1: `.kiro/design.md`, `structure.md`, `product.md` refreshed from v1.6.0; release flow and stamps fixed |
+| #328, #329 | Flutter pinned to 3.47.5 in CI and in `vercel_build.sh` (floating `stable` broke `pub get`) |
+| #330, #331, #333, #334 | Toolchain plan; Spec `lockfile-commit`; `pubspec.lock` committed and `--enforce-lockfile` in CI and Vercel |
+| #332 | Decision Journal Entry 003 |
+| #335 | Wave 2: `AI_COLLABORATION_FRAMEWORK.md` slimmed; `CONTRIBUTING.md` aligned |
+| #336, #337 | Spec `validate-docs-gate`; real `just validate-docs` plus a Docs Check CI job for docs PRs |
+| #338 | QA-Verify prompt moved to Operator / Executor roles |
+| #339 | Wave 3: `../saranidhi-bkp` moved to the macOS Trash (nothing unique); this RESUME refresh |
+
 ## Path to v2.0.0
 
 1. **End-to-end feature-integration testing** (all layers together). Not started. Backlog row
@@ -59,15 +74,22 @@ Unshipped `[Unreleased]` CHANGELOG entries go into the v2.0.0 notes.
 - **CONF-PP-007** (per-yama bird-state sequence lineage): open, non-blocking, firewalled from the
   shipped scoring and day-block layer. Needs a pre-Pulippani primary-source grid or an owner ruling
   to adopt Align27 / Drik as canonical. Per-yama sequence tables stay byte-unchanged until then.
-- **Toolchain pinned to Flutter 3.47.5** (CI #328, Vercel #329) after floating `stable` (Dart 3.14.4) broke `pub get` on 2026-12-22. Do not `brew upgrade --cask flutter` yet. Next: commit `pubspec.lock`, then upgrade after v2.0.0. Plan: `docs/process/toolchain-lockfile-plan.md`.
+- **Toolchain pinned to Flutter 3.47.5** (CI #328, Vercel #329) and `pubspec.lock` committed with
+  `--enforce-lockfile` (#333). Do not `brew upgrade --cask flutter` yet. The dependency upgrade for
+  current Dart (Plan B, Spec `toolchain-dart-3-14`, not written) waits until after v2.0.0. Plan:
+  `docs/process/toolchain-lockfile-plan.md`.
+- **Owner setting pending:** make "Docs Check" a required status check in the repository ruleset
+  (suggested after two clean weeks).
+- **Process re-validation** against Arivagam Lab and Nidhi Seermai: started 2026-12-22; proposals
+  awaiting owner decisions one at a time (see the chat of that date; nothing adopted yet).
 - **`validate-docs` is a scripted gate** (`scripts/validate_docs.py` + `scripts/validate-docs.config.json`):
   checks relative links, anchors, freshness stamps and deprecated command names; wired into
   `just validate-docs`, `scripts/validate-local.sh` and `.github/workflows/docs-check.yml` (`TSK-docsgate-01`).
 - **Sync backend:** PocketBase on Fly.io (`saranidhi-pb.fly.dev`) is live and its URL is baked into
   the web build. Post-boundary hardening (token-rotation UX, cert pinning, at-rest encryption) is
   accepted, deferred risk (Sprint-47 security review).
-- Docs and file cleanup plan: `docs/process/docs-cleanup-plan.md` (proposed 2026-12-22, awaiting
-  owner go-ahead per wave).
+- Docs and file cleanup (`docs/process/docs-cleanup-plan.md`): Waves 0, 1, 2 and 4 done; Wave 3
+  done for `../saranidhi-bkp`; `saranidhi-ide`, `saranidhi-e2e` and `saranidhi-book` are kept.
 
 ## How we work (short form)
 
@@ -79,7 +101,7 @@ Full rules: `AGENTS.md`, `.kiro/steering/`, and the firm-wide spine
 - **Unit of work:** Spec merged to `main` first (`/plan-done`), then `/spec-run <id>`, then
   `/review-pr`, then the owner squash-merges.
 - **Local gate:** `just validate-local` green except the 4 known CloudKit macOS failures; coverage
-  at least 19%. Tamil (RT) and CONF (RC) standing criteria apply to every spec.
+  at least 19%; it now also runs the docs gate. Docs PRs: `just validate-docs` (CI: Docs Check). Tamil (RT) and CONF (RC) standing criteria apply to every spec.
 - **Branches:** code `sprint/*`, `fix/*`, `release/*` (get a Vercel preview); docs `docs/*`, `plan/*`
   (no deploy).
 - **Reviews go in chat**, not as PR comments under the owner's account. Executor briefs are given
