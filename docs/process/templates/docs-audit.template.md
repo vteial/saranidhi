@@ -17,8 +17,8 @@
 |:-:|-----|--------|:--------------:|
 | ⬜ | `README.md` | Current Status block (version, sprints, PR count, Latest/Next) | n/a (status block) |
 | ⬜ | `docs/README.md` | Index still matches the doc set | n/a |
-| ⬜ | `docs/process/project-valuation-report.md` | Sprint row + hours + exec summary | ⬜ |
-| ⬜ | `docs/process/project-evaluation.md` | Defects log + test baseline current | ⬜ |
+| ⬜ | `STATUS.md` | Refreshed for this release (date, wins, focus); portfolio regenerated | n/a |
+| ⬜ | `RESUME.md` | New prod version and next milestone | n/a |
 | ⬜ | `SPRINT_TRACKER.md` | Sprint row flipped ✅ 🚀 + current-state = new version | ⬜ |
 | ⬜ | `BACKLOG.md` | Shipped items removed/moved; next-up accurate | ⬜ |
 | ⬜ | `docs/process/dev-workflow.md` | Any protocol/gate/threshold change captured | ⬜ |
@@ -30,7 +30,7 @@
 | ⬜ | `docs/testing/smoke-test-results.md` | New version row added (✅ PASS, date) | n/a (index) |
 | ⬜ | `CHANGELOG.md` | Release date set (not "Pending") | n/a |
 | ⬜ | Sprint dossier `sprints/sprint-NN-*/README.md` | Links spec → impl → test → PR → release | n/a |
-| ⬜ | `AI_COLLABORATION_FRAMEWORK.md` | Any flow/role change this release | ⬜ |
+| ⬜ | `AGENTS.md` + `.kiro/steering/` | Any role, tier or gate change this release | n/a |
 
 > **Stamp rule:** each durable doc carries `> **Reviewed:** vX.Y.Z` near the top. A stamp
 > older than the current prod version is a red flag to resolve in this audit.

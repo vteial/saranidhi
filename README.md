@@ -42,7 +42,7 @@ Saranidhi helps you:
 | **Staging** | latest `main` | [saranidhi-staging.vercel.app](https://saranidhi-staging.vercel.app) |
 | **Sprints Delivered** | 47 | — |
 | **Total PRs** | ~267 | — |
-| **Engineering Hours** | ~157.5 (see [valuation report](docs/process/project-valuation-report.md)) | AI-assisted (Kiro) |
+| **Engineering Hours** | ~157.5 to v1.13.0 (final figure; hours tracking retired 2026-12-22, see the frozen [valuation report](docs/process/project-valuation-report.md)) | AI-assisted (Kiro) |
 
 **Latest:** v1.13.0-web — **★ Practice Sync Phase 1** (Sprint 47): opt-in **on-demand cross-device sync** to a self-hosted **PocketBase** backend behind a swappable transport. Combine your breath sessions + journal across devices (per-scope toggles; additive/idempotent; **owner-scoped isolation** enforced by server rule + client guard). **Still local-first** — Sync is OFF by default and the app works fully offline with no account. First release to cross the network/backend boundary (accompanied by a security-review re-review). Hardened during smoke with four fixes (auth-state, Practice-ID→account binding, and two PocketBase schema corrections). Friendlier error messages + in-app sign-up land in **v1.13.1**.
 **Next:** **v1.13.1** (graceful sync error messages + first-class account sign-up), the **7-day Accuracy Calibration** (gated on owner data collection), the native ambient **"Now" Surface**, and the **User Guide — Book-Style Navigation & Search** epic. See the [Sprint Backlog](BACKLOG.md).
@@ -169,14 +169,14 @@ flutter run
 Feature branch → PR → main (staging) → release PR → prod (production)
 ```
 
-1. `/plan-start` → brainstorm scope; `/plan-done` authors + **merges** the Kiro Spec (`.kiro/specs/<id>/`); `/sprint-start` branches from `main`
+1. `/plan-start` → brainstorm scope; `/plan-done` authors + **merges** the Kiro Spec (`.kiro/specs/<id>/`) for Spec-tier work; Brief-tier work gets a brief in chat
 2. `/spec-run <id>` (Executor = Antigravity) — develop with TDD (unit tests for domain logic)
 3. Run validation: `dart analyze && flutter test` (local GREEN before the PR)
 4. Executor opens PR targeting `main` — Vercel creates a preview URL; `/verification-done` records QA-Verify
-5. `/review-pr` (gate) after preview/CI pass → **owner merges** → `/sprint-done` → auto-deploys to [staging](https://saranidhi-staging.vercel.app)
+5. `/review-pr` (gate) after preview/CI pass → **owner merges** (close-out rides the PR) → auto-deploys to [staging](https://saranidhi-staging.vercel.app)
 6. `/release-start` → smoke test → `/release-finish` (PR `main` → `prod`) → [production](https://saranidhi.vercel.app) → `/release-update`
 
-> Protocols, gates, and roles (**Operator** Kiro · **Executor** Antigravity · **Human** owner): [docs/process/dev-workflow.md](docs/process/dev-workflow.md), [AI_COLLABORATION_FRAMEWORK.md](AI_COLLABORATION_FRAMEWORK.md), and [docs/process/PROCESS_MIGRATION.md](docs/process/PROCESS_MIGRATION.md). The **owner is the sole merge & release authority.**
+> Protocols, gates, and roles (**Operator** Kiro · **Executor** Antigravity · **Human** owner): [AGENTS.md](AGENTS.md), [docs/process/dev-workflow.md](docs/process/dev-workflow.md), and [docs/process/PROCESS_MIGRATION.md](docs/process/PROCESS_MIGRATION.md). The **owner is the sole merge & release authority.**
 
 ---
 
@@ -191,7 +191,7 @@ Quick links:
 - [Sprint Tracker](SPRINT_TRACKER.md) — delivered + in-progress · [Sprint Backlog](BACKLOG.md) — future/candidate work
 - [Dev Workflow](docs/process/dev-workflow.md) — protocols, CI/CD, gates · [Dev Setup](docs/process/dev-setup.md)
 - [Smoke Test History](docs/testing/smoke-test-results.md) · [Testing Plan](docs/testing/testing-plan.md)
-- [AI Collaboration Framework](AI_COLLABORATION_FRAMEWORK.md) — the AI team operating model
+- [AGENTS.md](AGENTS.md) — roles, handoff tiers and gates (the AI team operating model; the older [AI Collaboration Framework](AI_COLLABORATION_FRAMEWORK.md) is frozen)
 - [Changelog](CHANGELOG.md) — release history
 
 ---

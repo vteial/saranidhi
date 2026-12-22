@@ -12,11 +12,11 @@
 >
 > - **Resume state (read first in a new chat):** [`RESUME.md`](RESUME.md)
 > - Process, authority, roles → [`.kiro/steering/collaboration-guardrails.md`](.kiro/steering/collaboration-guardrails.md)
-> - Executor contract (`/spec-run`) → [`.kiro/steering/executor-antigravity.md`](.kiro/steering/executor-antigravity.md)
+> - Executor contract (`/spec-run` and Brief tier) → [`.kiro/steering/executor.md`](.kiro/steering/executor.md)
 > - Code and architecture rules → [`.kiro/steering/saranidhi-spec.md`](.kiro/steering/saranidhi-spec.md)
 > - Test-authoring rules → [`.kiro/steering/test-authoring.md`](.kiro/steering/test-authoring.md)
 > - Operator checklists (briefs, PR review) → [`docs/process/brief-template.md`](docs/process/brief-template.md)
-> - Full onboarding → [`ANTIGRAVITY_ONBOARDING.md`](ANTIGRAVITY_ONBOARDING.md)
+> - Executor onboarding (any Executor tool) → [`docs/process/executor-onboarding.md`](docs/process/executor-onboarding.md)
 
 ---
 
@@ -54,14 +54,21 @@
 ## Process
 
 - **Lifecycle per unit:** `/plan-start`, `/plan-done` (merges the Spec to `main` first),
-  `/sprint-start`, `/spec-run <id>`, `/verification-done`, `/review-pr <PR>`, `/sprint-done`,
-  `/sprint-update`. **Release:** `/release-start`, `/release-finish`, `/release-update`.
+  `/spec-run <id>`, `/verification-done`, `/review-pr <PR>`, owner merge. Sprints are retired
+  (owner decision 2026-12-22): the release is the container, planned in a table in `RESUME.md`;
+  `/sprint-start`, `/sprint-done` and `/sprint-update` are retired. **Release:** `/release-start`, `/release-finish`, `/release-update`.
   Deprecated names (`/plan`, `/sprint-finish`, `/delegate`, `/start-sprint`, `/finish-sprint`,
   `/project-update`, `/release-complete`) map in `docs/process/PROCESS_MIGRATION.md` §4.
-- **Work-class routing:** could a wrong edit ship broken behaviour to a user or to `main`'s
-  engine? Yes: full gate (Spec, `/spec-run`, local green, PR, `/review-pr`, owner merge). Is it
-  words a human reads? Docs fast-path: `just validate-docs`, a Tamil and CONF eyeball for
-  user-facing strings, a PR, owner merge. When in doubt, treat it as a sprint deliverable.
+- **Two handoff tiers (owner decision 2026-12-22; `collaboration-guardrails.md` §3):**
+  - **Spec tier** for correctness-critical work (engine and calculation logic, DB migrations, sync
+    and security boundary, doctrine needing CONF, codegen-affecting upgrades, gate changes): merged
+    Spec, `/spec-run <id>`, build PR.
+  - **Brief tier** for other behaviour changes (UI, l10n wiring, small fixes, CI and tooling that
+    keep gate semantics): an Executor brief in chat (Formatted + Raw, `docs/process/brief-template.md`
+    §2b), one build PR.
+  - **Docs fast-path** for words a human reads: `just validate-docs`, a PR, owner merge.
+  - When in doubt, use the Spec tier. Every tier keeps local green, the Tamil gate, Operator review
+    of the real diff and owner merge.
 - **One unit of work = one branch = one PR.** Code branches `sprint/*`, `fix/*`, `release/*` get a
   Vercel preview. Docs branches `docs/*`, `plan/*` do not deploy. Open every PR against `main`.
   Never stack a PR on another PR's branch.
@@ -78,9 +85,16 @@
 - **Reviews are given in chat.** The Operator runs `/review-pr` against the real diff in a clean
   worktree and gives `READY` or a numbered fix list. Executor briefs are given as a Formatted
   version plus a Raw copy block, and are not committed to the repo.
-- **State lockstep at close:** `CHANGELOG.md [Unreleased]`, `SPRINT_TRACKER.md` and `BACKLOG.md`
-  move together. `STATUS.md` and `RESUME.md` are refreshed at the done beat (event-driven, never on
-  a cron). Historical records (completed sprint checkboxes, release audit stamps, past specs) keep
+- **Close-out rides the build PR (owner decision 2026-12-22):** `CHANGELOG.md [Unreleased]`, the
+  `SPRINT_TRACKER.md` row (✅ Done, this PR) and the `BACKLOG.md` row move in the build PR itself.
+  No per-unit close-out PR; `/sprint-update` is retired. `STATUS.md` is refreshed at
+  `/release-update`; `RESUME.md` whenever state changes. The valuation and evaluation reports are
+  retired and frozen.
+- **Release freeze (owner decision 2026-12-22):** from `/release-start` until the owner tags
+  `vX.Y.Z-web`, nothing merges to `main` except fixes for that release; docs-only PRs wait too.
+- **Batched tidy (owner decision 2026-12-22):** leftovers go into one docs-only tidy PR per working
+  session or every 2 to 3 merges (sooner if the next brief or review needs the fact), branch
+  `docs/tidy-<first>-<last>`. Historical records (completed sprint checkboxes, release audit stamps, past specs) keep
   their original command names.
 
 ## Standing Definition-of-Done criteria (every Spec)

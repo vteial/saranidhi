@@ -54,6 +54,15 @@
 | #338 | QA-Verify prompt moved to Operator / Executor roles |
 | #339 | Wave 3: `../saranidhi-bkp` moved to the macOS Trash (nothing unique); this RESUME refresh |
 
+## v2.0.0 plan (the release is the container; one row per unit)
+
+| Unit | Tier | Status |
+| :-- | :-- | :-- |
+| End-to-end feature-integration testing (all layers together) | to route (Spec if it adds integration tests that gate CI; Brief otherwise) | ⬜ not started |
+| `/release-start` v2.0.0: pubspec bump, release dossier (notes, docs-audit, qa-verify prompt) | release | ⬜ |
+| Owner smoke run on the release PR preview | owner | ⬜ |
+| `/release-finish`, owner tag `v2.0.0-web`, `/release-update` | release | ⬜ |
+
 ## Path to v2.0.0
 
 1. **End-to-end feature-integration testing** (all layers together). Not started. Backlog row
@@ -80,8 +89,15 @@ Unshipped `[Unreleased]` CHANGELOG entries go into the v2.0.0 notes.
   `docs/process/toolchain-lockfile-plan.md`.
 - **Owner setting pending:** make "Docs Check" a required status check in the repository ruleset
   (suggested after two clean weeks).
-- **Process re-validation** against Arivagam Lab and Nidhi Seermai: started 2026-12-22; proposals
-  awaiting owner decisions one at a time (see the chat of that date; nothing adopted yet).
+- **Process re-validation** against Arivagam Lab and Nidhi Seermai (2026-12-22), decided one at a time:
+  1. **Adopted:** two handoff tiers (Spec tier for correctness-critical work, Brief tier otherwise;
+     `collaboration-guardrails.md` §3).
+  2. **Adopted:** close-out rides the build PR; `/sprint-update` retired; `STATUS.md` at `/release-update`;
+     valuation and evaluation reports retired and frozen.
+  3. **Adopted:** batched tidy (one docs PR per session or every 2 to 3 merges).
+  4. **Adopted:** sprints retired; the release is the container (plan table below).
+  5. **Adopted:** release freeze for all PRs (docs included) from `/release-start` until the tag.
+- **Release freeze:** off (no release PR open).
 - **`validate-docs` is a scripted gate** (`scripts/validate_docs.py` + `scripts/validate-docs.config.json`):
   checks relative links, anchors, freshness stamps and deprecated command names; wired into
   `just validate-docs`, `scripts/validate-local.sh` and `.github/workflows/docs-check.yml` (`TSK-docsgate-01`).
@@ -98,8 +114,8 @@ Full rules: `AGENTS.md`, `.kiro/steering/`, and the firm-wide spine
 
 - **Roles:** Human owner (sole merge and tag), Operator (Kiro Crew: specs, reviews, governance),
   Executor (Antigravity IDE: `/spec-run`, local green, PR, STOP). Gear: **Product**.
-- **Unit of work:** Spec merged to `main` first (`/plan-done`), then `/spec-run <id>`, then
-  `/review-pr`, then the owner squash-merges.
+- **Unit of work:** Spec tier: Spec merged to `main` first (`/plan-done`), then `/spec-run <id>`;
+  Brief tier: brief in chat, one build PR. Then `/review-pr` (verdict in chat) and the owner squash-merges.
 - **Local gate:** `just validate-local` green except the 4 known CloudKit macOS failures; coverage
   at least 19%; it now also runs the docs gate. Docs PRs: `just validate-docs` (CI: Docs Check). Tamil (RT) and CONF (RC) standing criteria apply to every spec.
 - **Branches:** code `sprint/*`, `fix/*`, `release/*` (get a Vercel preview); docs `docs/*`, `plan/*`
@@ -118,6 +134,7 @@ Full rules: `AGENTS.md`, `.kiro/steering/`, and the firm-wide spine
 | Per-feature change log | `CHANGELOG.md` |
 | Specs (contract) | `.kiro/specs/<id>/` |
 | Why we decided X | `docs/governance/DECISION-JOURNAL.md` |
-| Process, steering and brief checklists | `AGENTS.md`, `.kiro/steering/`, `docs/process/brief-template.md` |
+| Process, steering and brief checklists | `AGENTS.md`, `.kiro/steering/`, `docs/process/brief-template.md`, `docs/process/dev-workflow.md` |
+| Repo family and cross-repo handoff | `docs/process/repos-and-workspaces.md` |
 | Release dossiers | `docs/testing/releases/vX.Y.Z/` |
 | Doc index | `docs/README.md` |

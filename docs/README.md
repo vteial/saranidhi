@@ -21,6 +21,8 @@ All project documentation, grouped by context. The AI team operating model lives
 | Doc | Purpose |
 |-----|---------|
 | [dev-workflow.md](process/dev-workflow.md) | Sprint/release protocols (`/plan-start` · `/plan-done` · `/sprint-*` · `/spec-run` · `/release-*`), branching, CI gates, lessons/gotchas |
+| [executor-onboarding.md](process/executor-onboarding.md) | Executor environment setup and checklist (any Executor tool) |
+| [repos-and-workspaces.md](process/repos-and-workspaces.md) | The repo family (`saranidhi`, `saranidhi-e2e`, `saranidhi-book`) and cross-repo handoff |
 | [doctrine-flows.md](process/doctrine-flows.md) | Saranidhi-only Knowledge Capture + CONF Resolution flows |
 | [dev-setup.md](process/dev-setup.md) | Local development environment setup |
 | [brief-template.md](process/brief-template.md) | Operator checklists: Spec pre-flight, handoff, PR review, common mistakes |
@@ -29,8 +31,8 @@ All project documentation, grouped by context. The AI team operating model lives
 | [RESUME.md](../RESUME.md) | Where we are, path to the next release, open decisions; read first in a new chat |
 | [SPRINT_TRACKER.md](../SPRINT_TRACKER.md) | Completed + in-progress sprints, overview table, Definition of Done |
 | [BACKLOG.md](../BACKLOG.md) | Candidate/future work, epics, open decisions, ideas |
-| [project-valuation-report.md](process/project-valuation-report.md) | Time investment, sprint delivery, hours |
-| [project-evaluation.md](process/project-evaluation.md) | Feature scorecard, quality metrics, defect log |
+| [project-valuation-report.md](process/project-valuation-report.md) | **Frozen 2026-12-22** — historical time investment and hours to v1.13.0 |
+| [project-evaluation.md](process/project-evaluation.md) | **Frozen 2026-12-22** — historical feature scorecard and defect log; new defects go to `BACKLOG.md` |
 | [governance/DECISION-JOURNAL.md](governance/DECISION-JOURNAL.md) | **The *why*** — curated decision narratives (problem → options → decision → outcome), append-only |
 
 ## 📦 product/ — what we're building

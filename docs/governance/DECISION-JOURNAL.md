@@ -130,3 +130,39 @@ project and spends attention on product, not on re-learning process per repo.
 - **Outcome:** `docs/process/toolchain-lockfile-plan.md` (#330); Spec `lockfile-commit` (#331); the upgrade Spec `toolchain-dart-3-14` is not yet written.
 
 > **Session meta.** Division of labor: the owner directed every step and merged every PR; the Operator wrote the docs and the two CI and deploy pins and never merged. Honest misses and corrections: the Operator first reported `STATUS.md` as stale, but #323 had already reconciled it, so only its date was updated. The first re-run of #326's CI reused the old merge commit and failed again; the fix was to update the PR branch from `main`. The CI and Vercel pins are deploy-path changes that the routing rule sends through a Spec; they went as small `fix/*` PRs with their own CI as proof, and the PR bodies said the owner could require a Spec instead. The Vercel preview for #329 could not be confirmed through the API. A host policy block on one large shell command was handled by writing the Spec files with the file tool.
+
+---
+
+## Entry 004 — Process re-validation against Arivagam Lab and Nidhi Seermai
+
+**Date:** 2026-12-22 · **Contributor(s):** Eialarasu (`vteial`, human-directed), AI-assisted (Operator) · **Mode:** Operator (Kiro Crew) · **Outcome:** PR #340 (all five decisions); `~/my-works/notes/UNIFIED_DEV_PROCESS.md` updated to match
+
+> Trigger for the whole session: the owner asked to re-validate Saranidhi's mature process against the two sibling repos "to optimize for faster productivity". The Operator measured what one unit of work cost on 2026-12-22: 3 to 4 PRs (lockfile: #330 plan, #331 Spec, #333 build, #334 Spec fix; docs gate: #336, #337, plus a tidy), against 1 PR per item in Nidhi Seermai and 2 plus a batched tidy in Arivagam Lab. It also found the firm-wide spine (`UNIFIED_DEV_PROCESS.md` §2.2, "merged Spec, never a prose brief") no longer matched what the two faster repos did. The owner took the decisions one at a time.
+
+### D1 — Two handoff tiers
+- **Options:** keep a merged Spec for every unit; two tiers.
+- **Decision & rationale:** Two tiers. **Spec tier** (merged Spec, `/spec-run`) for engine and calculation logic, DB migrations, sync and security boundaries, doctrine needing CONF, codegen-affecting upgrades and gate changes. **Brief tier** (Executor brief in chat, Formatted + Raw, numbered deliverables with runnable checks and a file allow-list, one build PR) for everything else. When in doubt, Spec tier. Owner decision. _(Contributor: Eialarasu)_
+- **Outcome:** `collaboration-guardrails.md` §3, `executor.md` (then `executor-antigravity.md`) Brief-tier contract, `brief-template.md` §2b; spine invariant 2 rewritten.
+
+### D2 — Close-out rides the build PR; valuation and evaluation retired
+- **Options:** adopt; keep separate close-out steps; adopt but keep `STATUS.md` per unit.
+- **Decision & rationale:** Adopt. The build PR carries CHANGELOG, tracker (✅ Done, this PR) and backlog rows plus any user-guide, smoke, architecture or testing-plan edit. `/sprint-update` retired; `STATUS.md` and the portfolio refresh move to `/release-update`. The owner also chose to retire the valuation and evaluation reports; the Operator agreed, noting both were months stale (last edited 2026-10-03 and 2026-09-22) although marked mandatory per sprint, that nothing read them, and that their content lives in the tracker, CHANGELOG and git. They were frozen, not deleted. _(Contributor: Eialarasu; Operator concurred)_
+- **Outcome:** PR #340; defects now go to `BACKLOG.md` rows plus CHANGELOG "Fixed" entries.
+
+### D3 — Batched tidy
+- **Options:** batched; one tidy after every merge; no tidy PRs.
+- **Decision & rationale:** Batched, the Arivagam Lab rule: one docs-only tidy PR per working session or every 2 to 3 merges, sooner when the next brief or review depends on the fact. Owner decision. _(Contributor: Eialarasu)_
+- **Outcome:** `dev-workflow.md` "Batched tidy"; branch `docs/tidy-<first>-<last>`.
+
+### D4 — Sprints retired; the release is the container
+- **Trigger:** sprint numbering had already stopped after Sprint 47; the 11 later units were `—` rows.
+- **Options:** retire sprints; keep sprint containers.
+- **Decision & rationale:** Retire. The plan for the next release is a table in `RESUME.md` (the Nidhi Seermai pattern); each unit is one tracker row. `/sprint-start` and `/sprint-done` retired; Sprints 0 to 47 stay as history; the `sprint/` branch prefix stays for the Vercel preview. Owner decision. _(Contributor: Eialarasu)_
+- **Outcome:** v2.0.0 plan table in `RESUME.md`; skills kept with redirects.
+
+### D5 — Release freeze for all PRs
+- **Options:** freeze all PRs; freeze but let docs PRs merge; no freeze.
+- **Decision & rationale:** Freeze all PRs, docs-only included, from `/release-start` until the owner tags `vX.Y.Z-web`; only fixes for that release merge. Owner decision. _(Contributor: Eialarasu)_
+- **Outcome:** guardrails §6, `dev-workflow.md` `/release-start`; `RESUME.md` shows the freeze status.
+
+> **Session meta.** Division of labor: the owner made every call; the Operator measured, proposed, edited the docs and the spine, and never merged. All five decisions were batched into one PR (#340) instead of one PR each, applying D3 to the change itself. The figures in the trigger are from one day's units, not a formal measurement. Arivagam Lab does not yet have a release freeze; that repo's own chat would adopt D5 if the owner wants it.

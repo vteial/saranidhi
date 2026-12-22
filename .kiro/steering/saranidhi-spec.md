@@ -54,24 +54,24 @@ inclusion: auto
 
 > **Current protocol names** (`{phase|domain}-{action}`; the process doctrine lives in
 > [`collaboration-guardrails.md`](./collaboration-guardrails.md)):
-> `/plan-start` · `/plan-done` · `/sprint-start` · `/spec-run` · `/verification-done` ·
-> `/review-pr` · `/sprint-done` · `/sprint-update` · `/release-start` ·
-> `/release-finish` · `/release-update`. The old names (`/plan`, `/sprint-finish`,
+> `/plan-start` · `/plan-done` · `/spec-run` · `/verification-done` · `/review-pr` ·
+> `/release-start` · `/release-finish` · `/release-update` (`/sprint-start`, `/sprint-done`,
+> `/sprint-update` retired 2026-12-22; the release is the container). The old names (`/plan`, `/sprint-finish`,
 > `/delegate`, `/start-sprint`, `/finish-sprint`, `/project-update`, `/release-complete`)
 > are **deprecated**. Full mapping: [`docs/process/PROCESS_MIGRATION.md`](../../docs/process/PROCESS_MIGRATION.md) §4.
 
 - `/plan-done` — authors the Kiro Spec (`.kiro/specs/<id>/`) and **merges it to `main`**
   (merge-first) so `/spec-run` is a clean one-liner; for correctness-critical sprints the
   the Operator authors the EARS-DoD spec, the Executor implements it (tool→role mapping in `collaboration-guardrails.md` §2).
-- `/sprint-start` — open the sprint container; branch from main, flip tracker to "In Progress".
 - `/spec-run <id>` (Executor) — implement on `feat/`, run local suite GREEN, open PR,
   emit Human Verification Plan, **STOP**. Never merges.
 - `/review-pr <PR>` — the human gate: CI + EARS DoD per-criterion + verification record.
   **Kiro never merges — owner merges.**
-- `/sprint-done` — flip tracker to "Complete (PR #N)".
-- `/sprint-update` — AFTER merge, on a separate `docs/` branch (valuation, evaluation,
-  testing-plan, User Guide / calc-methodology for capability changes, **and root STATUS.md**).
-- Valuation hours: AI-estimated time + 20% buffer.
+- **Close-out rides the build PR** (owner decision 2026-12-22): CHANGELOG, tracker (✅ Done, this
+  PR), backlog row and any user-guide / smoke / architecture / testing-plan edit go in the build PR.
+- `/sprint-start` and `/sprint-done` — **retired**; the release is the container (plan table in `RESUME.md`).
+- `/sprint-update` — **retired**; `STATUS.md` and the portfolio refresh move to `/release-update`.
+- Valuation and evaluation reports are **retired and frozen**; no hours bookkeeping.
 
 ## 6. Deployment
 

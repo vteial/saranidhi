@@ -6,15 +6,17 @@
 
 > **Vocabulary (cetana-labs family, adopted 2026-10-03).** Roles are **Operator** (Kiro) ·
 > **Executor** (Antigravity) · **Human** (owner). Lifecycle commands:
-> `/plan-start · /plan-done · /sprint-start · /spec-run · /verification-done · /review-pr ·
-> /sprint-done · /sprint-update · /release-start|finish|update`, with **merge-first** Specs
+> `/plan-start · /plan-done · /spec-run · /verification-done · /review-pr ·
+> /release-start|finish|update` (`/sprint-start`, `/sprint-done`, `/sprint-update` retired
+> 2026-12-22; the release is the container), with **merge-first** Specs
 > (`.kiro/specs/<id>/`) and **phase-aware state guards**. Deprecated: `/plan`,
 > `/sprint-finish`, `/delegate`. Full map + rationale:
 > [`PROCESS_MIGRATION.md`](PROCESS_MIGRATION.md).
 
-> **See also:** [`AI_COLLABORATION_FRAMEWORK.md`](../../AI_COLLABORATION_FRAMEWORK.md)
-> — the AI team collaboration model (roles, handoffs, release lifecycle, and
-> CI/merge gates) that this workflow operates within. When a protocol or gate
+> **See also:** [`AGENTS.md`](../../AGENTS.md) and [`collaboration-guardrails.md`](../../.kiro/steering/collaboration-guardrails.md)
+> — roles, handoff tiers and gates; [`repos-and-workspaces.md`](repos-and-workspaces.md) — the repo
+> family; [`doctrine-flows.md`](doctrine-flows.md) — Flows 1 and 2. (`AI_COLLABORATION_FRAMEWORK.md`
+> is frozen since 2026-12-22.) When a protocol or gate
 > changes, update **both** docs in the same PR so they never drift.
 >
 > **Environment / ops DX** (`just setup-local · env-doctor · validate-local ·
@@ -30,25 +32,28 @@
 
 ---
 
-## Sprint Development Flow
+## Unit Development Flow (sprints retired 2026-12-22; the release is the container)
 
 ```
 main ──────────────────────────────────────────────►
        \                          /
-        ├── sprint/sprintX-topic ┤  ← PR reviewed → merge
+        ├── sprint/<spec-id> or fix/<topic> ┤  ← PR reviewed → merge
 ```
 
-### Per Sprint
+The plan for the next release is a table in `RESUME.md`. Each unit of work is one row there and one
+row in `SPRINT_TRACKER.md`. The `sprint/` branch prefix stays because it drives the Vercel preview.
 
-1. **Branch:** `sprint/sprintX-topic` from `main` *(code branch — gets a Vercel preview)*
-2. **Develop:** Implement all sprint tasks
+### Per Unit
+
+1. **Branch:** `sprint/<spec-id>` (Spec tier) or `fix/<topic>` from `main` *(code branch — gets a Vercel preview)*
+2. **Develop:** Implement the unit's deliverables
 3. **Validate locally:**
    - `dart analyze` — zero issues
    - `flutter test` — all pass
    - `flutter build web` — compiles
-4. **Push & PR:** One PR per sprint targeting `main`
+4. **Push & PR:** One PR per unit targeting `main`
 5. **Vercel Preview:** Verify UI visually on the preview URL (auto-generated for each PR)
-6. **CI gates:** Analyze + Test + Coverage (≥19% feature sprints) + Build Web + Integration Tests
+6. **CI gates:** Analyze + Test + Coverage (≥19%) + Build Web + Integration Tests
 7. **Review:** Owner verifies on Vercel preview + reviews PR on GitHub
 8. **Merge:** Owner merges after visual QA + CI passes
 9. **Vercel deploys:** `main` auto-deploys to [saranidhi.vercel.app](https://saranidhi.vercel.app/)
@@ -75,14 +80,14 @@ main ─────────────────────────
 
 **Why:** Card styling, alignment, empty space issues only surface when a human looks at the app.
 
-**Rule:** Before issuing `/sprint-done`:
+**Rule:** Before the owner merges a UI change:
 - [ ] User checks Vercel preview on narrow screen (mobile viewport)
 - [ ] User checks Vercel preview on wide screen (tablet/desktop)
 - [ ] User opens any new bottom sheets/dialogs/modals
 - [ ] User switches to Tamil and repeats all above
 - [ ] New cards visually match the weight/style of existing cards
 
-**Process:** Issues found → fixes go into the SAME PR branch (not a separate hotfix). Only issue `/sprint-done` after preview testing passes.
+**Process:** Issues found → fixes go into the SAME PR branch (not a separate hotfix). Merge only after preview testing passes.
 
 ### 3. l10n Completeness Check
 
@@ -138,12 +143,9 @@ Opens a per-feature planning session within a sprint (brainstorm, scope, author 
 3. Open a **docs PR merging the Spec to `main`**. Owner merges → state `READY_TO_BUILD`.
    This is the first Human gate; it makes `/spec-run` a clean one-liner.
 
-### `/sprint-start`
+### `/sprint-start` — retired (2026-12-22)
 
-Opens the sprint **container** (holds many plans).
-
-1. Create feature branch from `main` (`sprint/sprintN-<topic>`).
-2. Flip root `SPRINT_TRACKER.md` → "🚧 In Progress".
+The release is the container. Add the unit to the release plan table in `RESUME.md` instead.
 
 ### `/spec-run <id>` *(Executor — Antigravity, on the owner's Mac)*
 
@@ -174,28 +176,36 @@ Operator surfaces the checklist; **owner decides**.
    the corpus (read-only Antigravity check).
 3. Recommend; **owner squash-merges** (Kiro never merges/tags). Changes requested ⇒ iterate on the same PR.
 
-### `/sprint-done`
+### Close-out (owner decision 2026-12-22: it rides the build PR)
 
-1. After the owner merges: flip root `SPRINT_TRACKER.md` → ✅ Complete (PR #N).
-2. Ask: *"Run /sprint-update now or later?"*
+The build PR itself carries the close-out, so there is no separate close-out PR per unit:
+- `CHANGELOG.md` `[Unreleased]` entry;
+- root `SPRINT_TRACKER.md` row set to ✅ Done (this PR);
+- the `BACKLOG.md` row closed;
+- any doc the change makes stale: `docs/product/user-guide.md`, the release smoke scenarios
+  (`docs/testing/releases/vX.Y.Z/smoke-test.md`), `docs/reference/architecture.md`,
+  `docs/testing/testing-plan.md`, `.kiro/steering/saranidhi-spec.md`.
 
-### `/sprint-update`
+The Operator checks these in `/review-pr`. Anything missed goes into the next batched docs PR.
 
-Runs **after sprint merge** on a separate docs-only branch (`docs/sprintN-update`).
+### Batched tidy (owner decision 2026-12-22, from Arivagam Lab)
 
-1. Update all clerical docs:
-   - `docs/process/project-valuation-report.md` — add the sprint's *Delivery Summary* row, bump phase hours (estimate + 20%), refresh the executive summary. **Do NOT** add a per-commit timeline or per-feature deliverables list (removed by design).
-   - `docs/process/project-evaluation.md` — feature scorecard, delivery table, resolved defects
-   - `docs/reference/architecture.md` — new infrastructure/architecture patterns
-   - `docs/testing/testing-plan.md` — test count progression, scenarios awaiting coverage
-   - `docs/process/dev-workflow.md` — any threshold/process changes
-   - `.kiro/steering/saranidhi-spec.md` — tech stack updates
-   - **root `STATUS.md`** — refresh the 35-line executive summary (powers the personal cetana dashboard) — **mandatory**
-   - **`docs/testing/releases/vX.Y.Z/smoke-test.md`** — add scenarios for new features — **mandatory**
-   - **User Guide content** — refresh guide sections affected by sprint changes — **mandatory**
-2. Commit, push, create docs-only PR. **Owner reviews and merges.**
+Leftovers a build PR did not carry (a tracker or backlog fix, a `RESUME.md` refresh, a Decision
+Journal entry, a link fix) go into **one docs-only tidy PR**, not one PR per merge:
+- Cut it after **2 to 3 merges** or at the **end of a working session**, whichever comes first.
+- Cut it **sooner** when the next brief or review depends on a fact the merges changed.
+- Branch `docs/tidy-<first>-<last>` (for example `docs/tidy-337-339`); `just validate-docs` green;
+  the owner merges it like any PR. While a tidy PR is open, add further leftovers to it.
+- Never delete a merged branch before reading its PR live as `MERGED`.
 
-**Hours estimation rule:** AI-estimated active time + 20% buffer (owner-approved).
+### `/sprint-done` — retired (2026-12-22)
+
+There is no sprint container to close. Close-out rides the build PR; leftovers go into the batched tidy.
+
+### `/sprint-update` — retired (2026-12-22)
+
+Its per-unit jobs moved into the build PR (above). `STATUS.md` and the portfolio refresh moved to
+`/release-update`. The valuation and evaluation reports it used to update are frozen.
 
 ---
 
@@ -225,7 +235,7 @@ cetana-family vocabulary):
 > **Sprint dossier convention:** transactional per-sprint docs (impl summary, test summary,
 > index) live in `docs/process/sprints/sprint-N-<slug>/`; the **Kiro Spec** (the contract)
 > lives in `.kiro/specs/<id>/`. Durable/cumulative docs (root `SPRINT_TRACKER.md`,
-> `BACKLOG.md`, valuation, evaluation, this workflow) stay put. Sprint 37 is the worked example.
+> `BACKLOG.md`, this workflow) stay put. Sprint 37 is the worked example.
 
 Rules: delegated work is on its own branch; only files in the spec's scope; **no
 lint-loosening to force analyze-clean** (verify `analysis_options.yaml` isn't weakened);
@@ -254,8 +264,7 @@ Quick-fix protocol for defects found after merge.
 3. Validate: `flutter analyze --fatal-infos` + `flutter test`
 4. Commit with `fix(sprintN): <description>`
 5. Push, create PR, merge
-6. Append a row to "Resolved Defects" table in `docs/process/project-evaluation.md`
-7. Increment hours in `docs/process/project-valuation-report.md` if significant time spent
+6. In the same PR: a `CHANGELOG.md` "Fixed" entry and the `BACKLOG.md` defect row closed
 
 ---
 
@@ -264,6 +273,12 @@ Quick-fix protocol for defects found after merge.
 Three-phase production promotion with smoke test quality gate.
 
 #### Phase 1: `/release-start`
+
+> **Release freeze (owner decision 2026-12-22, from Nidhi Seermai):** from the moment `/release-start`
+> opens the release PR until the owner pushes the `vX.Y.Z-web` tag, **nothing merges to `main` except
+> fixes for that release on the release branch.** This covers every PR, docs-only included. Other PRs
+> may be opened and reviewed but wait; the Operator says so when it writes a brief or a review during
+> a freeze. `RESUME.md` states when a freeze is on.
 
 Prepares the smoke test execution.
 
@@ -312,7 +327,8 @@ Post-release documentation closure (light touch-up).
    - `docs/testing/releases/vX.Y.Z/release-notes.md` — **finalize** the release-notes doc to match exactly what the owner published (tag / target / title / body), so it is the permanent, auditable record of the release
    - `docs/testing/smoke-test-results.md` — add the version row (✅ PASS, date, scenarios)
    - `CHANGELOG.md` — set release date (remove "Pending")
-   - `docs/process/project-valuation-report.md` — refresh executive summary (prod version) + confirm the sprint's Delivery Summary row is 🚀
+   - root `STATUS.md` — refresh the 35-line executive summary, then regenerate the portfolio (`python3 _my_works/portfolio/generate.py`, skipped if the symlink is absent)
+   - `RESUME.md` — new prod version and the next milestone
    - `SPRINT_TRACKER.md` (root) — flip the sprint's overview row to ✅ 🚀 and refresh the "Current state" note to the new prod version
    - **`README.md` — refresh the "Current Status" block** (Production version, Sprints Delivered, Total PRs, Latest, Next). *(Mandatory — the README is the most stakeholder-visible doc; it drifted at v1.6.0→v1.7.0 because it wasn't on this checklist.)*
 3. Run `just validate-docs --strict` (must exit 0 with zero errors or stale stamps)
@@ -359,6 +375,51 @@ Starting in Sprint 46, web E2E smoke scenarios (S1–S6: onboarding import, in-p
 - **Execution:** Trigger on-demand via `.github/workflows/e2e.yml` (`workflow_dispatch`) against preview or staging deployments with `VERCEL_AUTOMATION_BYPASS_SECRET`, or locally via `pnpm test`.
 - **Runtime:** Measured wall-clock runtime is ~1.4 minutes (compared to ~1h48m manual baseline).
 - **Gate Scope:** Automated smoke covers scripted regression scenarios; human visual/UX/Tamil verification remains the final gate before production promotion.
+
+---
+
+## QA Sign-off Gate — CI green, not just the preview
+
+> Moved here on 2026-12-22 from the frozen `AI_COLLABORATION_FRAMEWORK.md` §4 (text unchanged).
+
+> **A green Vercel preview is NOT sign-off.** Before merging any release or
+> promotion PR, confirm the required CI checks are green:
+> - On a PR to `main`: **"Analyze, Fast Tests & Build"** (`ci.yml`) **and**
+>   **"Full Test Suite + Coverage"** + **"Integration Tests (Web)"**
+>   (`ci-full.yml`) — the full suite now runs on PRs into `main`, not only at
+>   merge-to-main / prod promotion, so widget tests, the coverage gate, and
+>   integration tests all gate pre-merge.
+> - On `main → prod`: the same **"Full Test Suite + Coverage"** + **"Integration
+>   Tests (Web)"** checks (heavier `ci-full.yml`).
+>
+> **"Integration Tests (Web)" is now a trustworthy REQUIRED gate.** Sprint 36
+> (v1.6.0) removed the job's `continue-on-error` and added a bounded ChromeDriver
+> readiness poll, so it no longer shows red for information — it blocks like every
+> other required check. "CI green" therefore means *all **required** checks green*.
+>
+> *v1.5.0 proof: a literal `\n` syntax error and an 18%-vs-19% coverage shortfall
+> both passed the Vercel preview but failed CI; stale integration tests only
+> surfaced on the `main → prod` trigger. The preview alone would have shipped a
+> broken build.*
+>
+> *v1.6.0 proof: `ci-full` only ran at merge-to-main, so PRs that were green on CI
+> Fast (which omits widget tests + coverage) still reddened `main` after merge — a
+> real About-card `RenderFlex` overflow and a real-DB widget-test crash surfaced
+> only in the full suite. The fix was to run `ci-full` on PRs into `main` so the
+> full gate is pre-merge, not post-merge.*
+
+## Bug Found During QA-Verify — feedback loop
+
+> Moved here on 2026-12-22 from the frozen `AI_COLLABORATION_FRAMEWORK.md` §5 (text unchanged).
+
+When QA-Verify finds a bug during smoke testing:
+
+1. **Log it** in `docs/testing/releases/vX.Y.Z/smoke-test.md` — scenario, expected vs. actual, and (if known) root cause.
+2. **The Executor fixes it on the same branch (Single-PR rule)** (the sprint or release/PR branch) as a **new commit — never `git --amend` after a CI failure.**
+3. **QA re-verifies the specific failed scenario** (targeted, not a full re-run) on the updated build.
+4. Only then proceed.
+
+*v1.5.0 proof: the `rootNavigator` nav-bar fix was applied on the release branch and re-verified via a targeted J/M scenario pass on commit `969bb4f`.*
 
 ---
 
@@ -548,6 +609,25 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/):
 ---
 
 ## Lessons Learned / Gotchas
+
+### How learnings are kept (moved from the frozen framework §8 on 2026-12-22)
+
+The reason this collaboration *matures* rather than repeating mistakes is a
+persistent memory of decisions and lessons, kept outside of chat history.
+
+**What to capture:**
+- **Decisions & rationale** (e.g., "birth bird is permanent, derived from birth Paksha").
+- **Protocol/process changes** (e.g., "version bump is the first commit of `/release-start`").
+- **Gotchas & failure lessons** (e.g., "green Vercel preview ≠ green CI"; "drift `addColumn` needs an existence check").
+- **Deferred items & reasons** (so they resurface in `/plan-start`).
+
+**How (Saranidhi-specific mechanism):**
+- **Cross-project preferences / decisions / gotchas** → **Kiro learnings** (durable, recalled every session).
+- **Repository-specific conventions/rules** → `.kiro/steering/` in the repo, or the relevant `docs/` file.
+
+**When:** at the moment a decision is confirmed or a lesson is learned — not batched later. The agent that surfaces it writes it; the Human confirms non-obvious ones.
+
+### Lessons
 
 > Captured from production incidents and CI failures. Refer to these before making similar changes.
 

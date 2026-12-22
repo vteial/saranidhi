@@ -1,6 +1,11 @@
 # AI Team Collaboration Framework — Saranidhi
 
-> **Reviewed:** v1.13.0-web · Slimmed 2026-12-22 (Wave 2 consolidation) · **Next review:** every release (docs-audit gate) + whenever a protocol/gate/flow changes.
+> **FROZEN 2026-12-22 (owner decision): no longer updated; kept as history.** Its unique parts moved:
+> repo family → [`docs/process/repos-and-workspaces.md`](docs/process/repos-and-workspaces.md); QA sign-off gate,
+> QA bug loop and the learnings layer → [`docs/process/dev-workflow.md`](docs/process/dev-workflow.md); Flows 1 and 2 →
+> [`docs/process/doctrine-flows.md`](docs/process/doctrine-flows.md). Rules and roles: [`AGENTS.md`](AGENTS.md) and `.kiro/steering/`.
+
+> **Reviewed:** v1.13.0-web · **Next review:** none (frozen 2026-12-22).
 
 > **Authority and vocabulary.** The process is written in **roles**: **Operator** (plan / Spec /
 > review / govern; never merges) · **Executor** (`/spec-run` build and QA-Verify; opens a PR, then
@@ -31,7 +36,7 @@ Human is the sole merge and release authority.**
 | :- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1** | **Knowledge Capture** | New source material (workshop video, book, notes) | Captures to a corpus doc on a `docs/*-capture` branch, strictly scoped | Designs the capture prompt, verifies scope, opens the PR | Merges | Corpus doc under `docs/research/` |
 | **2** | **CONF Resolution** | An open confirmation or cross-source conflict | Optionally verifies a proposal against sources | Presents each CONF (Tier 1 first); scribes the owner's decision | **Adjudicates** and merges | Resolved CONF entry in the corpus |
-| **3** | **Feature / Engine Sprint** | Backlog item scheduled | `/spec-run <id>`: implements, local gate green, opens the PR, STOPs | Authors and merges the Spec first (`/plan-done`); `/review-pr`; `/sprint-done`; `/sprint-update` | Merges; later tags | Kiro Spec `.kiro/specs/<id>/` plus the sprint dossier `docs/process/sprints/sprint-N-*/` |
+| **3** | **Feature / Engine Sprint** | Backlog item scheduled | `/spec-run <id>`: implements, local gate green, opens the PR, STOPs | Spec tier: authors and merges the Spec first (`/plan-done`); Brief tier: writes the brief; `/review-pr` | Merges; later tags | Kiro Spec `.kiro/specs/<id>/` plus the sprint dossier `docs/process/sprints/sprint-N-*/` |
 | **4** | **Release** | Sprints on `main` ready to promote | Smoke test on the PR preview (QA-Verify) | `/release-start`, `/release-finish`, `/release-update` | Merges release and prod PRs; **creates the tag** | Release dossier `docs/testing/releases/vX.Y.Z/` |
 
 > Flow 1 feeds Flow 2; Flows 1 and 2 produce the CONF-resolved corpus that Flow 3 derives features
@@ -184,7 +189,7 @@ When QA-Verify finds a bug during smoke testing:
 
 The Operator and the Executor push branches, open PRs and validate CI, but **never merge to
 `main` or `prod` and never create tags.** The Human is the sole merge and release authority. This
-applies to every protocol (`/plan-done`, `/spec-run`, `/review-pr`, `/sprint-done`,
+applies to every protocol (`/plan-done`, `/spec-run`, `/review-pr`,
 `/release-start`, `/release-finish`, `/release-update`). Full rule: `collaboration-guardrails.md` §1.
 
 ---
@@ -244,7 +249,5 @@ This framework describes the **collaboration model**. It links to the operationa
 | `docs/testing/smoke-test-results.md` | Smoke-test results index |
 | `docs/governance/DECISION-JOURNAL.md` | Why decisions were made |
 
-> **Freshness rule:** when a protocol, gate or flow changes, update `docs/process/dev-workflow.md`
-> **and** this framework in the **same PR**. This doc is on the per-release **docs-audit** gate
-> (its `> Reviewed:` stamp is bumped when checked).
+> **Freshness rule (retired 2026-12-22):** this doc is frozen; update `docs/process/dev-workflow.md` only.
 

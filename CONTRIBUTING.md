@@ -118,7 +118,7 @@ This project uses [Kiro](https://kiro.dev) for AI-assisted development:
 
 - **`AGENTS.md`** — Entry point: roles, process, standing Definition-of-Done criteria
 - **`RESUME.md`** — Where the project stands; read first when returning after a break
-- **`.kiro/steering/`** — Auto-loaded rules (`collaboration-guardrails.md`, `executor-antigravity.md`, `saranidhi-spec.md`, `test-authoring.md`)
+- **`.kiro/steering/`** — Auto-loaded rules (`collaboration-guardrails.md`, `executor.md`, `saranidhi-spec.md`, `test-authoring.md`)
 - **`.kiro/specs/<id>/`** — Kiro Specs: the contract for each unit of work
 - **`.kiro/product.md`** — Product requirements
 - **`.kiro/design.md`** — Technical design

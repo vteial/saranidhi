@@ -25,7 +25,7 @@ repo and see the same list; the bodies are stack-specific. Saranidhi is **local-
 Run `just` (or `just --list`) any time for this list. Each recipe has a **slash mirror**
 — the slash form is a cetana-style skill at `.kiro/skills/<name>/SKILL.md` that an agent
 (Operator/Executor) follows; the `just` recipe is the executable surface it invokes. The
-lifecycle slash commands (`/plan-start … /sprint-done`) are materialized the same way; see
+lifecycle slash commands (`/plan-start … /release-update`) are materialized the same way; see
 [`.kiro/skills/README.md`](../../.kiro/skills/README.md) for the full family.
 
 | Family verb | `just` recipe | Slash | What it does (Saranidhi / Flutter) |
@@ -39,7 +39,7 @@ lifecycle slash commands (`/plan-start … /sprint-done`) are materialized the s
 | **Staging status** | `just status-staging` | `/status-staging` | Probes the live Vercel staging + prod edges (HTTP code + latency). |
 | **Docs audit** | `just validate-docs` | `/validate-docs` | Runs `scripts/validate_docs.py`: checks relative links, anchors (GitHub slugs + HTML `<a id/name>`), durable-doc freshness stamps, and deprecated command names. Pass `--strict` to fail on stale `> **Reviewed:**` stamps. |
 
-> **Lifecycle commands** (`/plan-start`, `/spec-run`, `/review-pr`, `/sprint-done`, …) are
+> **Lifecycle commands** (`/plan-start`, `/spec-run`, `/review-pr`, `/release-start`, …) are
 > **Layer A** and live in [`dev-workflow.md`](dev-workflow.md) — they are process protocols,
 > not `just` recipes.
 

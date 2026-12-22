@@ -25,7 +25,7 @@ The owner is the sole merge/release authority.
 ### 0. State guard (phase-aware)
 - **An open PR exists (verification recorded) ⇒ proceed.**
 - **No open PR (missing prerequisite) ⇒ ALERT + HOLD:** "Nothing to review — run `/spec-run <id>` first."
-- **Already merged (redundant) ⇒ skip + continue:** "PR #NN is already merged — proceed to `/sprint-done`."
+- **Already merged (redundant) ⇒ skip + continue:** "PR #NN is already merged — its close-out rode the build PR; put any leftover into the batched tidy."
 - The guard is a tripwire, never a bypass: this skill **never merges or auto-approves** regardless of state.
 
 ### 1. Identify the PR
@@ -85,7 +85,7 @@ git show <branch>:CHANGELOG.md | grep -c "TSK-xxx"   # expect >= 1
 - **STOP.** Ask the owner to explicitly approve or request changes. Do not merge, tag, approve, or push.
 
 ### 7. On explicit owner approval only
-- Note the merge is **squash-merge, delete branch, no force-push**; lockstep tidy + release at `/sprint-done`/`/release-*` follows.
+- Note the merge is **squash-merge, delete branch, no force-push**; close-out is checked in the build PR itself; leftovers go into the batched tidy; release at `/release-*`.
 - Absent explicit approval, remain held.
 
 ## Rules

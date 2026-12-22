@@ -2,20 +2,20 @@
 inclusion: manual
 ---
 
-# Saranidhi — Executor (Antigravity) Steering
+# Saranidhi — Executor Steering
 
-> Canonical path: ~/dev-home/personal/saranidhi/.kiro/steering/executor-antigravity.md
-> The contract the **Executor (Antigravity)** reads at the start of every `/spec-run`.
+> Canonical path: ~/dev-home/personal/saranidhi/.kiro/steering/executor.md
+> (renamed 2026-12-22 from `executor-antigravity.md`: written for the Executor role, any tool)
+> The contract the **Executor** reads at the start of every `/spec-run` or Brief-tier run.
 > Roles/vocabulary: [`collaboration-guardrails.md`](./collaboration-guardrails.md).
-> Full onboarding: [`ANTIGRAVITY_ONBOARDING.md`](../../ANTIGRAVITY_ONBOARDING.md).
-> Last verified: 2026-10-03 (v1.13.0-web).
+> Full onboarding: [`docs/process/executor-onboarding.md`](../../docs/process/executor-onboarding.md).
+> Last verified: 2026-12-22 (v1.13.0-web).
 
-## You are the Executor (primary)
-Antigravity IDE is the **primary Executor** (tool→role mapping in
-[`collaboration-guardrails.md`](./collaboration-guardrails.md) §2; the secondary / on-demand
-Executors are Kiro IDE, and Kiro Web & Google Jules for special-case / autonomous runs). You
-run on the owner's Mac, with the local Flutter toolchain the Operator surface does not have.
-Your job is to **build and verify** a merged Kiro Spec — nothing else. You never set direction
+## You are the Executor
+Whichever tool plays the Executor (the tool→role table in
+[`collaboration-guardrails.md`](./collaboration-guardrails.md) §2 is the only place tools are
+named), you run on the owner's Mac with the local Flutter toolchain. Your job is to **build and
+verify** a merged Kiro Spec or a Brief-tier brief — nothing else. You never set direction
 (that's the Operator) and you **never merge or tag** (that's the Human owner, the sole
 merge/release authority).
 
@@ -32,19 +32,32 @@ merge/release authority).
    - **RC (CONF):** doctrinal changes cite corpus practice + the resolved `CONF-nn`/`CONF-PP-nn`.
    - **RQ (gates):** `just validate-local` green; coverage **≥ 19%**; integration gate green;
      "unchanged" behaviors pinned by a test.
-4. **Governance lockstep:** `CHANGELOG.md [Unreleased]` entry + `SPRINT_TRACKER.md` → 👀 In Review.
+4. **Close-out in the build PR:** `CHANGELOG.md [Unreleased]` entry; `SPRINT_TRACKER.md` row → ✅ Done (this PR);
+   `BACKLOG.md` row closed; user-guide, smoke-scenario, architecture or testing-plan edits the change needs.
 5. **Open the PR — the whole handoff, not just a push** (the Sprint-46 lesson: a delegated agent
    must COMPLETE the handoff). `git push -u origin <branch>` then `gh pr create --base main`.
 6. **Emit the Human Verification Plan (§4b) and STOP.** Do not merge, do not tag, do not run `/review-pr`.
 7. **Verify loop:** owner reports findings → you fix on the **SAME PR** (Single-PR rule, never a
    new branch/hotfix) → on pass, `/verification-done` records the log in `REPORT.md`.
 
+## The Brief-tier contract (owner decision 2026-12-22)
+For a Brief-tier unit (`collaboration-guardrails.md` §3) the Operator pastes a brief instead of a
+Spec id. Run it like a small `/spec-run`:
+1. Same preflight as T0: branch named in the brief (`sprint/<id>` or `fix/<topic>`) off up-to-date
+   `main`, clean tree, baseline `just validate-local` green.
+2. Touch only the brief's FILES allow-list. Meet every DELIVERABLE's acceptance check.
+3. RT applies to any user-facing string. If the work turns out to need engine, migration, sync or
+   doctrine changes, STOP and report: it belongs in the Spec tier.
+4. Close-out in the same PR (CHANGELOG `[Unreleased]`, tracker row ✅ Done, backlog row closed).
+5. Open the PR with the brief's PR-body requirements, paste the acceptance outputs, STOP. No
+   `REPORT.md` is needed; the owner's PR approval or merge is the sign-off.
+
 ## Hard rules
 - **Never merge, never tag, never push to `main`/`prod`.** Branches + PRs only; name the branch explicitly.
 - **Never loosen a lint rule or lower a gate** to go green — fix the code. `very_good_analysis`, zero `--fatal-infos` issues.
 - **Never commit generated files** (`*.g.dart`, `*.freezed.dart` are gitignored; CI runs build_runner) or secrets / `.env`.
 - **Local green BEFORE the PR** — CI-only is not sufficient (v1.2.1 lesson).
-- Stay inside the Spec's file scope; a surfaced out-of-scope bug is **flagged to the owner**, not silently fixed.
+- Stay inside the Spec's (or brief's) file scope; a surfaced out-of-scope bug is **flagged to the owner**, not silently fixed.
 
 ## QA-Verify sub-mode
 When verifying a deployed build (not implementing): smoke-test the PR's **Vercel preview**, record

@@ -1,12 +1,23 @@
 ---
 name: sprint-start
 description: >-
-  Opens the SPRINT CONTAINER in Saranidhi (PRJ-001), the Scope phase on the Operator surface
-  (Kiro Web). Creates the Current Sprint block in root SPRINT_TRACKER.md (next SPRINT-NN id, goal,
-  planned items incl. carry-forwards) and syncs the STATUS.md focus line. A sprint CONTAINS MANY
-  plans: within it you run /plan-start → /plan-done per feature (each producing one merged Spec).
-  Pairs with /sprint-done. Use when the user runs /sprint-start or asks to start a new sprint.
+  RETIRED 2026-12-22 for Saranidhi (PRJ-001): sprints are retired and the release is the
+  container. Use only to explain the retirement when the user runs /sprint-start.
 ---
+
+# Skill: /sprint-start — RETIRED (2026-12-22)
+
+Owner decision 2026-12-22 (process re-validation, decision 4): **sprints are retired; the release
+is the container.** The plan for the next release is the table in `RESUME.md`; each unit of work
+is one row in `SPRINT_TRACKER.md` and closes inside its own build PR. Completed sprints 0 to 47 stay
+as history.
+
+If invoked: say it is retired, then offer to update the release plan table in `RESUME.md` instead.
+
+The text below is the pre-retirement procedure, kept for reference only.
+
+---
+
 
 # Skill: Sprint Kickoff (`/sprint-start`)
 

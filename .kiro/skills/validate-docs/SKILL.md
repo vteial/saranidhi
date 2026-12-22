@@ -3,7 +3,7 @@ name: validate-docs
 description: >-
   Audits Saranidhi (PRJ-001) docs — broken links/anchors + per-section freshness stamps
   (`Last verified` / `> Reviewed:`). Mirrors `just validate-docs`. Use when the user runs
-  /validate-docs or before a /sprint-update / /sprint-done / release docs PR.
+  /validate-docs or before a docs PR, the build PR's close-out, or a release docs PR.
 ---
 
 # Skill: Validate Docs (`/validate-docs`)
@@ -28,6 +28,6 @@ HTML `<a id/name>` anchors), durable-doc freshness stamps (`> **Reviewed:** vX.Y
 command names outside the allowlist.
 
 ## Rules
-- The pre-flight gate before `/sprint-update`, `/sprint-done`, and the release docs PRs.
+- The pre-flight gate before docs PRs, build PRs that carry close-out edits, and the release docs PRs.
 - Read-only audit — reports; it does not rewrite stamps (that's the lockstep skills' job).
 - Honor the owner's doc convention: every durable doc carries its canonical `~/...` self-path + per-section verified dates.

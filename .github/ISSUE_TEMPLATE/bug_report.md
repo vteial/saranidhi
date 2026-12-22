@@ -40,6 +40,6 @@ If applicable, add screenshots to help explain the problem.
 ---
 
 <!--
-After resolving, add to Resolved Defects in docs/project-evaluation.md:
-| Description | Root cause | Resolution | Sprint |
+Track this defect as a BACKLOG.md row. The fix PR adds a CHANGELOG.md "Fixed" entry and closes the row
+(the old Resolved Defects table in docs/process/project-evaluation.md is frozen since 2026-12-22).
 -->

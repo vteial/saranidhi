@@ -25,12 +25,35 @@
       to the Spec's file list.
 - [ ] Engine firewall: state the check that no engine file is in the diff when none should be.
 
-## 2. The handoff
+## 2. The handoff (Spec tier)
 
 1. `/plan-done` opens the docs PR that merges the Spec to `main`. The owner merges it.
 2. Confirm with `git log origin/main` that the Spec is on `main`.
 3. The owner gives the Executor one line: `/spec-run <spec-id>`.
 4. Do not stack PRs. The Executor cuts `sprint/<spec-id>` from up-to-date `main`.
+
+## 2b. Brief-tier format (owner decision 2026-12-22)
+
+For Brief-tier units (`collaboration-guardrails.md` §3) the Operator writes the brief in chat, never
+in the repo. Give it twice in the same reply: a **Formatted** version to read and a **Raw** version in
+one copyable code block. Adapted from Nidhi Seermai's `docs/process/brief-template.md`.
+
+Sections, in order:
+1. **Header:** item id (`TSK-...` or backlog row), title, Executor surface, base (fresh `origin/main`;
+   the Executor reports the sha it branched from), branch name.
+2. **Goal**, with the root cause for a defect, and what must NOT change.
+3. **DELIVERABLES**, numbered. Each has *Do* and *Acceptance*; an acceptance is a command and its
+   expected output, a grep, or a test name. "Never invent" style rules get a testable check.
+4. **FILES THE PR MAY TOUCH:** an allow-list. Always allow `CHANGELOG.md` and `SPRINT_TRACKER.md`.
+5. **DO NOT:** the traps for this item (neighbouring work, tempting refactors, engine files).
+6. **RULES:** local green before the PR; RT (EN + pure Tamil via ARB, Tamil mode eyeballed) for any
+   user-facing string; push by explicit branch name; commit then push in sequence; never merge or tag.
+7. **VERIFY BY EYE** (UI items): screens, widths (375, 768, 1280 px), EN and TA, light and dark.
+8. **PR BODY REQUIREMENTS:** the full report in the PR body (base sha, deliverable-by-deliverable
+   acceptance outputs, `just validate-local` summary, screenshots for UI), then STOP.
+
+Size rule: one item, one branch, one PR. More than about six deliverables or two areas means split it,
+or move it to the Spec tier.
 
 ## 3. PR review (`/review-pr`)
 

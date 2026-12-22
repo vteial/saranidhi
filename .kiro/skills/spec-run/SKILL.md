@@ -20,7 +20,7 @@ human gate (`/review-pr`). It **never merges and never tags** — the owner is s
 
 ### Lifecycle position & merge-first
 ```
-/plan-start* → /plan-done   →   /spec-run <id>   →   /verification-done  →  /review-pr <PR>  →  /sprint-done
+/plan-start* → /plan-done   →   /spec-run <id>   →   /verification-done  →  /review-pr <PR>  →  owner merge
   (Operator — merges Spec)       THIS SKILL             (Executor)            (Operator gate)      (Record)
 ```
 - **Merge-first (precondition):** the Spec is merged to `main` during `/plan-done`. That's what
