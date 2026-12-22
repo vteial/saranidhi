@@ -96,3 +96,37 @@ project and spends attention on product, not on re-learning process per repo.
 - **Outcome:** `~/my-works/caddy/cetana-self-hosting-notes.md` (deferred plan).
 
 > **Session meta.** Division of labor: owner set every direction and gated every merge; Operator (Kiro Crew) built the `~/my-works` tooling and the Saranidhi wiring PR, never merged. Course-correction: the initial "daily refresh cron" was reconsidered to an event-driven lifecycle step before building (D2). Discovery: rbac-platform's `STATUS.md` (PRJ-002) landed mid-session, so the dashboard renders both projects. Scope discipline: a pre-existing untracked `ios/Podfile` with no gitignore rule was flagged, not silently committed or ignored (left for an owner decision).
+
+---
+
+## Entry 003 — Resuming after a gap: standardize on the siblings, then fix the CI the gap hid
+
+**Date:** 2026-12-22 · **Contributor(s):** Eialarasu (`vteial`, human-directed), AI-assisted (Operator) · **Mode:** Operator (Kiro Crew) · **Outcome:** PRs #325 (RESUME, AGENTS, checklists, cleanup plan), #326 (export removal), #327 (Wave 1 stale docs), #328 and #329 (Flutter pin in CI and Vercel), #330 (toolchain plan), #331 (Spec `lockfile-commit`)
+
+> The owner returned after a 19-day gap with no context. Reasons for owner choices are recorded only where the owner stated them; otherwise the entry says "owner decision".
+
+### D1 — Standardize Saranidhi against Nidhi Seermai and Arivagam Lab, starting with a committed `RESUME.md`
+- **Trigger:** The owner lost the project context. A comparison showed Saranidhi is the reference for the process spine but lacked the context-recovery pieces the two newer repos added: a root resume file, a fuller `AGENTS.md`, Operator checklists.
+- **Options:** `RESUME.md` only; the full set (resume, `AGENTS.md`, checklists, `STATUS.md` touch-up); the full set plus process-doc consolidation; the full set plus a real `validate-docs` Spec.
+- **Decision & rationale:** The full set as scoped, plus a written plan to clean outdated docs and files. Owner decision; the plan was staged in waves so each wave is a separate PR. _(Contributor: Eialarasu)_
+- **Outcome:** PR #325; `docs/process/docs-cleanup-plan.md`.
+
+### D2 — Remove the tracked journal export from the public repo but keep git history
+- **Trigger:** The cleanup survey found `data/exports/saranidhi_backup_2026-07-15-1034.json` (1 profile, 46 journal entries) tracked in a public repo.
+- **Options:** keep it as accepted test data; remove it and keep history; remove it and purge history (force push).
+- **Decision & rationale:** Remove the file and keep history. Owner decision; no reason was stated and none is inferred. Old copies remain in history and in any clones. _(Contributor: Eialarasu)_
+- **Outcome:** PR #326 (file removed, `data/exports/*` gitignored, rule added to `AGENTS.md`).
+
+### D3 — Pin Flutter 3.47.5 in CI and in the Vercel build
+- **Trigger:** #326's CI failed on `flutter pub get`. Cause: `flutter-action` with `channel: stable` floats; stable now ships Dart 3.14.4; `pubspec.lock` is gitignored so every run resolves fresh. The last green CI on `main` was 2026-10-27; docs-only merges skip CI, so the break was latent.
+- **Options:** pin the version; commit the lock only; upgrade the dependencies to Dart 3.14 now.
+- **Decision & rationale:** Pin first (smallest change that restores green and protects the v2.0.0 release path). The Operator proposed, the owner merged. While checking, the Operator found `scripts/vercel_build.sh` floated too (`git clone -b stable`), which would have failed the release build, and fixed it in a second PR. _(Contributor: Operator proposed; Eialarasu merged)_
+- **Outcome:** PR #328 (CI), PR #329 (Vercel). CI green on both.
+
+### D4 — Commit `pubspec.lock` first; upgrade dependencies for Dart 3.14 only after v2.0.0
+- **Trigger:** The pin hides the dependency conflict but does not remove it, and floating resolution caused the outage.
+- **Options:** commit the lock now and upgrade later; upgrade now; do neither and rely on the pin.
+- **Decision & rationale:** Lock now (small, no behaviour change, makes the later upgrade a reviewable diff), upgrade after v2.0.0 so a dependency change does not disturb code generation next to the release. The Operator proposed and wrote the plan; the owner merged #330 and told the Operator to proceed. Until the upgrade lands, do not upgrade the Homebrew Flutter on build machines. _(Contributor: Operator proposed; Eialarasu approved by merging and proceeding)_
+- **Outcome:** `docs/process/toolchain-lockfile-plan.md` (#330); Spec `lockfile-commit` (#331); the upgrade Spec `toolchain-dart-3-14` is not yet written.
+
+> **Session meta.** Division of labor: the owner directed every step and merged every PR; the Operator wrote the docs and the two CI and deploy pins and never merged. Honest misses and corrections: the Operator first reported `STATUS.md` as stale, but #323 had already reconciled it, so only its date was updated. The first re-run of #326's CI reused the old merge commit and failed again; the fix was to update the PR branch from `main`. The CI and Vercel pins are deploy-path changes that the routing rule sends through a Spec; they went as small `fix/*` PRs with their own CI as proof, and the PR bodies said the owner could require a Spec instead. The Vercel preview for #329 could not be confirmed through the API. A host policy block on one large shell command was handled by writing the Spec files with the file tool.
