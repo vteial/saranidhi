@@ -166,3 +166,42 @@ project and spends attention on product, not on re-learning process per repo.
 - **Outcome:** guardrails §6, `dev-workflow.md` `/release-start`; `RESUME.md` shows the freeze status.
 
 > **Session meta.** Division of labor: the owner made every call; the Operator measured, proposed, edited the docs and the spine, and never merged. All five decisions were batched into one PR (#340) instead of one PR each, applying D3 to the change itself. The figures in the trigger are from one day's units, not a formal measurement. Arivagam Lab does not yet have a release freeze; that repo's own chat would adopt D5 if the owner wants it.
+
+---
+
+## Entry 005 — MyHome MH-012: adopt the home-lab theme and the private deploy
+
+**Date:** 2026-12-22 · **Contributor(s):** Eialarasu (`vteial`, human-directed), AI-assisted (Operator) · **Mode:** Operator (Kiro Crew) · **Outcome:** `TSK-theme-01` (Brief tier, v2.0.0) and `TSK-private-01` (Spec tier) on the backlog; this PR records the decisions
+
+> **Trigger:** the MyHome (Lab) chat sent MH-012, asking Saranidhi to adopt the Parchment theme and the iMac private deploy used by MyHome, Nidhi Seermai and the Almanac. The Operator checked the code first: the theme was built with `ColorScheme.fromSeed` from four accents, the drift checker failed on every Parchment value, sync signs in with email and password, and the PocketBase setup had migrations but no hooks. Decisions were taken one at a time; no reason is recorded where the owner gave none.
+
+### D1 — Reverse the 2026-12-09 exclusion
+- **Options:** adopt both; theme only; deploy only; keep the exclusion.
+- **Decision:** adopt both the Parchment theme and the private deploy. Owner decision. _(Contributor: Eialarasu)_
+
+### D2 — Lift the build pause
+- **Options:** lift for all build work; lift for MH-012 only; keep the pause and write specs only.
+- **Decision:** lift the pause for build work. Owner decision. _(Contributor: Eialarasu)_
+
+### D3 — Saved accents after the change
+- **Options:** keep users' chosen accents; reset everyone to Parchment once.
+- **Decision:** keep chosen accents; only a saved "Default" becomes Parchment. New installs and System mode open in Parchment. The mapping happens when the setting is read, so re-imported old exports map too. Owner decision. _(Contributor: Eialarasu)_
+- **Constraint noted by the Operator:** Parchment reuses the existing "Default" label, so no new Tamil is needed; Stone, Forest and Ink would each need a new Tamil label and are not offered.
+
+### D4 — Theme timing
+- **Options:** inside v2.0.0; after v2.0.0.
+- **Decision:** ship the theme inside v2.0.0, with its own smoke-plan rows. Owner decision. _(Contributor: Eialarasu)_
+
+### D5 — Data in the private PocketBase
+- **Options:** start empty; copy from Fly once; seed a test account only.
+- **Decision:** start empty; devices sync into it from their local data. Owner decision. _(Contributor: Eialarasu)_
+
+### D6 — Backups
+- **Options:** nightly backup with an iCloud copy; manual backup recipe only.
+- **Decision:** nightly backup with an iCloud copy and a staleness check. Owner decision. _(Contributor: Eialarasu)_
+
+### D7 — Production guard hook
+- **Options:** add a guard hook; skip it.
+- **Decision:** add a production guard hook, launched with an absolute `--hooksDir` and confirmed by a failing run. Owner decision. _(Contributor: Eialarasu)_
+
+> **Session meta.** Not possible as asked, and recorded instead: extra palettes (new Tamil), automatic carry-over of practice data to the private site (browser storage is per site address; export/import or sync move it), an OAuth redirect URI (not used). The GitHub settings (MH-012 C) are the owner's to change.
