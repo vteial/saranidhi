@@ -21,6 +21,7 @@ All project documentation, grouped by context. The AI team operating model lives
 | Doc | Purpose |
 |-----|---------|
 | [dev-workflow.md](process/dev-workflow.md) | Sprint/release protocols (`/plan-start` · `/plan-done` · `/sprint-*` · `/spec-run` · `/release-*`), branching, CI gates, lessons/gotchas |
+| [repos-and-workspaces.md](process/repos-and-workspaces.md) | The repo family (`saranidhi`, `saranidhi-e2e`, `saranidhi-book`) and cross-repo handoff |
 | [doctrine-flows.md](process/doctrine-flows.md) | Saranidhi-only Knowledge Capture + CONF Resolution flows |
 | [dev-setup.md](process/dev-setup.md) | Local development environment setup |
 | [brief-template.md](process/brief-template.md) | Operator checklists: Spec pre-flight, handoff, PR review, common mistakes |

@@ -134,6 +134,7 @@ Full rules: `AGENTS.md`, `.kiro/steering/`, and the firm-wide spine
 | Per-feature change log | `CHANGELOG.md` |
 | Specs (contract) | `.kiro/specs/<id>/` |
 | Why we decided X | `docs/governance/DECISION-JOURNAL.md` |
-| Process, steering and brief checklists | `AGENTS.md`, `.kiro/steering/`, `docs/process/brief-template.md` |
+| Process, steering and brief checklists | `AGENTS.md`, `.kiro/steering/`, `docs/process/brief-template.md`, `docs/process/dev-workflow.md` |
+| Repo family and cross-repo handoff | `docs/process/repos-and-workspaces.md` |
 | Release dossiers | `docs/testing/releases/vX.Y.Z/` |
 | Doc index | `docs/README.md` |

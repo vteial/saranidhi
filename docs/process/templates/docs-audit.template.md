@@ -30,7 +30,7 @@
 | ⬜ | `docs/testing/smoke-test-results.md` | New version row added (✅ PASS, date) | n/a (index) |
 | ⬜ | `CHANGELOG.md` | Release date set (not "Pending") | n/a |
 | ⬜ | Sprint dossier `sprints/sprint-NN-*/README.md` | Links spec → impl → test → PR → release | n/a |
-| ⬜ | `AI_COLLABORATION_FRAMEWORK.md` | Any flow/role change this release | ⬜ |
+| ⬜ | `AGENTS.md` + `.kiro/steering/` | Any role, tier or gate change this release | n/a |
 
 > **Stamp rule:** each durable doc carries `> **Reviewed:** vX.Y.Z` near the top. A stamp
 > older than the current prod version is a red flag to resolve in this audit.

@@ -13,9 +13,10 @@
 > `/sprint-finish`, `/delegate`. Full map + rationale:
 > [`PROCESS_MIGRATION.md`](PROCESS_MIGRATION.md).
 
-> **See also:** [`AI_COLLABORATION_FRAMEWORK.md`](../../AI_COLLABORATION_FRAMEWORK.md)
-> — the AI team collaboration model (roles, handoffs, release lifecycle, and
-> CI/merge gates) that this workflow operates within. When a protocol or gate
+> **See also:** [`AGENTS.md`](../../AGENTS.md) and [`collaboration-guardrails.md`](../../.kiro/steering/collaboration-guardrails.md)
+> — roles, handoff tiers and gates; [`repos-and-workspaces.md`](repos-and-workspaces.md) — the repo
+> family; [`doctrine-flows.md`](doctrine-flows.md) — Flows 1 and 2. (`AI_COLLABORATION_FRAMEWORK.md`
+> is frozen since 2026-12-22.) When a protocol or gate
 > changes, update **both** docs in the same PR so they never drift.
 >
 > **Environment / ops DX** (`just setup-local · env-doctor · validate-local ·
@@ -377,6 +378,51 @@ Starting in Sprint 46, web E2E smoke scenarios (S1–S6: onboarding import, in-p
 
 ---
 
+## QA Sign-off Gate — CI green, not just the preview
+
+> Moved here on 2026-12-22 from the frozen `AI_COLLABORATION_FRAMEWORK.md` §4 (text unchanged).
+
+> **A green Vercel preview is NOT sign-off.** Before merging any release or
+> promotion PR, confirm the required CI checks are green:
+> - On a PR to `main`: **"Analyze, Fast Tests & Build"** (`ci.yml`) **and**
+>   **"Full Test Suite + Coverage"** + **"Integration Tests (Web)"**
+>   (`ci-full.yml`) — the full suite now runs on PRs into `main`, not only at
+>   merge-to-main / prod promotion, so widget tests, the coverage gate, and
+>   integration tests all gate pre-merge.
+> - On `main → prod`: the same **"Full Test Suite + Coverage"** + **"Integration
+>   Tests (Web)"** checks (heavier `ci-full.yml`).
+>
+> **"Integration Tests (Web)" is now a trustworthy REQUIRED gate.** Sprint 36
+> (v1.6.0) removed the job's `continue-on-error` and added a bounded ChromeDriver
+> readiness poll, so it no longer shows red for information — it blocks like every
+> other required check. "CI green" therefore means *all **required** checks green*.
+>
+> *v1.5.0 proof: a literal `\n` syntax error and an 18%-vs-19% coverage shortfall
+> both passed the Vercel preview but failed CI; stale integration tests only
+> surfaced on the `main → prod` trigger. The preview alone would have shipped a
+> broken build.*
+>
+> *v1.6.0 proof: `ci-full` only ran at merge-to-main, so PRs that were green on CI
+> Fast (which omits widget tests + coverage) still reddened `main` after merge — a
+> real About-card `RenderFlex` overflow and a real-DB widget-test crash surfaced
+> only in the full suite. The fix was to run `ci-full` on PRs into `main` so the
+> full gate is pre-merge, not post-merge.*
+
+## Bug Found During QA-Verify — feedback loop
+
+> Moved here on 2026-12-22 from the frozen `AI_COLLABORATION_FRAMEWORK.md` §5 (text unchanged).
+
+When QA-Verify finds a bug during smoke testing:
+
+1. **Log it** in `docs/testing/releases/vX.Y.Z/smoke-test.md` — scenario, expected vs. actual, and (if known) root cause.
+2. **The Executor fixes it on the same branch (Single-PR rule)** (the sprint or release/PR branch) as a **new commit — never `git --amend` after a CI failure.**
+3. **QA re-verifies the specific failed scenario** (targeted, not a full re-run) on the updated build.
+4. Only then proceed.
+
+*v1.5.0 proof: the `rootNavigator` nav-bar fix was applied on the release branch and re-verified via a targeted J/M scenario pass on commit `969bb4f`.*
+
+---
+
 ## Rollback Strategies
 
 ### If Issues Found After Merge
@@ -563,6 +609,25 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/):
 ---
 
 ## Lessons Learned / Gotchas
+
+### How learnings are kept (moved from the frozen framework §8 on 2026-12-22)
+
+The reason this collaboration *matures* rather than repeating mistakes is a
+persistent memory of decisions and lessons, kept outside of chat history.
+
+**What to capture:**
+- **Decisions & rationale** (e.g., "birth bird is permanent, derived from birth Paksha").
+- **Protocol/process changes** (e.g., "version bump is the first commit of `/release-start`").
+- **Gotchas & failure lessons** (e.g., "green Vercel preview ≠ green CI"; "drift `addColumn` needs an existence check").
+- **Deferred items & reasons** (so they resurface in `/plan-start`).
+
+**How (Saranidhi-specific mechanism):**
+- **Cross-project preferences / decisions / gotchas** → **Kiro learnings** (durable, recalled every session).
+- **Repository-specific conventions/rules** → `.kiro/steering/` in the repo, or the relevant `docs/` file.
+
+**When:** at the moment a decision is confirmed or a lesson is learned — not batched later. The agent that surfaces it writes it; the Human confirms non-obvious ones.
+
+### Lessons
 
 > Captured from production incidents and CI failures. Refer to these before making similar changes.
 

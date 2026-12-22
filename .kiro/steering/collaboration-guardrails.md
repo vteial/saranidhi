@@ -7,8 +7,8 @@ inclusion: always
 > Auto-loads into every session. This file holds the **process doctrine** — how we
 > work, who has authority, and the non-negotiable gates. For **code/architecture**
 > rules see [`saranidhi-spec.md`](./saranidhi-spec.md); for product, `.kiro/product.md`.
-> The full narrative lives in [`AI_COLLABORATION_FRAMEWORK.md`](../../AI_COLLABORATION_FRAMEWORK.md)
-> and [`docs/process/dev-workflow.md`](../../docs/process/dev-workflow.md) — this is the terse must-obey summary.
+> The full narrative lives in [`docs/process/dev-workflow.md`](../../docs/process/dev-workflow.md) — this is the
+> terse must-obey summary. (`AI_COLLABORATION_FRAMEWORK.md` is frozen since 2026-12-22.)
 > **Vocabulary note (cetana-labs family, adopted 2026-10-03 — see
 > [`docs/process/PROCESS_MIGRATION.md`](../../docs/process/PROCESS_MIGRATION.md)).**
 > Roles are **Operator** (Kiro) · **Executor** (Antigravity) · **Human** (owner).
