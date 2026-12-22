@@ -68,10 +68,11 @@ inclusion: auto
   emit Human Verification Plan, **STOP**. Never merges.
 - `/review-pr <PR>` — the human gate: CI + EARS DoD per-criterion + verification record.
   **Kiro never merges — owner merges.**
-- `/sprint-done` — flip tracker to "Complete (PR #N)".
-- `/sprint-update` — AFTER merge, on a separate `docs/` branch (valuation, evaluation,
-  testing-plan, User Guide / calc-methodology for capability changes, **and root STATUS.md**).
-- Valuation hours: AI-estimated time + 20% buffer.
+- **Close-out rides the build PR** (owner decision 2026-12-22): CHANGELOG, tracker (✅ Done, this
+  PR), backlog row and any user-guide / smoke / architecture / testing-plan edit go in the build PR.
+- `/sprint-done` — close the sprint container only (no per-unit close-out PR).
+- `/sprint-update` — **retired**; `STATUS.md` and the portfolio refresh move to `/release-update`.
+- Valuation and evaluation reports are **retired and frozen**; no hours bookkeeping.
 
 ## 6. Deployment
 

@@ -9,6 +9,10 @@ description: >-
 
 # Skill: Sprint Closeout (`/sprint-done`)
 
+> **Changed 2026-12-22 (owner decision):** per-unit close-out now rides the build PR and
+> `STATUS.md` (step 4) and the portfolio refresh (step 4.5) move to `/release-update`. Use this
+> skill only to close the sprint container (steps 1–3, 5).
+
 ## Objective
 Close a sprint whose work has been **verified and merged**: archive completed items, update the
 historical CHANGELOG, synchronize `STATUS.md`, and open the closeout as a docs PR the **owner

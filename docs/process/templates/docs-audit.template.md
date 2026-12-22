@@ -17,8 +17,8 @@
 |:-:|-----|--------|:--------------:|
 | ⬜ | `README.md` | Current Status block (version, sprints, PR count, Latest/Next) | n/a (status block) |
 | ⬜ | `docs/README.md` | Index still matches the doc set | n/a |
-| ⬜ | `docs/process/project-valuation-report.md` | Sprint row + hours + exec summary | ⬜ |
-| ⬜ | `docs/process/project-evaluation.md` | Defects log + test baseline current | ⬜ |
+| ⬜ | `STATUS.md` | Refreshed for this release (date, wins, focus); portfolio regenerated | n/a |
+| ⬜ | `RESUME.md` | New prod version and next milestone | n/a |
 | ⬜ | `SPRINT_TRACKER.md` | Sprint row flipped ✅ 🚀 + current-state = new version | ⬜ |
 | ⬜ | `BACKLOG.md` | Shipped items removed/moved; next-up accurate | ⬜ |
 | ⬜ | `docs/process/dev-workflow.md` | Any protocol/gate/threshold change captured | ⬜ |

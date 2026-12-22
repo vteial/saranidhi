@@ -40,8 +40,8 @@ docs/
 │                                 #   offline-verification.md, pocketbase-hosting.md, store-listing.md
 ├── governance/                   # DECISION-JOURNAL.md
 ├── process/                      # dev-setup, dev-workflow, doctrine-flows, dx-commands, brief-template,
-│                                 #   docs-cleanup-plan, PROCESS_MIGRATION, project-evaluation,
-│                                 #   project-valuation-report, sprints/ (frozen dossiers), templates/
+│                                 #   docs-cleanup-plan, PROCESS_MIGRATION, project-evaluation and
+│                                 #   project-valuation-report (both frozen 2026-12-22), sprints/ (frozen dossiers), templates/
 ├── product/                      # product-scope.md (living scope), user-guide.md
 ├── reference/                    # architecture.md, security-review.md, third-party-comparison.md,
 │                                 #   implementation-roadmap.md

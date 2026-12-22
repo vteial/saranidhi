@@ -19,12 +19,12 @@ Produce a mobile-friendly, executive-ready status for saranidhi by reading the a
 ## Steps
 1. Read root `STATUS.md` — the single source of truth (do NOT recompute metrics from git/chat; the dashboard reads this file, so the broadcast must match it).
 2. Emit the digest from its sections: Health badge, Project ID (PRJ-001), Dev Environment (💻 Local), Last Updated, Latest Deliveries & Business Wins, Current Focus & Next Milestone.
-3. If `Last Updated` is older than ~14 days, append a cadence reminder (run `/sprint-update`).
+3. If `Last Updated` is older than ~14 days, append a cadence reminder (refresh it at the next `/release-update`).
 
 ## Presentation (mobile/WhatsApp-safe)
 - `*bold*` for headings (no `**`), `_italic_` for dates, ASCII dividers (`━━━`), **no markdown tables**.
 
 ## Rules
-- **STATUS.md is the source of truth** — never fabricate or recompute; a stale STATUS.md is fixed by `/sprint-update`, not by the broadcast inventing numbers.
+- **STATUS.md is the source of truth** — never fabricate or recompute; a stale STATUS.md is fixed at `/release-update`, not by the broadcast inventing numbers.
 - Read-only.
 - Keep STATUS.md at the cetana 35-line schema so the portfolio scraper parses it.

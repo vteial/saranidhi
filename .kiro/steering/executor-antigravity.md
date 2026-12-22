@@ -32,7 +32,8 @@ merge/release authority).
    - **RC (CONF):** doctrinal changes cite corpus practice + the resolved `CONF-nn`/`CONF-PP-nn`.
    - **RQ (gates):** `just validate-local` green; coverage **≥ 19%**; integration gate green;
      "unchanged" behaviors pinned by a test.
-4. **Governance lockstep:** `CHANGELOG.md [Unreleased]` entry + `SPRINT_TRACKER.md` → 👀 In Review.
+4. **Close-out in the build PR:** `CHANGELOG.md [Unreleased]` entry; `SPRINT_TRACKER.md` row → ✅ Done (this PR);
+   `BACKLOG.md` row closed; user-guide, smoke-scenario, architecture or testing-plan edits the change needs.
 5. **Open the PR — the whole handoff, not just a push** (the Sprint-46 lesson: a delegated agent
    must COMPLETE the handoff). `git push -u origin <branch>` then `gh pr create --base main`.
 6. **Emit the Human Verification Plan (§4b) and STOP.** Do not merge, do not tag, do not run `/review-pr`.
@@ -47,7 +48,7 @@ Spec id. Run it like a small `/spec-run`:
 2. Touch only the brief's FILES allow-list. Meet every DELIVERABLE's acceptance check.
 3. RT applies to any user-facing string. If the work turns out to need engine, migration, sync or
    doctrine changes, STOP and report: it belongs in the Spec tier.
-4. Governance lockstep in the same PR (CHANGELOG `[Unreleased]`, tracker row).
+4. Close-out in the same PR (CHANGELOG `[Unreleased]`, tracker row ✅ Done, backlog row closed).
 5. Open the PR with the brief's PR-body requirements, paste the acceptance outputs, STOP. No
    `REPORT.md` is needed; the owner's PR approval or merge is the sign-off.
 

@@ -35,10 +35,10 @@
   - Cite corpus practice + resolved CONF in §1 and the PR body; reference the owner's
     lineage decision by id where sources conflict.
 
-- [ ] **TG — Governance lockstep**
-  - `CHANGELOG.md` `[Unreleased]` entry for the task id. `SPRINT_TRACKER.md` status coherent
-    (→ 👀 In Review on the PR; ✅ Done in the post-merge tidy). STATUS.md untouched here
-    (it is updated at `/sprint-update` / `/release-update`, not per-task).
+- [ ] **TG — Close-out in this PR (owner decision 2026-12-22)**
+  - `CHANGELOG.md` `[Unreleased]` entry; `SPRINT_TRACKER.md` row → ✅ Done (this PR); `BACKLOG.md`
+    row closed; user-guide / smoke-scenario / architecture / testing-plan edits the change needs.
+    `STATUS.md` untouched here (refreshed at `/release-update`).
 
 - [ ] **TQ — Quality gates + no-regression (RQ)**
   - `just validate-local` green; coverage ≥ 19%; integration gate green; the §2 "unchanged"

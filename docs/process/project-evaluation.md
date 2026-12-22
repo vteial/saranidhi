@@ -2,7 +2,13 @@
 
 # Saranidhi — Project Evaluation Report
 
-> **Reviewed:** v1.13.0-web · **Next review:** every `/sprint-update` (defects + test baseline).
+> **FROZEN 2026-12-22 (owner decision): retired, no longer updated.** Kept as a historical record.
+> Delivery history now lives in `SPRINT_TRACKER.md`, `CHANGELOG.md` and `git log`; defects are
+> tracked as `BACKLOG.md` rows and `CHANGELOG.md` "Fixed" entries; current state is in `STATUS.md`
+> and `RESUME.md`. See `collaboration-guardrails.md` §5.
+
+
+> **Reviewed:** v1.13.0-web · **Next review:** none (frozen 2026-12-22).
 
 ## 1. Executive Architecture Summary
 

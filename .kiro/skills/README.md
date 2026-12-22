@@ -22,7 +22,7 @@ contract for one slash command. Vocabulary + roles are defined in
 | `verification-done` | Antigravity | Executor — record human verify, STOP |
 | `review-pr` | Kiro Web | Operator gate (owner merges) |
 | `sprint-done` | Kiro Web | Operator — close the sprint container |
-| `sprint-update` | Kiro Web | Operator — post-merge docs lockstep incl. STATUS.md |
+| `sprint-update` | Kiro Web | **Retired 2026-12-22** — close-out rides the build PR; STATUS.md at `/release-update` |
 
 ## Environment / ops DX (mirror the `just` recipes)
 `env-doctor` · `setup-local` · `start-local` · `stop-local` · `validate-local` ·

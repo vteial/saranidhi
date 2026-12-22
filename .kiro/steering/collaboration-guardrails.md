@@ -124,8 +124,13 @@ migration) is still a **sprint deliverable** when it touches the governance/engi
 ## 5. Protocols (cetana-labs family vocabulary — the `{phase|domain}-{action}` convention)
 
 **Lifecycle (per unit of work):** `/plan-start` · `/plan-done` (merges the Spec,
-merge-first) · `/sprint-start` · `/spec-run <id>` (Executor) · `/verification-done`
-(Executor) · `/review-pr <PR>` (gate) · `/sprint-done` · `/sprint-update`.
+merge-first; Spec tier only) · `/sprint-start` · `/spec-run <id>` or a brief (Executor) ·
+`/verification-done` (Executor, Spec tier) · `/review-pr <PR>` (gate) · `/sprint-done`.
+**Close-out rides the build PR (owner decision 2026-12-22):** the build PR itself carries the
+`CHANGELOG.md [Unreleased]` entry, the `SPRINT_TRACKER.md` row set to ✅ Done (this PR), the
+`BACKLOG.md` row closed, and any user-guide, smoke-scenario, architecture or testing-plan edit the
+change needs. There is no per-unit close-out PR; `/sprint-update` is retired and its remaining job
+(`STATUS.md`, portfolio refresh) moves to `/release-update`.
 **Release:** `/release-start` · `/release-finish` · `/release-update`.
 
 > Old Saranidhi names (`/plan`, `/sprint-finish`, `/delegate`) and the earlier
@@ -138,10 +143,10 @@ merge-first) · `/sprint-start` · `/spec-run <id>` (Executor) · `/verification
 
 - **All lifecycle/release commands produce a PR the owner merges** (never a direct push to main).
 - **Docs division of responsibility** (one job per doc, no duplication):
-  `project-valuation-report.md` = investment/delivery (hours per phase + one-row-per-sprint
-  table); `project-evaluation.md` = quality/defects (Resolved Defects + QC baseline);
-  root `SPRINT_TRACKER.md` + `CHANGELOG.md` = per-feature inventory; `BACKLOG.md` = ideas;
-  `git log` = commits.
+  root `SPRINT_TRACKER.md` + `CHANGELOG.md` = per-feature inventory; `BACKLOG.md` = ideas and
+  open defects; `STATUS.md` = executive status (refreshed at `/release-update`); `RESUME.md` =
+  where we are; `git log` = commits. `project-valuation-report.md` and `project-evaluation.md` are
+  **retired and frozen** (owner decision 2026-12-22).
 
 ## 6. Release lifecycle (two-phase, owner-gated)
 
@@ -153,7 +158,7 @@ the owner handoff is a one-liner**) → owner runs the smoke on the **PR's Verce
 promotion PR; never skip it) → owner merges + tags `vX.Y.Z-**web**` (the `-web` suffix is
 the convention; distinguishes the future `-mobile` track) → `/release-update` (CHANGELOG
 date, smoke-index row, bump the `> Reviewed:` stamp on all durable docs, flip tracker to
-✅ 🚀, refresh README/valuation current-state).
+✅ 🚀, refresh README current-state, `STATUS.md` and `RESUME.md`, regenerate the portfolio).
 
 - **Docs-freshness gate:** each durable doc carries `> **Reviewed:** vX.Y.Z-web`. A stamp
   older than current prod is a red flag. Owner ticks `docs-audit-*.md` at release; stamps

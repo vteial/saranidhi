@@ -179,28 +179,26 @@ Operator surfaces the checklist; **owner decides**.
    the corpus (read-only Antigravity check).
 3. Recommend; **owner squash-merges** (Kiro never merges/tags). Changes requested ⇒ iterate on the same PR.
 
+### Close-out (owner decision 2026-12-22: it rides the build PR)
+
+The build PR itself carries the close-out, so there is no separate close-out PR per unit:
+- `CHANGELOG.md` `[Unreleased]` entry;
+- root `SPRINT_TRACKER.md` row set to ✅ Done (this PR);
+- the `BACKLOG.md` row closed;
+- any doc the change makes stale: `docs/product/user-guide.md`, the release smoke scenarios
+  (`docs/testing/releases/vX.Y.Z/smoke-test.md`), `docs/reference/architecture.md`,
+  `docs/testing/testing-plan.md`, `.kiro/steering/saranidhi-spec.md`.
+
+The Operator checks these in `/review-pr`. Anything missed goes into the next batched docs PR.
+
 ### `/sprint-done`
 
-1. After the owner merges: flip root `SPRINT_TRACKER.md` → ✅ Complete (PR #N).
-2. Ask: *"Run /sprint-update now or later?"*
+Closes the sprint **container** only (archive the sprint block, seed the next). No per-unit work.
 
-### `/sprint-update`
+### `/sprint-update` — retired (2026-12-22)
 
-Runs **after sprint merge** on a separate docs-only branch (`docs/sprintN-update`).
-
-1. Update all clerical docs:
-   - `docs/process/project-valuation-report.md` — add the sprint's *Delivery Summary* row, bump phase hours (estimate + 20%), refresh the executive summary. **Do NOT** add a per-commit timeline or per-feature deliverables list (removed by design).
-   - `docs/process/project-evaluation.md` — feature scorecard, delivery table, resolved defects
-   - `docs/reference/architecture.md` — new infrastructure/architecture patterns
-   - `docs/testing/testing-plan.md` — test count progression, scenarios awaiting coverage
-   - `docs/process/dev-workflow.md` — any threshold/process changes
-   - `.kiro/steering/saranidhi-spec.md` — tech stack updates
-   - **root `STATUS.md`** — refresh the 35-line executive summary (powers the personal cetana dashboard) — **mandatory**
-   - **`docs/testing/releases/vX.Y.Z/smoke-test.md`** — add scenarios for new features — **mandatory**
-   - **User Guide content** — refresh guide sections affected by sprint changes — **mandatory**
-2. Commit, push, create docs-only PR. **Owner reviews and merges.**
-
-**Hours estimation rule:** AI-estimated active time + 20% buffer (owner-approved).
+Its per-unit jobs moved into the build PR (above). `STATUS.md` and the portfolio refresh moved to
+`/release-update`. The valuation and evaluation reports it used to update are frozen.
 
 ---
 
@@ -230,7 +228,7 @@ cetana-family vocabulary):
 > **Sprint dossier convention:** transactional per-sprint docs (impl summary, test summary,
 > index) live in `docs/process/sprints/sprint-N-<slug>/`; the **Kiro Spec** (the contract)
 > lives in `.kiro/specs/<id>/`. Durable/cumulative docs (root `SPRINT_TRACKER.md`,
-> `BACKLOG.md`, valuation, evaluation, this workflow) stay put. Sprint 37 is the worked example.
+> `BACKLOG.md`, this workflow) stay put. Sprint 37 is the worked example.
 
 Rules: delegated work is on its own branch; only files in the spec's scope; **no
 lint-loosening to force analyze-clean** (verify `analysis_options.yaml` isn't weakened);
@@ -259,8 +257,7 @@ Quick-fix protocol for defects found after merge.
 3. Validate: `flutter analyze --fatal-infos` + `flutter test`
 4. Commit with `fix(sprintN): <description>`
 5. Push, create PR, merge
-6. Append a row to "Resolved Defects" table in `docs/process/project-evaluation.md`
-7. Increment hours in `docs/process/project-valuation-report.md` if significant time spent
+6. In the same PR: a `CHANGELOG.md` "Fixed" entry and the `BACKLOG.md` defect row closed
 
 ---
 
@@ -317,7 +314,8 @@ Post-release documentation closure (light touch-up).
    - `docs/testing/releases/vX.Y.Z/release-notes.md` — **finalize** the release-notes doc to match exactly what the owner published (tag / target / title / body), so it is the permanent, auditable record of the release
    - `docs/testing/smoke-test-results.md` — add the version row (✅ PASS, date, scenarios)
    - `CHANGELOG.md` — set release date (remove "Pending")
-   - `docs/process/project-valuation-report.md` — refresh executive summary (prod version) + confirm the sprint's Delivery Summary row is 🚀
+   - root `STATUS.md` — refresh the 35-line executive summary, then regenerate the portfolio (`python3 _my_works/portfolio/generate.py`, skipped if the symlink is absent)
+   - `RESUME.md` — new prod version and the next milestone
    - `SPRINT_TRACKER.md` (root) — flip the sprint's overview row to ✅ 🚀 and refresh the "Current state" note to the new prod version
    - **`README.md` — refresh the "Current Status" block** (Production version, Sprints Delivered, Total PRs, Latest, Next). *(Mandatory — the README is the most stakeholder-visible doc; it drifted at v1.6.0→v1.7.0 because it wasn't on this checklist.)*
 3. Run `just validate-docs --strict` (must exit 0 with zero errors or stale stamps)

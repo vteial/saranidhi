@@ -54,8 +54,8 @@
 ## Process
 
 - **Lifecycle per unit:** `/plan-start`, `/plan-done` (merges the Spec to `main` first),
-  `/sprint-start`, `/spec-run <id>`, `/verification-done`, `/review-pr <PR>`, `/sprint-done`,
-  `/sprint-update`. **Release:** `/release-start`, `/release-finish`, `/release-update`.
+  `/sprint-start`, `/spec-run <id>`, `/verification-done`, `/review-pr <PR>`, `/sprint-done`
+  (`/sprint-update` retired 2026-12-22). **Release:** `/release-start`, `/release-finish`, `/release-update`.
   Deprecated names (`/plan`, `/sprint-finish`, `/delegate`, `/start-sprint`, `/finish-sprint`,
   `/project-update`, `/release-complete`) map in `docs/process/PROCESS_MIGRATION.md` §4.
 - **Two handoff tiers (owner decision 2026-12-22; `collaboration-guardrails.md` §3):**
@@ -84,9 +84,11 @@
 - **Reviews are given in chat.** The Operator runs `/review-pr` against the real diff in a clean
   worktree and gives `READY` or a numbered fix list. Executor briefs are given as a Formatted
   version plus a Raw copy block, and are not committed to the repo.
-- **State lockstep at close:** `CHANGELOG.md [Unreleased]`, `SPRINT_TRACKER.md` and `BACKLOG.md`
-  move together. `STATUS.md` and `RESUME.md` are refreshed at the done beat (event-driven, never on
-  a cron). Historical records (completed sprint checkboxes, release audit stamps, past specs) keep
+- **Close-out rides the build PR (owner decision 2026-12-22):** `CHANGELOG.md [Unreleased]`, the
+  `SPRINT_TRACKER.md` row (✅ Done, this PR) and the `BACKLOG.md` row move in the build PR itself.
+  No per-unit close-out PR; `/sprint-update` is retired. `STATUS.md` is refreshed at
+  `/release-update`; `RESUME.md` whenever state changes. The valuation and evaluation reports are
+  retired and frozen. Historical records (completed sprint checkboxes, release audit stamps, past specs) keep
   their original command names.
 
 ## Standing Definition-of-Done criteria (every Spec)

@@ -29,8 +29,8 @@ All project documentation, grouped by context. The AI team operating model lives
 | [RESUME.md](../RESUME.md) | Where we are, path to the next release, open decisions; read first in a new chat |
 | [SPRINT_TRACKER.md](../SPRINT_TRACKER.md) | Completed + in-progress sprints, overview table, Definition of Done |
 | [BACKLOG.md](../BACKLOG.md) | Candidate/future work, epics, open decisions, ideas |
-| [project-valuation-report.md](process/project-valuation-report.md) | Time investment, sprint delivery, hours |
-| [project-evaluation.md](process/project-evaluation.md) | Feature scorecard, quality metrics, defect log |
+| [project-valuation-report.md](process/project-valuation-report.md) | **Frozen 2026-12-22** — historical time investment and hours to v1.13.0 |
+| [project-evaluation.md](process/project-evaluation.md) | **Frozen 2026-12-22** — historical feature scorecard and defect log; new defects go to `BACKLOG.md` |
 | [governance/DECISION-JOURNAL.md](governance/DECISION-JOURNAL.md) | **The *why*** — curated decision narratives (problem → options → decision → outcome), append-only |
 
 ## 📦 product/ — what we're building
