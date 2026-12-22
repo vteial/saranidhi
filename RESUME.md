@@ -60,8 +60,8 @@ Unshipped `[Unreleased]` CHANGELOG entries go into the v2.0.0 notes.
   shipped scoring and day-block layer. Needs a pre-Pulippani primary-source grid or an owner ruling
   to adopt Align27 / Drik as canonical. Per-yama sequence tables stay byte-unchanged until then.
 - **Toolchain pinned to Flutter 3.47.5** (CI #328, Vercel #329) after floating `stable` (Dart 3.14.4) broke `pub get` on 2026-12-22. Do not `brew upgrade --cask flutter` yet. Next: commit `pubspec.lock`, then upgrade after v2.0.0. Plan: `docs/process/toolchain-lockfile-plan.md`.
-- **`validate-docs` is a stub** (the recipe only echoes text). The gate the process docs describe
-  does not run yet. Needs its own Spec (sprint deliverable, not a docs change).
+- **`validate-docs` is a stub** (the recipe only echoes text). Spec `validate-docs-gate` (`TSK-docsgate-01`)
+  is authored; run `/spec-run validate-docs-gate` to build it. Until then the gate does not run.
 - **Sync backend:** PocketBase on Fly.io (`saranidhi-pb.fly.dev`) is live and its URL is baked into
   the web build. Post-boundary hardening (token-rotation UX, cert pinning, at-rest encryption) is
   accepted, deferred risk (Sprint-47 security review).
