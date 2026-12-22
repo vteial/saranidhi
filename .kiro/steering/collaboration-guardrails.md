@@ -54,10 +54,24 @@ only here, so re-ranking or swapping a tool is a one-line edit, not a hunt acros
 - **Google Jules** is an **on-demand Executor for special cases (scope TBD)** — reinstated 2026-10-03 (previously paused; the owner holds the lineage decision). Prefer the primaries; reach for a secondary deliberately, not by default.
 - Rule of thumb: **experimenting with tools is not the goal** — the roles are stable, the tool ranks are a convenience. Default to Primary for each role.
 
-## 3. Correctness-critical code → Spec → /spec-run → /review-pr
+## 3. Two handoff tiers: Spec tier and Brief tier (owner decision 2026-12-22)
 
-For any change touching calculation/engine logic (birth-bird, swara/nostril clock,
-Oracle/Aruḍam scoring, DB migrations):
+Build work reaches the Executor in one of two ways. **When in doubt, use the Spec tier.**
+
+| Tier | Use it for | Handoff | PRs per unit |
+| :--- | :--- | :--- | :--- |
+| **Spec tier** | Correctness-critical work: calculation/engine logic (birth-bird, swara/nostril clock, Oracle/Aruḍam scoring, Hora/Tattva), DB schema or migrations, Practice Sync and anything that crosses the network or security boundary, doctrinal changes that need a CONF citation, dependency or toolchain upgrades that regenerate code, and any change to a quality gate's threshold or semantics | Merged Kiro Spec, then `/spec-run <id>` | 2 (Spec PR + build PR) |
+| **Brief tier** | Everything else that changes behaviour: UI and layout, l10n wiring, small fixes, CI and tooling that keep gate semantics, test-only additions | An Executor brief in chat (Formatted + Raw, format in `docs/process/brief-template.md` §2b), then one build PR | 1 |
+
+Both tiers keep the same gates: local green before the PR (except the 4 CloudKit failures),
+the Tamil (RT) gate for any user-facing string, scope as a hard boundary, Operator review of the
+real diff in a clean worktree, verdict in chat, owner merge. The brief is not a loose prose
+request: it carries numbered deliverables with runnable acceptance checks and a file allow-list.
+A Brief-tier unit that turns out to touch Spec-tier ground stops and is re-routed to a Spec.
+
+### 3a. Spec tier: Spec → /spec-run → /review-pr
+
+For a Spec-tier change:
 1. **Operator authors a precise Kiro Spec** (`requirements.md` EARS DoD — including the
    standing **Tamil bilingual** + **CONF provenance** criteria — `design.md`, `tasks.md`;
    exact files, logic, edge cases, tests, migration behavior) and **`/plan-done` merges
@@ -74,7 +88,7 @@ Ceremony scales to a change's **purpose**, not its file path. Every new ask runs
 test FIRST:
 
 > **The test:** *could a wrong edit here ship a broken behaviour to a user, or to `main`'s
-> automation/engine?* **If yes → sprint deliverable** (full gate: Spec → `/spec-run` →
+> automation/engine?* **If yes → sprint deliverable** (Spec tier or Brief tier per §3, both with
 > local-green → PR → `/review-pr` → owner merge). **If it is words a human reads → governance/docs**
 > (fast-path: `just validate-docs` + Tamil/CONF eyeball if user-facing strings → branch → PR →
 > owner fast-merge; no EARS Spec, no verification REPORT). **When in doubt, treat it as a
@@ -82,7 +96,8 @@ test FIRST:
 
 | Class | Example | Path |
 | :--- | :--- | :--- |
-| **Sprint deliverable** (user-facing OR engine/governance-spine) | engine/calc change, a new route, a DB migration, a CI-pillar change, the golden-fixture gate | **FULL gate** (§3) |
+| **Sprint deliverable, Spec tier** | engine/calc change, a DB migration, sync or security boundary, a gate threshold change, the golden-fixture gate | **Spec** (§3a) |
+| **Sprint deliverable, Brief tier** | a new screen or route without engine change, UI polish, l10n wiring, a CI or tooling fix that keeps gate semantics | **Brief + one PR** (§3) |
 | **Governance / docs** | STATUS/tracker/backlog edits, steering, skills, runbooks, Decision Journal, pure docs | **fast-path** — lead-paired, lighter contract |
 
 **Three invariants never relax on either path:** the owner holds the merge gate · the
@@ -166,7 +181,9 @@ date, smoke-index row, bump the `> Reviewed:` stamp on all durable docs, flip tr
 ## 9. Delegation
 
 - Coding delegation goes to the **Executor** (primary: Antigravity IDE — see the §2 tool→role
-  mapping) via `/spec-run <id>` against a merge-first Kiro Spec — never a loose prose brief.
+  mapping): Spec tier via `/spec-run <id>` against a merge-first Kiro Spec; Brief tier via an
+  Executor brief in chat (Formatted + Raw, `docs/process/brief-template.md` §2b). Never a loose
+  prose request without deliverables, acceptance checks and a file allow-list (§3).
 - **Kiro Web** and **Google Jules** are **on-demand Executors for special-case / autonomous
   runs** (scope TBD) — reach for them deliberately, not by default; prefer the primary. Jules
   was previously paused for cause (hangs + Dart/Flutter SDK mismatch; no interactive visual QA),

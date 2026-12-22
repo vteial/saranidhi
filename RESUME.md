@@ -80,8 +80,11 @@ Unshipped `[Unreleased]` CHANGELOG entries go into the v2.0.0 notes.
   `docs/process/toolchain-lockfile-plan.md`.
 - **Owner setting pending:** make "Docs Check" a required status check in the repository ruleset
   (suggested after two clean weeks).
-- **Process re-validation** against Arivagam Lab and Nidhi Seermai: started 2026-12-22; proposals
-  awaiting owner decisions one at a time (see the chat of that date; nothing adopted yet).
+- **Process re-validation** against Arivagam Lab and Nidhi Seermai (2026-12-22), decided one at a time:
+  1. **Adopted:** two handoff tiers (Spec tier for correctness-critical work, Brief tier otherwise;
+     `collaboration-guardrails.md` §3).
+  2. Pending: close-out rides the build PR. 3. Pending: batched tidy. 4. Pending: drop `/sprint-start`.
+  5. Pending: release freeze.
 - **`validate-docs` is a scripted gate** (`scripts/validate_docs.py` + `scripts/validate-docs.config.json`):
   checks relative links, anchors, freshness stamps and deprecated command names; wired into
   `just validate-docs`, `scripts/validate-local.sh` and `.github/workflows/docs-check.yml` (`TSK-docsgate-01`).
@@ -98,8 +101,8 @@ Full rules: `AGENTS.md`, `.kiro/steering/`, and the firm-wide spine
 
 - **Roles:** Human owner (sole merge and tag), Operator (Kiro Crew: specs, reviews, governance),
   Executor (Antigravity IDE: `/spec-run`, local green, PR, STOP). Gear: **Product**.
-- **Unit of work:** Spec merged to `main` first (`/plan-done`), then `/spec-run <id>`, then
-  `/review-pr`, then the owner squash-merges.
+- **Unit of work:** Spec tier: Spec merged to `main` first (`/plan-done`), then `/spec-run <id>`;
+  Brief tier: brief in chat, one build PR. Then `/review-pr` (verdict in chat) and the owner squash-merges.
 - **Local gate:** `just validate-local` green except the 4 known CloudKit macOS failures; coverage
   at least 19%; it now also runs the docs gate. Docs PRs: `just validate-docs` (CI: Docs Check). Tamil (RT) and CONF (RC) standing criteria apply to every spec.
 - **Branches:** code `sprint/*`, `fix/*`, `release/*` (get a Vercel preview); docs `docs/*`, `plan/*`

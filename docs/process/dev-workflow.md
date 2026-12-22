@@ -145,6 +145,11 @@ Opens the sprint **container** (holds many plans).
 1. Create feature branch from `main` (`sprint/sprintN-<topic>`).
 2. Flip root `SPRINT_TRACKER.md` → "🚧 In Progress".
 
+> **Two handoff tiers (owner decision 2026-12-22).** `/plan-done` and `/spec-run` below are the
+> **Spec tier**. Brief-tier units skip the Spec PR: the Operator writes an Executor brief in chat
+> (`docs/process/brief-template.md` §2b) and the Executor opens one build PR. Routing rules:
+> `collaboration-guardrails.md` §3.
+
 ### `/spec-run <id>` *(Executor — Antigravity, on the owner's Mac)*
 
 The **implement** phase. One-liner: the owner supplies only the spec id.

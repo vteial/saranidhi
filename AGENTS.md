@@ -58,10 +58,16 @@
   `/sprint-update`. **Release:** `/release-start`, `/release-finish`, `/release-update`.
   Deprecated names (`/plan`, `/sprint-finish`, `/delegate`, `/start-sprint`, `/finish-sprint`,
   `/project-update`, `/release-complete`) map in `docs/process/PROCESS_MIGRATION.md` §4.
-- **Work-class routing:** could a wrong edit ship broken behaviour to a user or to `main`'s
-  engine? Yes: full gate (Spec, `/spec-run`, local green, PR, `/review-pr`, owner merge). Is it
-  words a human reads? Docs fast-path: `just validate-docs`, a Tamil and CONF eyeball for
-  user-facing strings, a PR, owner merge. When in doubt, treat it as a sprint deliverable.
+- **Two handoff tiers (owner decision 2026-12-22; `collaboration-guardrails.md` §3):**
+  - **Spec tier** for correctness-critical work (engine and calculation logic, DB migrations, sync
+    and security boundary, doctrine needing CONF, codegen-affecting upgrades, gate changes): merged
+    Spec, `/spec-run <id>`, build PR.
+  - **Brief tier** for other behaviour changes (UI, l10n wiring, small fixes, CI and tooling that
+    keep gate semantics): an Executor brief in chat (Formatted + Raw, `docs/process/brief-template.md`
+    §2b), one build PR.
+  - **Docs fast-path** for words a human reads: `just validate-docs`, a PR, owner merge.
+  - When in doubt, use the Spec tier. Every tier keeps local green, the Tamil gate, Operator review
+    of the real diff and owner merge.
 - **One unit of work = one branch = one PR.** Code branches `sprint/*`, `fix/*`, `release/*` get a
   Vercel preview. Docs branches `docs/*`, `plan/*` do not deploy. Open every PR against `main`.
   Never stack a PR on another PR's branch.

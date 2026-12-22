@@ -39,12 +39,24 @@ merge/release authority).
 7. **Verify loop:** owner reports findings → you fix on the **SAME PR** (Single-PR rule, never a
    new branch/hotfix) → on pass, `/verification-done` records the log in `REPORT.md`.
 
+## The Brief-tier contract (owner decision 2026-12-22)
+For a Brief-tier unit (`collaboration-guardrails.md` §3) the Operator pastes a brief instead of a
+Spec id. Run it like a small `/spec-run`:
+1. Same preflight as T0: branch named in the brief (`sprint/<id>` or `fix/<topic>`) off up-to-date
+   `main`, clean tree, baseline `just validate-local` green.
+2. Touch only the brief's FILES allow-list. Meet every DELIVERABLE's acceptance check.
+3. RT applies to any user-facing string. If the work turns out to need engine, migration, sync or
+   doctrine changes, STOP and report: it belongs in the Spec tier.
+4. Governance lockstep in the same PR (CHANGELOG `[Unreleased]`, tracker row).
+5. Open the PR with the brief's PR-body requirements, paste the acceptance outputs, STOP. No
+   `REPORT.md` is needed; the owner's PR approval or merge is the sign-off.
+
 ## Hard rules
 - **Never merge, never tag, never push to `main`/`prod`.** Branches + PRs only; name the branch explicitly.
 - **Never loosen a lint rule or lower a gate** to go green — fix the code. `very_good_analysis`, zero `--fatal-infos` issues.
 - **Never commit generated files** (`*.g.dart`, `*.freezed.dart` are gitignored; CI runs build_runner) or secrets / `.env`.
 - **Local green BEFORE the PR** — CI-only is not sufficient (v1.2.1 lesson).
-- Stay inside the Spec's file scope; a surfaced out-of-scope bug is **flagged to the owner**, not silently fixed.
+- Stay inside the Spec's (or brief's) file scope; a surfaced out-of-scope bug is **flagged to the owner**, not silently fixed.
 
 ## QA-Verify sub-mode
 When verifying a deployed build (not implementing): smoke-test the PR's **Vercel preview**, record
