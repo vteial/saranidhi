@@ -8,7 +8,7 @@
 
 This is the standing prompt handed to the external **QA-Verify** agent (Google Antigravity) at each release. It is intentionally **version-agnostic** so it does not need to be rewritten every cycle — only the per-release placeholders change.
 
-Per the [AI_COLLABORATION_FRAMEWORK](../../AI_COLLABORATION_FRAMEWORK.md), QA-Verify is the second phase of the Quality Assurance role and is driven by **Google Antigravity**; the **Developer Agent** is **Kiro Web** (the human + Kiro), who owns all code, PRs, and the release workflow.
+QA-Verify is the **Executor**'s verification sub-mode (`collaboration-guardrails.md` §2; primary Executor: **Antigravity IDE**). Bug fixes are also done by the Executor, on the same release branch. The **Operator** (primary: **Kiro Crew**) owns the release workflow (`/release-start`, `/release-finish`, `/release-update`) and reviews the fixes. The **owner** is the sole merge and tag authority. Which tool plays each role is defined only in the tool-to-role table in [`collaboration-guardrails.md`](../../.kiro/steering/collaboration-guardrails.md) §2.
 
 **To use it each release:**
 
@@ -29,7 +29,7 @@ QA-Verify **OWNS the deployed-build verification gate**. Within that gate:
 | Log bugs with reproduction steps and **root-cause analysis** | Create tags |
 | Re-verify the specific failed scenario after a fix | Fix bugs itself |
 
-- Bugs are fixed by the **Developer Agent (Kiro Web)** on the **same release branch**; QA-Verify then re-verifies only the specific failed scenario.
+- Bugs are fixed by the **Executor in build mode** (a separate step, never during the QA-Verify run) on the **same release branch** (Single-PR rule); the Operator reviews the fix, and QA-Verify then re-verifies only the specific failed scenario.
 - **QA sign-off requires the preview build functionally correct AND CI green** — the required CI checks passing, not just that the Vercel preview rendered/deployed.
 
 ### Environment discipline — the ONE-ENVIRONMENT rule (hard)
@@ -88,7 +88,7 @@ Copy everything inside the block, substitute the `{PLACEHOLDERS}`, and paste int
 
 ```text
 ROLE: You are the QA-Verify agent for the Saranidhi project (Panchapakshi / Sara Kalai
-breath-timing Flutter web app). Per the AI_COLLABORATION_FRAMEWORK, QA-Verify OWNS the
+breath-timing Flutter web app). Per collaboration-guardrails.md section 2, QA-Verify OWNS the
 verification gate: you execute the smoke test on the DEPLOYED build, record results, and
 log bugs with root-cause analysis. You DO NOT edit source code, and you DO NOT merge or tag.
 
@@ -140,8 +140,8 @@ ABORT PROTOCOL (if Step 0 fails or the preview goes down mid-run):
   which pre-flight check failed, the exact URL tried, the About version seen (if any), HTTP
   status / error text, and a one-line root-cause hypothesis (e.g. "preview shows
   DEPLOYMENT_NOT_FOUND — build likely skipped/failed").
-- Commit that BLOCKED status to the release branch and hand back to the Developer Agent
-  (Kiro Web) to fix the environment. Re-run Step 0 from scratch once told the preview is ready.
+- Commit that BLOCKED status to the release branch and hand back to the Operator
+  (Kiro Crew) to fix the environment. Re-run Step 0 from scratch once told the preview is ready.
 - If the preview drops MID-RUN (e.g. network interruption), mark the in-progress + remaining
   scenarios BLOCKED (not FAIL), note where you stopped, and STOP — do not switch environments
   to "keep going".
@@ -176,7 +176,7 @@ DELIVERABLE (clerical recording — this you MAY write):
   source changes). Do NOT merge the release PR and do NOT create tags — those are the owner's
   actions.
 - If bugs are found: list them at top with severity and whether they block the release. Bugs
-  get fixed on the SAME release branch by the Developer Agent (Kiro Web), then you re-verify
+  get fixed on the SAME release branch by the Executor in build mode (not in this run), then you re-verify
   the specific failed scenario.
 
 DELIVERABLE COMPLETENESS: "done" = every deliverable above satisfied, not a partial delivery.
