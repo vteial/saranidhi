@@ -2,6 +2,8 @@
 
 # PocketBase — Practice Sync backend runbook
 
+> **Reviewed:** v1.13.0-web
+>
 > **What this backs.** The **PocketBase** instance behind **Practice Sync** (Sprint 47, v1.13.0):
 > SQLite + auth + REST, reached through a swappable **`SyncTransport`** — so **the host is just a
 > base-URL config value**. Everything you need is **in this repo** (no files in your home folder).

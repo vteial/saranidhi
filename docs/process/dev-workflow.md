@@ -315,8 +315,9 @@ Post-release documentation closure (light touch-up).
    - `docs/process/project-valuation-report.md` — refresh executive summary (prod version) + confirm the sprint's Delivery Summary row is 🚀
    - `SPRINT_TRACKER.md` (root) — flip the sprint's overview row to ✅ 🚀 and refresh the "Current state" note to the new prod version
    - **`README.md` — refresh the "Current Status" block** (Production version, Sprints Delivered, Total PRs, Latest, Next). *(Mandatory — the README is the most stakeholder-visible doc; it drifted at v1.6.0→v1.7.0 because it wasn't on this checklist.)*
-3. Commit, push, create docs-only PR
-4. **User reviews and merges**
+3. Run `just validate-docs --strict` (must exit 0 with zero errors or stale stamps)
+4. Commit, push, create docs-only PR
+5. **User reviews and merges**
 
 **Rules:**
 - Kiro NEVER pushes to `main` or `prod` directly

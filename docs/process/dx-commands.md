@@ -37,7 +37,7 @@ lifecycle slash commands (`/plan-start … /sprint-done`) are materialized the s
 | **Stop** | `just stop-local` | `/stop-local` | Frees the web port. |
 | **Status** | `just status-local` | `/status-local` | Is the dev server up? (`● ONLINE` / `○ OFFLINE`). |
 | **Staging status** | `just status-staging` | `/status-staging` | Probes the live Vercel staging + prod edges (HTTP code + latency). |
-| **Docs audit** | `just validate-docs` | `/validate-docs` | Flags durable docs missing a `> Reviewed:` stamp (full link/anchor audit is a scripted follow-up). |
+| **Docs audit** | `just validate-docs` | `/validate-docs` | Runs `scripts/validate_docs.py`: checks relative links, anchors (GitHub slugs + HTML `<a id/name>`), durable-doc freshness stamps, and deprecated command names. Pass `--strict` to fail on stale `> **Reviewed:**` stamps. |
 
 > **Lifecycle commands** (`/plan-start`, `/spec-run`, `/review-pr`, `/sprint-done`, …) are
 > **Layer A** and live in [`dev-workflow.md`](dev-workflow.md) — they are process protocols,

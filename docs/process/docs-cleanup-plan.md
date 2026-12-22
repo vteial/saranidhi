@@ -60,11 +60,11 @@ Process text lives in several places: `AGENTS.md`, `.kiro/steering/collaboration
 | `build/` (912 MB), `coverage/` | Ignored, regenerable | `flutter clean` when disk matters. No repo change |
 | `.DS_Store` files | Ignored | None |
 
-## Wave 4 — Needs its own Spec (sprint deliverable)
+## Wave 4 — Needs its own Spec (DONE 2026-12-22 on branch `sprint/validate-docs-gate`)
 
-- **Real `just validate-docs` script.** The recipe only echoes text today, yet the process docs
-  and `/validate-docs` treat it as a gate. A script should check internal links and anchors and
-  `> Reviewed:` stamps against the current prod tag. It touches tooling, so it takes the full gate.
+- **Real `just validate-docs` script.** Implemented `scripts/validate_docs.py` +
+  `scripts/validate-docs.config.json`, wired into `just validate-docs`, `scripts/validate-local.sh`
+  and `.github/workflows/docs-check.yml`. Spec: `.kiro/specs/validate-docs-gate/`.
 
 ## Order of work
 

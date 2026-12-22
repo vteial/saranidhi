@@ -2,6 +2,8 @@
 
 # QA-Verify Agent Prompt (Reusable Template)
 
+> **Reviewed:** v1.13.0-web
+
 ## Purpose & How to Use
 
 This is the standing prompt handed to the external **QA-Verify** agent (Google Antigravity) at each release. It is intentionally **version-agnostic** so it does not need to be rewritten every cycle — only the per-release placeholders change.

@@ -2,6 +2,8 @@
 
 # Saranidhi — Smoke Test History
 
+> **Reviewed:** v1.13.0-web
+
 Each production release has a single smoke test file containing both the plan (scenarios + expected outcomes) and the execution results.
 
 ## Release History

@@ -9,6 +9,7 @@
 #                                    the 4 known CloudKit macOS failures)
 #   3. coverage >= COVERAGE_MIN     (ci-full.yml threshold)
 #   4. flutter build web            (compiles)
+#   5. validate_docs.py             (--selftest + docs gate, non-strict)
 #
 # This is the Executor's gate: /spec-run runs it GREEN before the PR (v1.2.1
 # lesson — CI-only is not sufficient). Exit 0 only if all gates pass.
@@ -89,6 +90,15 @@ if "$FLUTTER" build web >/tmp/sarani_build.log 2>&1; then
   ok "web build compiles"
 else
   bad "flutter build web failed:"; tail -15 /tmp/sarani_build.log | sed 's/^/      /'
+fi
+
+echo
+echo "Gate 5 — validate-docs (self-test + docs gate):"
+if python3 scripts/validate_docs.py --selftest >/tmp/sarani_docs.log 2>&1 \
+  && python3 scripts/validate_docs.py >>/tmp/sarani_docs.log 2>&1; then
+  ok "docs gate clean"
+else
+  bad "docs gate failed:"; sed 's/^/      /' /tmp/sarani_docs.log | tail -25
 fi
 
 echo

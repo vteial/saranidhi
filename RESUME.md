@@ -9,7 +9,7 @@
 >
 > Pattern adopted 2026-12-22 from Nidhi Seermai's `RESUME.md`. Keep it short enough to read in
 > one go (about 120 lines). Move old detail to `docs/process/resume-archive.md` rather than
-> letting this file grow. **Last updated: 2026-12-22.**
+> letting this file grow. **Last verified:** 2026-12-22.
 
 ## Where we are
 
@@ -60,8 +60,9 @@ Unshipped `[Unreleased]` CHANGELOG entries go into the v2.0.0 notes.
   shipped scoring and day-block layer. Needs a pre-Pulippani primary-source grid or an owner ruling
   to adopt Align27 / Drik as canonical. Per-yama sequence tables stay byte-unchanged until then.
 - **Toolchain pinned to Flutter 3.47.5** (CI #328, Vercel #329) after floating `stable` (Dart 3.14.4) broke `pub get` on 2026-12-22. Do not `brew upgrade --cask flutter` yet. Next: commit `pubspec.lock`, then upgrade after v2.0.0. Plan: `docs/process/toolchain-lockfile-plan.md`.
-- **`validate-docs` is a stub** (the recipe only echoes text). Spec `validate-docs-gate` (`TSK-docsgate-01`)
-  is authored; run `/spec-run validate-docs-gate` to build it. Until then the gate does not run.
+- **`validate-docs` is a scripted gate** (`scripts/validate_docs.py` + `scripts/validate-docs.config.json`):
+  checks relative links, anchors, freshness stamps and deprecated command names; wired into
+  `just validate-docs`, `scripts/validate-local.sh` and `.github/workflows/docs-check.yml` (`TSK-docsgate-01`).
 - **Sync backend:** PocketBase on Fly.io (`saranidhi-pb.fly.dev`) is live and its URL is baked into
   the web build. Post-boundary hardening (token-rotation UX, cert pinning, at-rest encryption) is
   accepted, deferred risk (Sprint-47 security review).

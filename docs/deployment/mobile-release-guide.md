@@ -2,6 +2,8 @@
 
 # Saranidhi — Mobile Release Build & Submission Guide
 
+> **Reviewed:** v1.13.0-web
+
 ## Prerequisites
 
 | Requirement | iOS | Android |

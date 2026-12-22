@@ -2,6 +2,8 @@
 
 # Saranidhi — iCloud Sync Multi-Device Testing Guide
 
+> **Reviewed:** v1.13.0-web
+
 ---
 
 ## Overview

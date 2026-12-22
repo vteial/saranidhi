@@ -17,10 +17,15 @@ Mirrors `just validate-docs`.
 
 ## Steps
 ```bash
-just validate-docs
+just validate-docs          # non-strict (stale stamps warn)
+just validate-docs --strict # release-update mode (stale stamps error)
+python3 scripts/validate_docs.py --selftest
 ```
-Reports: broken intra-repo links/anchors, and durable docs whose `Last verified` / `> Reviewed:`
-stamp is older than current prod (a red flag — stamps bump at `/release-update`).
+Checks tracked Markdown files outside the frozen trees (`scripts/validate_docs.py` +
+`scripts/validate-docs.config.json`): broken intra-repo links and anchors (GitHub heading slugs and
+HTML `<a id/name>` anchors), durable-doc freshness stamps (`> **Reviewed:** vX.Y.Z-web` or
+`Last verified: YYYY-MM-DD`) compared against the latest `-web` prod tag, and deprecated lifecycle
+command names outside the allowlist.
 
 ## Rules
 - The pre-flight gate before `/sprint-update`, `/sprint-done`, and the release docs PRs.

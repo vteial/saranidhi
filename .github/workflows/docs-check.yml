@@ -1,0 +1,29 @@
+name: Docs Check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '**/*.md'
+      - 'docs/**'
+      - '.kiro/**'
+      - 'scripts/validate_docs.py'
+      - 'scripts/validate-docs.config.json'
+      - '.github/workflows/docs-check.yml'
+
+jobs:
+  validate-docs:
+    name: Docs Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code with tags
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Run docs gate self-test
+        run: python3 scripts/validate_docs.py --selftest
+
+      - name: Run docs gate
+        run: python3 scripts/validate_docs.py
