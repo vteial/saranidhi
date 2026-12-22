@@ -22,6 +22,9 @@
 > | `deploy/pocketbase/Dockerfile` | Hosted image (bakes the same migrations) |
 > | `deploy/pocketbase/fly.toml` | Fly.io app config (name, region, volume, port) |
 >
+> **PocketBase version:** **v0.40.6** (pinned). **Version rule:** bump `deploy/pocketbase/Dockerfile`,
+> `tool/dev/docker-compose.yml`, and the private deploy (`~/prod-home/saranidhi`) together.
+>
 > **Schema source of truth:** the migrations in `tool/dev/pb_migrations/`. Local and hosted run the
 > *same* files, so they cannot drift.
 
@@ -52,9 +55,13 @@ docker compose up -d
 - Data persists in `tool/dev/pb_data/` (git-ignored). The `sessions`/`journal` collections + rules are
   auto-provisioned from `tool/dev/pb_migrations/` on first boot.
 
-### A2. One-time local admin + test user
-1. Open `http://localhost:8090/_/`, create a local admin (e.g. `admin@saranidhi.local` / `passphrase12345`).
-2. Confirm `sessions` + `journal` exist under **Collections**.
+### A2. One-time local superuser + test user (PocketBase v0.40.6)
+1. Create a local superuser from the CLI:
+   ```bash
+   podman exec -it saranidhi_pocketbase /usr/local/bin/pocketbase superuser upsert admin@saranidhi.local passphrase12345 --dir=/pb/pb_data
+   ```
+   (or open the one-time installer link printed in `podman logs saranidhi_pocketbase`).
+2. Open `http://localhost:8090/_/` and sign in, then confirm `sessions` + `journal` exist under **Collections**.
 3. In the `users` collection, add a test user (e.g. `practitioner@saranidhi.local` / `passphrase12345`).
 
 ### A3. Run the front-end against local PocketBase
@@ -146,6 +153,122 @@ fly logs                                          # boot + migration errors
 - **Schema edit didn't take** — you edited an already-applied migration. Add a NEW numbered migration
   instead, then redeploy (C1).
 
+### C4. Upgrade to v0.40 (owner runbook — Fly.io)
+
+> **Owner-only.** Every `fly` command below is run by the owner. Deploying while users are offline
+> is safe: Practice Sync is opt-in, offline-first, and push is idempotent. **The Vercel app needs
+> no redeploy** (it already ships `pocketbase` Dart SDK `0.25.3`, which targets v0.23+ servers).
+
+PocketBase v0.40 automatically upgrades an existing v0.22 `pb_data/data.db` on first boot. The
+new migration `tool/dev/pb_migrations/1797947000_practice_sync_v040.js` is idempotent: when
+`sessions` and `journal` already exist, it leaves them untouched.
+
+#### Step 1 — Take and verify backups (mandatory before deploy)
+```bash
+# Ensure the machine is awake (auto_stop_machines may have stopped it).
+curl -fsS https://saranidhi-pb.fly.dev/api/health
+
+# 1a. Primary backup: PocketBase's own consistent SQLite backup (WAL-safe).
+#     Admin UI: open https://saranidhi-pb.fly.dev/_/ -> Settings -> Backups ->
+#     "Initialize new backup" -> download the generated .zip to
+#     ~/saranidhi-pb-backups/pre-v040/ (outside the repo; never commit user data).
+#
+#     Or via REST with a superuser token (v0.22 admin auth):
+mkdir -p ~/saranidhi-pb-backups/pre-v040
+#     POST /api/backups                (Authorization: <superuser token>)
+#     GET  /api/backups/{backupKey}    (save zip to ~/saranidhi-pb-backups/pre-v040/)
+
+# 1b. Second copy: Fly volume snapshot (for fast restore-based rollback in Step 5).
+#     flyctl takes a VOLUME ID, not the volume name "pb_data".
+fly volumes list --app saranidhi-pb                # record the pb_data <volume-id>
+fly volumes snapshots create <volume-id>           # returns when scheduled, not complete
+fly volumes snapshots list <volume-id>             # repeat until the new snapshot is complete; record <snapshot-id>
+```
+Verify the downloaded backup zip opens cleanly with SQLite:
+```bash
+mkdir -p ~/saranidhi-pb-backups/pre-v040/extracted
+unzip ~/saranidhi-pb-backups/pre-v040/<backup>.zip -d ~/saranidhi-pb-backups/pre-v040/extracted
+sqlite3 ~/saranidhi-pb-backups/pre-v040/extracted/data.db "PRAGMA integrity_check; SELECT name FROM _collections ORDER BY name;"
+```
+Expect `ok` and the collection names (`users`, `sessions`, `journal`). Keep both the backup zip
+filename and the Fly snapshot ID for `RESUME.md`.
+
+#### Step 2 — Optional local rehearsal on your unzipped backup (outside the repo)
+```bash
+# Rehearse on the whole unzipped pb_data folder (not a lone data.db).
+mkdir -p ~/saranidhi-pb-backups/rehearsal-dir
+cp -R ~/saranidhi-pb-backups/pre-v040/extracted/. ~/saranidhi-pb-backups/rehearsal-dir/
+# Start your local v0.40.6 binary with the new migration against the copy:
+/path/to/pocketbase-0.40.6 serve --http=127.0.0.1:18099 \
+  --dir=$HOME/saranidhi-pb-backups/rehearsal-dir \
+  --migrationsDir=$(pwd)/tool/dev/pb_migrations
+```
+Verify `/api/health` returns 200, sign in at `/_/`, and confirm `sessions` and `journal` record
+counts match before stopping the process (`Ctrl+C`). Delete `rehearsal-dir` when done.
+
+#### Step 3 — Deploy the v0.40.6 image to Fly
+```bash
+# From the repo root on merged main (after this PR is merged):
+fly deploy --config deploy/pocketbase/fly.toml --dockerfile deploy/pocketbase/Dockerfile .
+```
+Because `auto_stop_machines = "stop"`, the first request after deploy cold-starts the machine and
+runs the automatic v0.22 → v0.40 DB upgrade plus the idempotent migration.
+
+#### Step 4 — Verify health and one real sync round trip
+```bash
+# Wait for health 200 before testing sync (first request triggers the upgrade).
+curl -fsS https://saranidhi-pb.fly.dev/api/health
+fly logs --app saranidhi-pb --no-tail | tail -n 40
+```
+Then open the live Saranidhi app: sign in (or confirm existing session), log or edit one journal
+entry, tap **Sync now**, verify the entry arrives on a second device or after clearing site data
+and syncing again.
+
+*Optional cleanup (owner's call):* the old v0.22 migration filenames remain harmlessly in the
+`_migrations` history table. To sync the history table with the single v0.40 file on disk:
+```bash
+fly ssh console --app saranidhi-pb -C "/pb/pocketbase migrate history-sync --dir=/pb/pb_data --migrationsDir=/pb/pb_migrations"
+```
+
+#### Step 5 — Rollback (restore-based; mandatory if anything fails)
+> **Critical:** a database opened by PocketBase v0.40 **cannot** be reopened by v0.22. Rolling
+> back the image alone is NOT enough — you must restore the Step 1b snapshot volume **and**
+> redeploy the previous v0.22.21 commit (`ff7fb92`).
+
+```bash
+# 1. From the repo root, check out the last v0.22.21 commit in a worktree under ~/saranidhi-pb-backups/.
+git worktree add ~/saranidhi-pb-backups/saranidhi-pb-v022 ff7fb92
+
+# 2. Record the current (upgraded v0.40) volume ID, then stop/detach it by scaling to 0.
+fly volumes list --app saranidhi-pb
+fly scale count 0 --app saranidhi-pb
+
+# 3. Create a NEW pb_data volume from the Step 1b snapshot ID.
+fly volumes create pb_data --snapshot-id <snapshot-id> --region sin --app saranidhi-pb
+
+# 4. Destroy the old upgraded v0.40 pb_data volume so only the restored snapshot volume exists.
+#    (Verify the ID carefully — do NOT destroy the newly created restored volume.)
+fly volumes destroy <old-v040-volume-id> --app saranidhi-pb
+#    Note: a destroyed volume can still be restored from its snapshots (https://fly.io/docs/volumes/snapshots/).
+
+# 5. Deploy the v0.22.21 image from the pre-upgrade worktree onto the restored volume.
+cd ~/saranidhi-pb-backups/saranidhi-pb-v022
+fly deploy --config deploy/pocketbase/fly.toml --dockerfile deploy/pocketbase/Dockerfile .
+
+# 6. Check machine status (scale back to 1 if no machine is running), confirm health 200, and remove the worktree.
+fly status --app saranidhi-pb
+#    If no machine is running:
+fly scale count 1 --app saranidhi-pb
+curl -fsS https://saranidhi-pb.fly.dev/api/health
+cd -
+git worktree remove ~/saranidhi-pb-backups/saranidhi-pb-v022
+```
+
+*Fallback (if restoring from the Step 1a zip instead of the Fly snapshot):* with the v0.22.21
+image running (on a fresh/clean `pb_data` volume), open `https://saranidhi-pb.fly.dev/_/` →
+**Settings → Backups** → upload the Step 1a `.zip` → **Restore**, then confirm
+`curl -fsS https://saranidhi-pb.fly.dev/api/health` returns 200.
+
 ---
 
 ## Part D — Reference
@@ -164,13 +287,15 @@ fly logs                                          # boot + migration errors
 > rows like a misaligned journal entry (`isAligned:false`) or `holdAfterExhaleMs:0`. The app always
 > sends every field, so DB-level `required` adds no safety and only breaks on falsy data.
 > **Rule of thumb: never mark a `bool` required; mark a `number` required only if `0` is truly invalid.**
-> (Fixed in `1710000001_relax_required_data_fields.js` after the v1.13.0 smoke caught it.)
+> (Fixed in `1710000001_relax_required_data_fields.js` after the v1.13.0 smoke caught it;
+> consolidated into `1797947000_practice_sync_v040.js` in `pocketbase-v040-upgrade`.)
 
 > **Unique index is PER OWNER, not global.** `uuid` is indexed as a **composite unique `(ownerId, uuid)`**
 > on both collections — NOT `UNIQUE (uuid)` alone. A per-tenant natural key must be scoped to the owner;
 > a global-unique `uuid` breaks when two owners legitimately hold the same uuid (e.g. the same physical
 > row synced under two accounts) with `uuid: validation_not_unique`. This matches the engine's
-> `ownerId+uuid` upsert logic. (Fixed in `1710000002_uuid_unique_per_owner.js` after the v1.13.0 S5 smoke.)
+> `ownerId+uuid` upsert logic. (Fixed in `1710000002_uuid_unique_per_owner.js` after the v1.13.0 S5 smoke;
+> consolidated into `1797947000_practice_sync_v040.js` in `pocketbase-v040-upgrade`.)
 
 ### D2. Owner-scoped access rules (server-side owner-guard)
 On **both** collections:
@@ -200,7 +325,9 @@ Because the host is a config URL, switching is low-stakes (see D5).
 ### D4. Ops
 - **Backups:** SQLite lives on the `pb_data` volume — `fly volumes snapshots list`, or `fly ssh console`
   + copy `pb_data`. Low urgency at 1–6 users.
-- **Upgrade PocketBase:** bump `PB_VERSION` in `deploy/pocketbase/Dockerfile` → redeploy (C1).
+- **Upgrade PocketBase:** bump `PB_VERSION` and `PB_SHA256` in `deploy/pocketbase/Dockerfile`,
+  the image tag in `tool/dev/docker-compose.yml`, and the private deploy together, then follow C1
+  (or C4 for major/minor upgrades like v0.22 → v0.40).
 - **Cost control:** `auto_stop_machines` idles to zero; first request cold-starts ~1–2s.
 - **Security-review:** the hosted instance (network path, auth token, owner-scoped rules, egress) is
   covered in the Sprint 47 security-review redo.

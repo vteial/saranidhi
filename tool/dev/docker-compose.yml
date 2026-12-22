@@ -1,6 +1,6 @@
 services:
   pocketbase:
-    image: ghcr.io/muchobien/pocketbase:latest
+    image: ghcr.io/muchobien/pocketbase:0.40.6
     container_name: saranidhi_pocketbase
     restart: unless-stopped
     command:

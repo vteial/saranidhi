@@ -57,7 +57,7 @@ Owner: **Eialarasu (@vteial)** for all sprints (solo, AI-assisted via Kiro).
 | — | Commit `pubspec.lock` and enforce it (`lockfile-commit`, `TSK-lockfile-01`) | *CI and deploy hardening* | ✅ Done (PR #333) |
 | — | Real `validate-docs` gate (`validate-docs-gate`, `TSK-docsgate-01`) | *Docs and CI tooling* | ✅ Done (PR #337) |
 | — | Parchment theme (`TSK-theme-01`, MyHome MH-012 A) | *v2.0.0 theme / Brief tier* | ✅ Done (this PR) |
-| — | PocketBase v0.22 → v0.40 upgrade (`pocketbase-v040-upgrade`, `TSK-pbupgrade-01`) | *Sync backend / Spec tier* | 🟡 Spec authored (merge-first) |
+| — | PocketBase v0.22 → v0.40 upgrade (`pocketbase-v040-upgrade`, `TSK-pbupgrade-01`) | *Sync backend / Spec tier* | ✅ Done (this PR; Fly deploy pending owner runbook) |
 | 48+ | Native "Now" surface (next — owner-chosen), Accuracy Calibration, v2.0 polish, App Store | *see [backlog](BACKLOG.md)* | ⬜ |
 
 > **Current state (refreshed 2026-12-22):** **v1.13.0-web is live** (Sprint 47, Practice Sync
