@@ -469,7 +469,9 @@ macro-seal — for the citation fix + optional framing) · `nostril_pattern.dart
 
 | Priority | Status | Item |
 |----------|--------|------|
-| 🟡 | ⬜ | **`TSK-private-01` private deploy on the iMac** (MyHome MH-012 B; Spec tier): Caddy 9820, PocketBase 9826 (starts empty), `svc:saranidhi`, nightly backup + iCloud copy, production guard hook, `deploy` / `deploy-status` / `deploy-logs` with machine-role guard and `app.prev` rollback. |
+| 🔴 | 🟡 Spec | **`TSK-pbupgrade-01` PocketBase v0.22.21 → v0.40.6** (Spec `pocketbase-v040-upgrade`; prerequisite of `TSK-private-01`): v0.40-API idempotent migration, version pinned with checksum, client proven against v0.40, owner runbook for Fly with restore-based rollback. |
+| 🟢 | ⬜ | **Use `pb.filter()` in the sync transport** instead of string-built filters (`"ownerId = '$ownerId'"`); low risk (local UUID), flagged in `pocketbase-v040-upgrade`. |
+| 🟡 | ⬜ | **`TSK-private-01` private deploy on the iMac** (waits for `TSK-pbupgrade-01`; uses the shared v0.40.6 binary) (MyHome MH-012 B; Spec tier): Caddy 9820, PocketBase 9826 (starts empty), `svc:saranidhi`, nightly backup + iCloud copy, production guard hook, `deploy` / `deploy-status` / `deploy-logs` with machine-role guard and `app.prev` rollback. |
 | 🟢 | ⬜ | **Google Drive sync** (web + Android) — deferred to v1.1+ (architecture stub exists). |
 | 🟢 | ⬜ | **Ayanamsa variants** (Raman, KP, Vakya) — deferred to v2.0 (Lahiri sufficient for ~99%). |
 | 🟢 | ⬜ | **Derive nakshatra from DOB + Time** — deferred to v2.0. |
