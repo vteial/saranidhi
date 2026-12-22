@@ -18,8 +18,7 @@
     "STATUS.md",
     "SPRINT_TRACKER.md",
     "BACKLOG.md",
-    "AI_COLLABORATION_FRAMEWORK.md",
-    "ANTIGRAVITY_ONBOARDING.md"
+    "AI_COLLABORATION_FRAMEWORK.md"
   ],
   "durable_globs": [
     "docs/**/*.md"

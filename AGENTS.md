@@ -16,7 +16,7 @@
 > - Code and architecture rules → [`.kiro/steering/saranidhi-spec.md`](.kiro/steering/saranidhi-spec.md)
 > - Test-authoring rules → [`.kiro/steering/test-authoring.md`](.kiro/steering/test-authoring.md)
 > - Operator checklists (briefs, PR review) → [`docs/process/brief-template.md`](docs/process/brief-template.md)
-> - Full onboarding → [`ANTIGRAVITY_ONBOARDING.md`](ANTIGRAVITY_ONBOARDING.md)
+> - Executor onboarding (any Executor tool) → [`docs/process/executor-onboarding.md`](docs/process/executor-onboarding.md)
 
 ---
 

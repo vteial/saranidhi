@@ -1,18 +1,22 @@
 <!--
-  Canonical path: ~/dev-home/personal/saranidhi/ANTIGRAVITY_ONBOARDING.md
+  Canonical path: ~/dev-home/personal/saranidhi/docs/process/executor-onboarding.md
+  Renamed 2026-12-22 from the root ANTIGRAVITY_ONBOARDING.md: the doc is written for the Executor role, not one tool.
   Last verified: 2026-12-22 (v1.13.0-web; two handoff tiers, Flutter pin, committed lock, docs gate).
 -->
-# Onboarding the Executor (Antigravity) — Saranidhi (PRJ-001)
+# Onboarding the Executor — Saranidhi (PRJ-001)
 
-The reproducible setup that makes Antigravity able to run Spec-tier (`/spec-run`) and Brief-tier work on this repo. Follow it
+> Written for the **Executor role**, whichever tool plays it. The tool-to-role table lives only in
+> [`collaboration-guardrails.md`](../../.kiro/steering/collaboration-guardrails.md) §2 (primary today: Antigravity IDE).
+
+The reproducible setup that makes an Executor able to run Spec-tier (`/spec-run`) and Brief-tier work on this repo. Follow it
 on a fresh machine or after a rebuild. The behavioral contract lives in
-[`.kiro/steering/executor-antigravity.md`](./.kiro/steering/executor-antigravity.md); this doc
+[`.kiro/steering/executor-antigravity.md`](../../.kiro/steering/executor-antigravity.md); this doc
 is the **environment + checklist**.
 
 ## Why the Executor exists
 The **Operator** (primary: Kiro Crew; see the tool-to-role table in `collaboration-guardrails.md` §2)
 authors Specs and briefs and reviews PRs; the Executor is where the build-and-test loop runs
-(`flutter analyze`, `flutter test`, `flutter build web`). Antigravity (the **Executor**) runs those gates
+(`flutter analyze`, `flutter test`, `flutter build web`). The **Executor** runs those gates
 on the owner's Mac — that is the entire reason for the split. The **Human owner** is the sole
 merge/release authority; the Executor never merges or tags.
 
@@ -55,7 +59,7 @@ Work arrives in one of two forms (`collaboration-guardrails.md` §3):
 # Spec tier: the Operator has authored + MERGED the Spec to main (merge-first), so:
 /spec-run <spec-id>
 ```
-Antigravity then: syncs `main`, cuts `sprint/<id>`, executes `tasks.md`, self-validates the EARS
+The Executor then: syncs `main`, cuts `sprint/<id>`, executes `tasks.md`, self-validates the EARS
 DoD (incl. **RT Tamil / RC CONF / RQ gates**), opens the PR via `gh pr create`, emits the Human
 Verification Plan, and **STOPs**. It never merges.
 
@@ -72,4 +76,4 @@ row (✅ Done, this PR) and the `BACKLOG.md` row. During a release freeze only f
 - [ ] `just setup-local` run (deps + codegen + l10n)
 - [ ] `just validate-local` green except the 4 CloudKit macOS failures
 - [ ] `.env` with `VERCEL_AUTOMATION_BYPASS_SECRET` present (gitignored) for QA-Verify
-- [ ] Read [`.kiro/steering/executor-antigravity.md`](./.kiro/steering/executor-antigravity.md) — the `/spec-run` and Brief-tier contracts + hard rules
+- [ ] Read [`.kiro/steering/executor-antigravity.md`](../../.kiro/steering/executor-antigravity.md) — the `/spec-run` and Brief-tier contracts + hard rules

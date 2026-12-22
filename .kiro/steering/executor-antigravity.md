@@ -7,7 +7,7 @@ inclusion: manual
 > Canonical path: ~/dev-home/personal/saranidhi/.kiro/steering/executor-antigravity.md
 > The contract the **Executor (Antigravity)** reads at the start of every `/spec-run`.
 > Roles/vocabulary: [`collaboration-guardrails.md`](./collaboration-guardrails.md).
-> Full onboarding: [`ANTIGRAVITY_ONBOARDING.md`](../../ANTIGRAVITY_ONBOARDING.md).
+> Full onboarding: [`docs/process/executor-onboarding.md`](../../docs/process/executor-onboarding.md).
 > Last verified: 2026-10-03 (v1.13.0-web).
 
 ## You are the Executor (primary)

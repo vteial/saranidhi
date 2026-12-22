@@ -46,7 +46,7 @@ Process text lives in several places: `AGENTS.md`, `.kiro/steering/collaboration
 `docs/process/doctrine-flows.md`, `docs/process/dx-commands.md`. Proposal:
 - Keep `AGENTS.md` (entry), steering (rules), and `dev-workflow.md` (protocol detail).
 - Reduce `AI_COLLABORATION_FRAMEWORK.md` to its unique narrative and lessons; link instead of restating the rules.
-- Decide whether `ANTIGRAVITY_ONBOARDING.md` and `CONTRIBUTING.md` stay at the root or move to `docs/process/`.
+- Decide whether `ANTIGRAVITY_ONBOARDING.md` and `CONTRIBUTING.md` stay at the root or move to `docs/process/`. *(2026-12-22, owner decision: the onboarding doc moved to `docs/process/executor-onboarding.md`, tool-neutral; `CONTRIBUTING.md` stays at the root.)*
 - Owner decision needed on the move: it changes inbound links and the AGENTS.md convention for the Executor.
 
 ## Wave 3 — Files and folders (owner decision per item)
