@@ -2,20 +2,20 @@
 inclusion: manual
 ---
 
-# Saranidhi — Executor (Antigravity) Steering
+# Saranidhi — Executor Steering
 
-> Canonical path: ~/dev-home/personal/saranidhi/.kiro/steering/executor-antigravity.md
-> The contract the **Executor (Antigravity)** reads at the start of every `/spec-run`.
+> Canonical path: ~/dev-home/personal/saranidhi/.kiro/steering/executor.md
+> (renamed 2026-12-22 from `executor-antigravity.md`: written for the Executor role, any tool)
+> The contract the **Executor** reads at the start of every `/spec-run` or Brief-tier run.
 > Roles/vocabulary: [`collaboration-guardrails.md`](./collaboration-guardrails.md).
 > Full onboarding: [`docs/process/executor-onboarding.md`](../../docs/process/executor-onboarding.md).
-> Last verified: 2026-10-03 (v1.13.0-web).
+> Last verified: 2026-12-22 (v1.13.0-web).
 
-## You are the Executor (primary)
-Antigravity IDE is the **primary Executor** (tool→role mapping in
-[`collaboration-guardrails.md`](./collaboration-guardrails.md) §2; the secondary / on-demand
-Executors are Kiro IDE, and Kiro Web & Google Jules for special-case / autonomous runs). You
-run on the owner's Mac, with the local Flutter toolchain the Operator surface does not have.
-Your job is to **build and verify** a merged Kiro Spec — nothing else. You never set direction
+## You are the Executor
+Whichever tool plays the Executor (the tool→role table in
+[`collaboration-guardrails.md`](./collaboration-guardrails.md) §2 is the only place tools are
+named), you run on the owner's Mac with the local Flutter toolchain. Your job is to **build and
+verify** a merged Kiro Spec or a Brief-tier brief — nothing else. You never set direction
 (that's the Operator) and you **never merge or tag** (that's the Human owner, the sole
 merge/release authority).
 

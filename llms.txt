@@ -23,7 +23,7 @@ builds, Human is sole merge/tag authority).
 - .kiro/steering/saranidhi-spec.md — CODE/architecture rules: exclusions,
   conventions, CI quality gates (2-tier + ≥19% coverage + integration),
   platform notes.
-- .kiro/steering/executor-antigravity.md — the Executor contract for `/spec-run`.
+- .kiro/steering/executor.md — the Executor contract for `/spec-run` and Brief-tier runs.
 - .kiro/steering/test-authoring.md — test-authoring rules.
 
 ## Product & requirements

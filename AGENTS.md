@@ -12,7 +12,7 @@
 >
 > - **Resume state (read first in a new chat):** [`RESUME.md`](RESUME.md)
 > - Process, authority, roles → [`.kiro/steering/collaboration-guardrails.md`](.kiro/steering/collaboration-guardrails.md)
-> - Executor contract (`/spec-run`) → [`.kiro/steering/executor-antigravity.md`](.kiro/steering/executor-antigravity.md)
+> - Executor contract (`/spec-run` and Brief tier) → [`.kiro/steering/executor.md`](.kiro/steering/executor.md)
 > - Code and architecture rules → [`.kiro/steering/saranidhi-spec.md`](.kiro/steering/saranidhi-spec.md)
 > - Test-authoring rules → [`.kiro/steering/test-authoring.md`](.kiro/steering/test-authoring.md)
 > - Operator checklists (briefs, PR review) → [`docs/process/brief-template.md`](docs/process/brief-template.md)

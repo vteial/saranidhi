@@ -10,7 +10,7 @@
 
 The reproducible setup that makes an Executor able to run Spec-tier (`/spec-run`) and Brief-tier work on this repo. Follow it
 on a fresh machine or after a rebuild. The behavioral contract lives in
-[`.kiro/steering/executor-antigravity.md`](../../.kiro/steering/executor-antigravity.md); this doc
+[`.kiro/steering/executor.md`](../../.kiro/steering/executor.md); this doc
 is the **environment + checklist**.
 
 ## Why the Executor exists
@@ -64,7 +64,7 @@ DoD (incl. **RT Tamil / RC CONF / RQ gates**), opens the PR via `gh pr create`, 
 Verification Plan, and **STOPs**. It never merges.
 
 **Brief tier:** the owner pastes an Executor brief (Raw block). Follow the Brief-tier contract in
-`executor-antigravity.md`: branch named in the brief, only the FILES allow-list, every acceptance
+`executor.md`: branch named in the brief, only the FILES allow-list, every acceptance
 check's output pasted in the PR body, then STOP.
 
 In both tiers the close-out rides your PR: `CHANGELOG.md [Unreleased]`, the `SPRINT_TRACKER.md`
@@ -76,4 +76,4 @@ row (✅ Done, this PR) and the `BACKLOG.md` row. During a release freeze only f
 - [ ] `just setup-local` run (deps + codegen + l10n)
 - [ ] `just validate-local` green except the 4 CloudKit macOS failures
 - [ ] `.env` with `VERCEL_AUTOMATION_BYPASS_SECRET` present (gitignored) for QA-Verify
-- [ ] Read [`.kiro/steering/executor-antigravity.md`](../../.kiro/steering/executor-antigravity.md) — the `/spec-run` and Brief-tier contracts + hard rules
+- [ ] Read [`.kiro/steering/executor.md`](../../.kiro/steering/executor.md) — the `/spec-run` and Brief-tier contracts + hard rules

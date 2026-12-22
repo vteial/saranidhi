@@ -142,7 +142,7 @@ project and spends attention on product, not on re-learning process per repo.
 ### D1 — Two handoff tiers
 - **Options:** keep a merged Spec for every unit; two tiers.
 - **Decision & rationale:** Two tiers. **Spec tier** (merged Spec, `/spec-run`) for engine and calculation logic, DB migrations, sync and security boundaries, doctrine needing CONF, codegen-affecting upgrades and gate changes. **Brief tier** (Executor brief in chat, Formatted + Raw, numbered deliverables with runnable checks and a file allow-list, one build PR) for everything else. When in doubt, Spec tier. Owner decision. _(Contributor: Eialarasu)_
-- **Outcome:** `collaboration-guardrails.md` §3, `executor-antigravity.md` Brief-tier contract, `brief-template.md` §2b; spine invariant 2 rewritten.
+- **Outcome:** `collaboration-guardrails.md` §3, `executor.md` (then `executor-antigravity.md`) Brief-tier contract, `brief-template.md` §2b; spine invariant 2 rewritten.
 
 ### D2 — Close-out rides the build PR; valuation and evaluation retired
 - **Options:** adopt; keep separate close-out steps; adopt but keep `STATUS.md` per unit.
