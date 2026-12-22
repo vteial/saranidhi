@@ -96,7 +96,7 @@ class AppTheme {
       seedColor: parchmentLightAccent,
     );
     final colorScheme = base.copyWith(
-      primary: parchmentLightAccent,
+      primary: parchmentLightLink,
       onPrimary: parchmentLightOnAccent,
       secondary: parchmentLightAccentHover,
       onSecondary: parchmentLightOnAccent,
@@ -132,6 +132,22 @@ class AppTheme {
           borderSide: BorderSide(color: parchmentLightFocus, width: 2),
         ),
       ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: parchmentLightAccent,
+          foregroundColor: parchmentLightOnAccent,
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: parchmentLightAccent,
+          foregroundColor: parchmentLightOnAccent,
+        ),
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: parchmentLightAccent,
+        foregroundColor: parchmentLightOnAccent,
+      ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(foregroundColor: parchmentLightLink),
       ),
@@ -150,8 +166,8 @@ class AppTheme {
       brightness: Brightness.dark,
     );
     final colorScheme = base.copyWith(
-      primary: parchmentDarkAccent,
-      onPrimary: parchmentDarkOnAccent,
+      primary: parchmentDarkLink,
+      onPrimary: parchmentDarkBg,
       secondary: parchmentDarkAccentHover,
       onSecondary: parchmentDarkOnAccent,
       surface: parchmentDarkSurface,
@@ -185,6 +201,22 @@ class AppTheme {
         focusedBorder: OutlineInputBorder(
           borderSide: BorderSide(color: parchmentDarkFocus, width: 2),
         ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: parchmentDarkAccent,
+          foregroundColor: parchmentDarkOnAccent,
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: parchmentDarkAccent,
+          foregroundColor: parchmentDarkOnAccent,
+        ),
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: parchmentDarkAccent,
+        foregroundColor: parchmentDarkOnAccent,
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(foregroundColor: parchmentDarkLink),

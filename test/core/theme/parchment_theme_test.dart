@@ -6,6 +6,14 @@ import 'package:saranidhi/core/theme/parchment_tokens.dart';
 import 'package:saranidhi/core/theme/theme_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+double _contrastRatio(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  final lighter = la > lb ? la : lb;
+  final darker = la > lb ? lb : la;
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
 void main() {
   group('AppTheme Parchment light', () {
     final theme = AppTheme.lightTheme(ThemeAccent.parchment);
@@ -13,7 +21,7 @@ void main() {
 
     test('maps every Parchment light ColorScheme role to its token', () {
       expect(cs.brightness, equals(Brightness.light));
-      expect(cs.primary, equals(parchmentLightAccent));
+      expect(cs.primary, equals(parchmentLightLink));
       expect(cs.onPrimary, equals(parchmentLightOnAccent));
       expect(cs.secondary, equals(parchmentLightAccentHover));
       expect(cs.onSecondary, equals(parchmentLightOnAccent));
@@ -54,6 +62,29 @@ void main() {
       final textButtonFg = theme.textButtonTheme.style!.foregroundColor!
           .resolve(<WidgetState>{});
       expect(textButtonFg, equals(parchmentLightLink));
+
+      final filledBg = theme.filledButtonTheme.style!.backgroundColor!
+          .resolve(<WidgetState>{});
+      final filledFg = theme.filledButtonTheme.style!.foregroundColor!
+          .resolve(<WidgetState>{});
+      expect(filledBg, equals(parchmentLightAccent));
+      expect(filledFg, equals(parchmentLightOnAccent));
+
+      final elevatedBg = theme.elevatedButtonTheme.style!.backgroundColor!
+          .resolve(<WidgetState>{});
+      final elevatedFg = theme.elevatedButtonTheme.style!.foregroundColor!
+          .resolve(<WidgetState>{});
+      expect(elevatedBg, equals(parchmentLightAccent));
+      expect(elevatedFg, equals(parchmentLightOnAccent));
+
+      expect(
+        theme.floatingActionButtonTheme.backgroundColor,
+        equals(parchmentLightAccent),
+      );
+      expect(
+        theme.floatingActionButtonTheme.foregroundColor,
+        equals(parchmentLightOnAccent),
+      );
     });
   });
 
@@ -63,8 +94,8 @@ void main() {
 
     test('maps every Parchment dark ColorScheme role to its token', () {
       expect(cs.brightness, equals(Brightness.dark));
-      expect(cs.primary, equals(parchmentDarkAccent));
-      expect(cs.onPrimary, equals(parchmentDarkOnAccent));
+      expect(cs.primary, equals(parchmentDarkLink));
+      expect(cs.onPrimary, equals(parchmentDarkBg));
       expect(cs.secondary, equals(parchmentDarkAccentHover));
       expect(cs.onSecondary, equals(parchmentDarkOnAccent));
       expect(cs.surface, equals(parchmentDarkSurface));
@@ -101,6 +132,61 @@ void main() {
       final textButtonFg = theme.textButtonTheme.style!.foregroundColor!
           .resolve(<WidgetState>{});
       expect(textButtonFg, equals(parchmentDarkLink));
+
+      final filledBg = theme.filledButtonTheme.style!.backgroundColor!
+          .resolve(<WidgetState>{});
+      final filledFg = theme.filledButtonTheme.style!.foregroundColor!
+          .resolve(<WidgetState>{});
+      expect(filledBg, equals(parchmentDarkAccent));
+      expect(filledFg, equals(parchmentDarkOnAccent));
+
+      final elevatedBg = theme.elevatedButtonTheme.style!.backgroundColor!
+          .resolve(<WidgetState>{});
+      final elevatedFg = theme.elevatedButtonTheme.style!.foregroundColor!
+          .resolve(<WidgetState>{});
+      expect(elevatedBg, equals(parchmentDarkAccent));
+      expect(elevatedFg, equals(parchmentDarkOnAccent));
+
+      expect(
+        theme.floatingActionButtonTheme.backgroundColor,
+        equals(parchmentDarkAccent),
+      );
+      expect(
+        theme.floatingActionButtonTheme.foregroundColor,
+        equals(parchmentDarkOnAccent),
+      );
+    });
+  });
+
+  group('Parchment WCAG contrast (>= 4.5:1)', () {
+    test('light mode meets >= 4.5:1 for primary, onPrimary, and button fills',
+        () {
+      final cs = AppTheme.lightTheme(ThemeAccent.parchment).colorScheme;
+      expect(_contrastRatio(cs.primary, parchmentLightSurface),
+          greaterThanOrEqualTo(4.5));
+      expect(_contrastRatio(cs.primary, parchmentLightBg),
+          greaterThanOrEqualTo(4.5));
+      expect(_contrastRatio(cs.primary, parchmentLightSurface2),
+          greaterThanOrEqualTo(4.5));
+      expect(_contrastRatio(cs.onPrimary, cs.primary),
+          greaterThanOrEqualTo(4.5));
+      expect(_contrastRatio(parchmentLightOnAccent, parchmentLightAccent),
+          greaterThanOrEqualTo(4.5));
+    });
+
+    test('dark mode meets >= 4.5:1 for primary, onPrimary, and button fills',
+        () {
+      final cs = AppTheme.darkTheme(ThemeAccent.parchment).colorScheme;
+      expect(_contrastRatio(cs.primary, parchmentDarkSurface),
+          greaterThanOrEqualTo(4.5));
+      expect(_contrastRatio(cs.primary, parchmentDarkBg),
+          greaterThanOrEqualTo(4.5));
+      expect(_contrastRatio(cs.primary, parchmentDarkSurface2),
+          greaterThanOrEqualTo(4.5));
+      expect(_contrastRatio(cs.onPrimary, cs.primary),
+          greaterThanOrEqualTo(4.5));
+      expect(_contrastRatio(parchmentDarkOnAccent, parchmentDarkAccent),
+          greaterThanOrEqualTo(4.5));
     });
   });
 
