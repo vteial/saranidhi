@@ -618,3 +618,7 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 [← Back to Root](../../README.md)
 
+
+### Floating Toolchain Breaks CI and the Release Build (2026-12-22)
+
+CI (`flutter-action` with `channel: stable`) and `scripts/vercel_build.sh` (`git clone -b stable`) resolved dependencies fresh against a floating Flutter, with `pubspec.lock` gitignored. Stable moved to Dart 3.14.4 and `flutter pub get` failed. Docs-only merges skip CI, so the break stayed hidden for two months until a non-docs PR ran. **Rule:** pin the Flutter version in all three places (3.47.5), commit `pubspec.lock`, and run `flutter pub get --enforce-lockfile` in CI and Vercel. Bump the pin and the lock together. Plan: [`toolchain-lockfile-plan.md`](toolchain-lockfile-plan.md).
