@@ -94,12 +94,14 @@ fi
 
 echo
 echo "Gate 5 — validate-docs (self-test + docs gate):"
-if python3 scripts/validate_docs.py --selftest >/tmp/sarani_docs.log 2>&1 \
-  && python3 scripts/validate_docs.py >>/tmp/sarani_docs.log 2>&1; then
+docs_log="$(mktemp)"
+if python3 scripts/validate_docs.py --selftest >"$docs_log" 2>&1 \
+  && python3 scripts/validate_docs.py >>"$docs_log" 2>&1; then
   ok "docs gate clean"
 else
-  bad "docs gate failed:"; sed 's/^/      /' /tmp/sarani_docs.log | tail -25
+  bad "docs gate failed:"; sed 's/^/      /' "$docs_log" | tail -25
 fi
+rm -f "$docs_log"
 
 echo
 [ "$fail" -eq 0 ] && { echo "✔ all gates green — safe to open the PR"; exit 0; } || { echo "✖ $fail gate(s) failed — fix before the PR (CI-only is NOT sufficient)"; exit 1; }

@@ -553,12 +553,7 @@ def run_selftest() -> int:
     real_heading = (
         "Sprint 38: Integrated Aruḍam — Slice 1 (v1.8.0) — ✅ 🚀 Shipped v1.8.0-web (PR #181)"
     )
-    expected_slug = "sprint-38-integrated-aruḍam--slice-1-v180---shipped-v180-web-pr-181"
-    # Wait: verify spaces around em-dash and emojis carefully:
-    # "Sprint 38: Integrated Aruḍam — Slice 1 (v1.8.0) — ✅ 🚀 Shipped v1.8.0-web (PR #181)"
-    # After stripping non-(L,M,N,space,-,_):
-    # "sprint 38 integrated aruḍam  slice 1 v180    shipped v180-web pr 181"
-    # Spaces -> hyphens (no collapsing):
+    # GitHub slugger: each space becomes a hyphen with no collapsing; the em dash and emoji are dropped.
     expected_slug = "sprint-38-integrated-aruḍam--slice-1-v180----shipped-v180-web-pr-181"
     actual_slug = github_slug(real_heading)
     assert actual_slug == expected_slug, f"slug mismatch: {actual_slug!r} != {expected_slug!r}"
