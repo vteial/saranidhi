@@ -1,6 +1,6 @@
 # Saranidhi — Project Structure
 
-> Reflects the codebase as of **v1.6.0** (Sprint 36). Kept in sync during
+> Reflects the codebase as of **v1.13.0-web plus `main` through #324** (refreshed 2026-12-22; previously v1.6.0). Kept in sync during
 > `/sprint-update`. If this file disagrees with the code, the code wins —
 > open a docs fix.
 
@@ -8,7 +8,7 @@
 
 ```
 saranidhi/
-├── .kiro/                  # Kiro configuration (steering, product, design, structure)
+├── .kiro/                  # Kiro configuration (steering, specs, skills, product, design, structure)
 ├── .github/workflows/      # CI pipelines (ci.yml = Tier 1 PR gate, ci-full.yml = Tier 2 + integration)
 ├── lib/                    # Dart source code
 ├── test/                   # Unit + widget tests
@@ -18,11 +18,15 @@ saranidhi/
 ├── macos/                  # macOS platform (Runner, CloudKitPluginMacOS, entitlements)
 ├── android/                # Android platform
 ├── web/                    # Web assets (sqlite3.wasm, drift_worker.js, privacy-*.html, flutter_bootstrap.js)
-├── docs/                   # Project documentation (nested — see below, ~53 files)
+├── docs/                   # Project documentation (nested, see below)
 ├── public/                 # Static brand assets (logo.svg + 3 logo variants)
-├── data/                   # Local-only working data (data/exports — gitignored artifacts)
-├── scripts/                # Build/support scripts (vercel_build.sh)
-└── pubspec.yaml            # Dependencies and project config (version: 1.6.0+1)
+├── data/                   # Local-only working data (data/exports/* is gitignored; the repo is public)
+├── scripts/                # env-doctor, setup-local, validate-local, vercel_build, vercel_ignore_build
+├── tool/                   # dump_diagnostic.dart, regen_golden.dart, dev/ (local PocketBase compose + migrations)
+├── deploy/pocketbase/      # Dockerfile + fly.toml for the Practice Sync backend
+├── justfile                # Standard verbs: setup-local, env-doctor, start-local, stop-local, status-local, validate-local, validate-docs
+├── RESUME.md               # Where we are; read first in a new chat
+└── pubspec.yaml            # Dependencies and project config (version: 1.13.0+1)
 ```
 
 ## Documentation (docs/)
@@ -32,15 +36,20 @@ Organized into topic folders (not a flat list):
 ```
 docs/
 ├── README.md                     # Docs index / table of contents
-├── deployment/                   # deployment.md, icloud-sync-testing.md,
-│                                 #   mobile-release-guide.md, offline-verification.md, store-listing.md
-├── process/                      # dev-setup, dev-workflow, project-evaluation,
-│                                 #   project-valuation-report, sprint-backlog, sprint-tracker
+├── deployment/                   # deployment.md, icloud-sync-testing.md, mobile-release-guide.md,
+│                                 #   offline-verification.md, pocketbase-hosting.md, store-listing.md
+├── governance/                   # DECISION-JOURNAL.md
+├── process/                      # dev-setup, dev-workflow, doctrine-flows, dx-commands, brief-template,
+│                                 #   docs-cleanup-plan, PROCESS_MIGRATION, project-evaluation,
+│                                 #   project-valuation-report, sprints/ (frozen dossiers), templates/
 ├── product/                      # product-scope.md (living scope), user-guide.md
-├── reference/                    # architecture.md, security-review.md, third-party-comparison.md
-├── research/                     # Sara Kalai knowledge corpus + engine research + terminology
-│                                 #   (sarakalai-workshop-knowledge.md, transcripts/sarakalai-2025/, etc.)
-└── testing/                      # testing-plan.md, smoke-test-results.md, qa-verify-agent-prompt.md
+├── reference/                    # architecture.md, security-review.md, third-party-comparison.md,
+│                                 #   implementation-roadmap.md
+├── research/                     # Sara Kalai / Panja Pakshi corpus, engine research, accuracy collection
+└── testing/                      # testing-plan.md, smoke-test-results.md, qa-verify-agent-prompt.md,
+                                  #   releases/ (frozen per-release dossiers)
+
+Root ledgers: `STATUS.md`, `SPRINT_TRACKER.md`, `BACKLOG.md`, `CHANGELOG.md`, `RESUME.md`.
 ```
 
 ## Source Code (lib/)
@@ -51,7 +60,7 @@ lib/
 ├── l10n/                   # ARB files + generated localizations (en, ta)
 ├── core/                   # Shared infrastructure (see below)
 ├── database/               # Drift schema + migrations
-└── features/               # 14 feature modules (feature-first)
+└── features/               # 15 feature modules (feature-first)
 ```
 
 ### Core (shared infrastructure)
@@ -75,6 +84,7 @@ lib/
 | `core/utils/pakshi_l10n.dart` | Localized bird/state names |
 | `core/utils/nakshatra_l10n.dart` | Trilingual nakshatra names (27 EN + TA + Sanskrit) |
 | `core/utils/responsive_wrapper.dart` | Max-width centering wrapper |
+| `core/utils/reduced_motion.dart` | Reduced-motion preference helper |
 | `core/utils/app_constants.dart` | Shared constants |
 | `core/widgets/empty_state_widget.dart` | Reusable empty state (icon + title + subtitle) |
 | `core/widgets/shimmer_loading.dart` | Animated skeleton loading cards |
@@ -85,11 +95,11 @@ lib/
 | File | Role |
 |------|------|
 | `database/tables.dart` | Drift table definitions — **6 tables** (Profiles, SaraKalaiJournal, BreathSessions, PrasanamHistory, SomaticInterventionLogs, BirdLibrary) |
-| `database/app_database.dart` | Database class with WebAssembly config — **schemaVersion = 5** |
+| `database/app_database.dart` | Database class with WebAssembly config — **schemaVersion = 7** (v6 `was_forced_shift`, v7 `owner_id` Practice ID) |
 | `database/database_provider.dart` | Riverpod provider (singleton) |
 | `database/migration_helpers.dart` | Tested column-existence / migration utilities (Sprint 36 — replaces ad-hoc `sqlite_master` checks) |
 
-### Features (14 modules)
+### Features (15 modules)
 
 #### astro_engine (Pure Dart — domain only, no UI)
 | File | Role |
@@ -112,7 +122,10 @@ lib/
 | `tara_category.dart` | Tara (star) categorisation |
 | `action_window.dart` / `action_window_segment.dart` / `action_windows_engine.dart` | Layer 2 action-window model + 24h schedule |
 | `daylight_segment_resolver.dart` | Day/night segment resolution for the timeline |
-| `oracle_calculator.dart` / `oracle_engine.dart` | Prasanam oracle scoring (Layer 3) |
+| `oracle_calculator.dart` / `oracle_engine.dart` | Prasanam oracle scoring (Layer 3); `OracleCompositeEngine` delegates to the integrated engine |
+| `integrated_arudam_engine.dart` | Shared Aruḍam composite scoring, 5 bands, doctrinal reasons with CONF provenance |
+| `pakshi_adhikara.dart` | Adhikara (x1.15) and Padu (x0.5) day-block status and multiplier |
+| `swara_clock.dart` | Expected swara on the 1-hour, 24-cycle clock (Weekday Udhaya seed) |
 
 #### home (Dashboard — `/` Today)
 `presentation/home_screen.dart` + `presentation/widgets/` (birth_bird_card, rahu_kaal_card, full_day_schedule, nostril_dominance_chart, hold_time_card, date_selector, best_times_card, historical_entries_card, calendar_month_view, action-window/focus cards).
@@ -138,8 +151,11 @@ lib/
 #### ai_wisdom (Daily wisdom)
 `domain/` (wisdom_library EN, wisdom_library_ta, rules_engine, fallback_handler), `data/wisdom_cache.dart`.
 
-#### cloud_backup (iCloud sync)
-`data/cloudkit/` (sync_service, sync_engine, record_mapper, schema), `providers/` (sync_providers, sync_trigger_service).
+#### cloud_backup (backup, iCloud sync, Practice Sync)
+`data/cloudkit/` (sync_service, sync_engine, record_mapper, schema), `data/` (local, iCloud and Google Drive backup repositories, `pocketbase_sync_transport.dart`), `domain/` (backup_repository, database_exporter, sync_metadata, `practice_sync_engine.dart`, `sync_transport.dart`), `providers/` (backup, sync, practice_sync providers, sync_trigger_service), `presentation/widgets/` (backup actions, storage mode selector, practice sync card, auto-trigger and sync-on-open widgets).
+
+#### chronobiology (pure Dart)
+`domain/chronobiology_analytics.dart` (nostril stagnancy over a rolling window), `domain/somatic_advice.dart` (thermal advice from tattva and stuck channel).
 
 #### notifications
 `data/notification_service.dart`, `domain/notification_scheduler.dart`, `providers/notification_providers.dart`.
@@ -148,7 +164,7 @@ lib/
 `presentation/onboarding_screen.dart` (Welcome → Find Your Bird → Location → Data Storage; intro shown first via guard), `providers/onboarding_providers.dart`.
 
 #### settings
-`presentation/settings_screen.dart` (theme, language, backup, sync, notifications, data export/import, recalculate bird, clear data).
+`presentation/` (settings_screen, about_card, profile_card, user_guide_screen, data_export_import_widget, merge_import_controller), `domain/owner_identity_service.dart` (stable Practice ID), `providers/profile_providers.dart`.
 
 #### whats_new
 `presentation/whats_new_screen.dart` — post-update changelog surface (version tracked via SharedPreferences `whats_new_last_seen_version`).
@@ -177,8 +193,13 @@ test/
 ├── features/ai_wisdom/         # wisdom engine
 ├── features/notifications/     # scheduler
 ├── features/providers/         # bird_emoji, timer, dashboard, locale, theme, onboarding
-├── features/l10n/              # localization
+├── features/<module>/          # one folder per module, incl. chronobiology, settings, whats_new,
+│                               #   deferred_widgets, performance_pass, l10n_polish_sweep, widgets
+├── golden/                     # golden-fixture gate (astro_golden.json, astro_independent.json)
+├── tool/                       # dump_diagnostic_test
+├── helpers/                    # shared test helpers
 ├── database/                   # migration_helpers
+├── oracle_engine_test.dart, action_windows_engine_test.dart
 └── widget_test.dart            # App rendering + navigation
 
 integration_test/app_test.dart  # Web E2E (run via test_driver/integration_test.dart)

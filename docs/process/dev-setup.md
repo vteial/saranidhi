@@ -2,6 +2,11 @@
 
 # Saranidhi — Local Development Environment Setup (macOS)
 
+> **Reviewed:** v1.13.0-web · Last verified 2026-12-22 (SDK constraint `^3.12.1` in `pubspec.yaml`).
+> **Fast path:** `just setup-local` (pub get and codegen), `just env-doctor` (audit),
+> `just start-local` (web dev server), `just validate-local` (full gate). The manual steps below
+> remain for first-time toolchain installs. Verb details: `docs/process/dx-commands.md`.
+
 ---
 
 ## Prerequisites
