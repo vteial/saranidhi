@@ -85,7 +85,8 @@ Unshipped `[Unreleased]` CHANGELOG entries go into the v2.0.0 notes.
      `collaboration-guardrails.md` §3).
   2. **Adopted:** close-out rides the build PR; `/sprint-update` retired; `STATUS.md` at `/release-update`;
      valuation and evaluation reports retired and frozen.
-  3. Pending: batched tidy. 4. Pending: drop `/sprint-start`.
+  3. **Adopted:** batched tidy (one docs PR per session or every 2 to 3 merges).
+  4. Pending: drop `/sprint-start`.
   5. Pending: release freeze.
 - **`validate-docs` is a scripted gate** (`scripts/validate_docs.py` + `scripts/validate-docs.config.json`):
   checks relative links, anchors, freshness stamps and deprecated command names; wired into

@@ -131,6 +131,9 @@ merge-first; Spec tier only) · `/sprint-start` · `/spec-run <id>` or a brief (
 `BACKLOG.md` row closed, and any user-guide, smoke-scenario, architecture or testing-plan edit the
 change needs. There is no per-unit close-out PR; `/sprint-update` is retired and its remaining job
 (`STATUS.md`, portfolio refresh) moves to `/release-update`.
+**Batched tidy (owner decision 2026-12-22):** leftovers a build PR missed go into one docs-only
+tidy PR per working session or every 2 to 3 merges (sooner if the next brief or review depends on
+the fact); branch `docs/tidy-<first>-<last>`. Details: `docs/process/dev-workflow.md`.
 **Release:** `/release-start` · `/release-finish` · `/release-update`.
 
 > Old Saranidhi names (`/plan`, `/sprint-finish`, `/delegate`) and the earlier

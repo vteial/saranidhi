@@ -88,7 +88,10 @@
   `SPRINT_TRACKER.md` row (✅ Done, this PR) and the `BACKLOG.md` row move in the build PR itself.
   No per-unit close-out PR; `/sprint-update` is retired. `STATUS.md` is refreshed at
   `/release-update`; `RESUME.md` whenever state changes. The valuation and evaluation reports are
-  retired and frozen. Historical records (completed sprint checkboxes, release audit stamps, past specs) keep
+  retired and frozen.
+- **Batched tidy (owner decision 2026-12-22):** leftovers go into one docs-only tidy PR per working
+  session or every 2 to 3 merges (sooner if the next brief or review needs the fact), branch
+  `docs/tidy-<first>-<last>`. Historical records (completed sprint checkboxes, release audit stamps, past specs) keep
   their original command names.
 
 ## Standing Definition-of-Done criteria (every Spec)

@@ -191,6 +191,16 @@ The build PR itself carries the close-out, so there is no separate close-out PR 
 
 The Operator checks these in `/review-pr`. Anything missed goes into the next batched docs PR.
 
+### Batched tidy (owner decision 2026-12-22, from Arivagam Lab)
+
+Leftovers a build PR did not carry (a tracker or backlog fix, a `RESUME.md` refresh, a Decision
+Journal entry, a link fix) go into **one docs-only tidy PR**, not one PR per merge:
+- Cut it after **2 to 3 merges** or at the **end of a working session**, whichever comes first.
+- Cut it **sooner** when the next brief or review depends on a fact the merges changed.
+- Branch `docs/tidy-<first>-<last>` (for example `docs/tidy-337-339`); `just validate-docs` green;
+  the owner merges it like any PR. While a tidy PR is open, add further leftovers to it.
+- Never delete a merged branch before reading its PR live as `MERGED`.
+
 ### `/sprint-done`
 
 Closes the sprint **container** only (archive the sprint block, seed the next). No per-unit work.
