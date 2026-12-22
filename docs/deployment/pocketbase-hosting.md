@@ -179,8 +179,10 @@ mkdir -p ~/saranidhi-pb-backups/pre-v040
 #     GET  /api/backups/{backupKey}    (save zip to ~/saranidhi-pb-backups/pre-v040/)
 
 # 1b. Second copy: Fly volume snapshot (for fast restore-based rollback in Step 5).
-fly volumes snapshots create pb_data --app saranidhi-pb
-fly volumes snapshots list pb_data --app saranidhi-pb   # record the snapshot ID
+#     flyctl takes a VOLUME ID, not the volume name "pb_data".
+fly volumes list --app saranidhi-pb                # record the pb_data <volume-id>
+fly volumes snapshots create <volume-id>           # returns when scheduled, not complete
+fly volumes snapshots list <volume-id>             # repeat until the new snapshot is complete; record <snapshot-id>
 ```
 Verify the downloaded backup zip opens cleanly with SQLite:
 ```bash
@@ -247,12 +249,16 @@ fly volumes create pb_data --snapshot-id <snapshot-id> --region sin --app sarani
 # 4. Destroy the old upgraded v0.40 pb_data volume so only the restored snapshot volume exists.
 #    (Verify the ID carefully — do NOT destroy the newly created restored volume.)
 fly volumes destroy <old-v040-volume-id> --app saranidhi-pb
+#    Note: a destroyed volume can still be restored from its snapshots (https://fly.io/docs/volumes/snapshots/).
 
 # 5. Deploy the v0.22.21 image from the pre-upgrade worktree onto the restored volume.
 cd ~/saranidhi-pb-backups/saranidhi-pb-v022
 fly deploy --config deploy/pocketbase/fly.toml --dockerfile deploy/pocketbase/Dockerfile .
 
-# 6. Confirm health 200 and remove the temporary worktree.
+# 6. Check machine status (scale back to 1 if no machine is running), confirm health 200, and remove the worktree.
+fly status --app saranidhi-pb
+#    If no machine is running:
+fly scale count 1 --app saranidhi-pb
 curl -fsS https://saranidhi-pb.fly.dev/api/health
 cd -
 git worktree remove ~/saranidhi-pb-backups/saranidhi-pb-v022
