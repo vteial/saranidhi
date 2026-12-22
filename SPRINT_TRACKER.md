@@ -1,5 +1,5 @@
-[← Back to Root](../../README.md)
-[← Back to Root](../../README.md)
+[← Back to Root](README.md)
+[← Back to Root](README.md)
 
 # Saranidhi — Development Sprint Tracker
 
@@ -52,28 +52,14 @@ Owner: **Eialarasu (@vteial)** for all sprints (solo, AI-assisted via Kiro).
 | — | User Guide Light Refresh (`user-guide-refresh`) | *v2.0 user-facing content* | ✅ Done (PR #319) |
 | 48+ | Native "Now" surface (next — owner-chosen), Accuracy Calibration, v2.0 polish, App Store | *see [backlog](BACKLOG.md)* | ⬜ |
 
-> **Current state:** **v1.12.1-web is now live in production (2026-09-15)** — Sprint 45, the
-> **Practice Sync polish** patch (feature PR #244 → /sprint-finish #245 → /sprint-update #247 →
-> release-start PR #246 → main→prod promotion PR #248, tag `v1.12.1-web` @ `prod`; targeted patch
-> smoke ✅ PASS all 6 on the PR #246 preview). It smooths cross-device setup: a subtle onboarding
-> **"Import from another device"** link that lets a fresh device adopt the existing Practice ID
-> **before** onboarding (via a shared `MergeImportController` over the existing merge path), the
-> Settings **Practice ID refreshing in place** after a Merge/Restore (BUG-v1.12.0-01 — now watches
-> a `profileProvider`), and the **Practice ID in export filenames**. No schema change (v7, export v2).
-> The preceding feature release **v1.12.0-web** (Sprint 44 — ★ Practice Sync Phase 0) laid the safe
-> foundation: a locally-generated **owner id** (schema v6→v7 guarded migration + UUID backfill), a
-> **union-by-UUID safe merge-import** with an **owner-guard**, and a Practice ID in Settings —
-> reframing the principle to *local-first with optional, user-owned sync*. Earlier: **v1.11.1**
-> (Localization fixes), **v1.11.0** (★ Swara Clock Engine), **v1.10.1** (Analytics tidy), **v1.10.0**
-> (Chronobiology), **v1.9.0** (Aruḍam "Why?"), **v1.8.0** (ambient "Aruḍam Now"). Both corpora
-> (Sara Kalai, Panja Pakshi) remain fully CONF-resolved.
->
-> **Next (to schedule via `/plan`):** **Practice Sync Phase 1** (on-open auto-sync — reopens the
-> account/network boundary → security-review redo); the **7-day Accuracy Calibration** (Saranidhi vs
-> Align27 vs Panchangam vs actual breath) — gated on owner data collection; the native **"Now"
-> Surface** (ambient widget → watch → macOS); and the **User Guide — Book-Style Navigation & Search**
-> epic (native Dart ToC + search). Known small follow-up: **BUG-v1.11.1-03** (`YamaSegment.label`
-> unlocalized in the notification title + AI payload).
+> **Current state (refreshed 2026-12-22):** **v1.13.0-web is live** (Sprint 47, Practice Sync
+> Phase 1). `main` carries unreleased v2.0 work: the Accuracy and Validation epic (#296 to #309),
+> Practice Sync auto-on-open (#294), the golden-fixture gate (#280, #290), deferred widgets
+> wired (#312), performance pass (#315), l10n polish (#317), User Guide refresh (#319) and the
+> v2.0.0 smoke plan (#322). Schema is v7. The next milestone is **v2.0.0** (end-to-end integration
+> testing, then `/release-start`). See `RESUME.md` for the path and open decisions, and
+> `BACKLOG.md` for candidate work. Earlier releases are in `CHANGELOG.md` and the sprint
+> dossiers.
 
 > **Historical note (Sprints 1–7).** Early sprints predate the one-PR-per-sprint
 > workflow and were merged via a mix of direct commits and early PRs; a clean
@@ -669,7 +655,7 @@ Every sprint from Sprint 28 onward carries this checklist. Copy it per sprint:
 >
 > **Process:** per the confirmed division of labor, **the implementation is done in
 > the Antigravity IDE coding setup** (Saranidhi local dev; local `flutter test`/`analyze` before PR);
-> **Kiro Web authored the spec** ([`docs/process/sprints/sprint-37-birth-bird/spec.md`](sprints/sprint-37-birth-bird/README.md))
+> **Kiro Web authored the spec** ([`docs/process/sprints/sprint-37-birth-bird/spec.md`](docs/process/sprints/sprint-37-birth-bird/README.md))
 > and will **review the resulting PR**. Bird calc is correctness-critical → local
 > green test run is required before it ships (v1.2.1 lesson).
 
@@ -762,10 +748,10 @@ Every sprint from Sprint 28 onward carries this checklist. Copy it per sprint:
 > Antigravity implemented + local green (573 pass / 4 known-CloudKit / 0 other);
 > **Kiro Web reviewed the real diff and approved** — behavior-preserving (zero test-assertion
 > deletions), full EN/TA parity (pure Tamil script), doctrinal copy honors the North Star.
-> Release dossier: [`docs/testing/releases/v1.9.0/`](../testing/releases/v1.9.0/README.md).
+> Release dossier: [`docs/testing/releases/v1.9.0/`](docs/testing/releases/v1.9.0/README.md).
 
-> **Dossier:** [`sprints/sprint-39-why-accordion/`](sprints/sprint-39-why-accordion/README.md)
-> ([spec](sprints/sprint-39-why-accordion/spec.md)). A named **fast-follow** of the flagship
+> **Dossier:** [`sprints/sprint-39-why-accordion/`](docs/process/sprints/sprint-39-why-accordion/README.md)
+> ([spec](docs/process/sprints/sprint-39-why-accordion/spec.md)). A named **fast-follow** of the flagship
 > [★ Integrated Aruḍam](BACKLOG.md#-flagship--integrated-aruḍam) epic — it delivers
 > the **verdict-transparency** promise slice 1 (Sprint 38) deliberately deferred.
 >
@@ -808,10 +794,10 @@ Every sprint from Sprint 28 onward carries this checklist. Copy it per sprint:
 > (zero test-assertion deletions), 13/13 EN/TA parity (pure Tamil script), reuses the Sprint 35
 > somatic engine, tone reliability-first (CONF-017). Both review-note items from the
 > implementation plan (flow-primary temperature tip; verified `localeProvider.code`) resolved
-> in code. Release dossier: [`docs/testing/releases/v1.10.0/`](../testing/releases/v1.10.0/README.md).
+> in code. Release dossier: [`docs/testing/releases/v1.10.0/`](docs/testing/releases/v1.10.0/README.md).
 
-> **Dossier:** [`sprints/sprint-40-chronobiology/`](sprints/sprint-40-chronobiology/README.md)
-> ([spec](sprints/sprint-40-chronobiology/spec.md)). Derives from the
+> **Dossier:** [`sprints/sprint-40-chronobiology/`](docs/process/sprints/sprint-40-chronobiology/README.md)
+> ([spec](docs/process/sprints/sprint-40-chronobiology/spec.md)). Derives from the
 > [Chronobiology & Holistic Guidance](BACKLOG.md#chronobiology--holistic-guidance)
 > backlog epic.
 >
@@ -860,7 +846,7 @@ Every sprint from Sprint 28 onward carries this checklist. Copy it per sprint:
 > Tamil ✅ — with **BUG-v1.10.1-01** noted (pre-existing cosmetic Monthly-Patterns day-name l10n debt,
 > owner-accepted, backlogged, NOT a S41 regression). Antigravity implemented + local green (615 pass);
 > **Kiro Web reviewed the real diff and approved**; owner confirmed the Tamil strings (`யா`/`நா`/`வி`).
-> Release dossier: [`docs/testing/releases/v1.10.1/`](../testing/releases/v1.10.1/README.md).
+> Release dossier: [`docs/testing/releases/v1.10.1/`](docs/testing/releases/v1.10.1/README.md).
 >
 > **Scheduled via `/plan`.** A deliberately **small, low-risk** sprint (no core-calc changes) —
 > a clean quick release before the correctness-critical Sprint 42.
@@ -890,7 +876,7 @@ Every sprint from Sprint 28 onward carries this checklist. Copy it per sprint:
 
 ## Sprint 42: ★ Swara Clock Engine & Weekday Udhaya Calibration (v1.11.0) — ✅ 🚀 Shipped (PR #220, v1.11.0-web)
 
-> **Dossier:** [`sprints/sprint-42-swara-clock/`](sprints/sprint-42-swara-clock/README.md) —
+> **Dossier:** [`sprints/sprint-42-swara-clock/`](docs/process/sprints/sprint-42-swara-clock/README.md) —
 > spec (Kiro Web) → implemented (Antigravity, local green) → reviewed (Kiro Web) → merged (PR #220).
 >
 > **Scheduled via `/plan` — correctness-critical.** Fixes how the app predicts the **expected
@@ -937,7 +923,7 @@ Every sprint from Sprint 28 onward carries this checklist. Copy it per sprint:
 
 ## Sprint 43: Localization Defect Fixes (v1.11.1) — ✅ 🚀 Shipped (PR #227, v1.11.1-web)
 
-> **Dossier:** [`sprints/sprint-43-l10n-fixes/`](sprints/sprint-43-l10n-fixes/README.md) —
+> **Dossier:** [`sprints/sprint-43-l10n-fixes/`](docs/process/sprints/sprint-43-l10n-fixes/README.md) —
 > spec (Kiro Web) → implemented (Antigravity, local green) → reviewed (Kiro Web) → merged (PR #227).
 >
 > **Scheduled via `/plan` — a small, tight bug-fix patch.** Clears the known localization
@@ -971,7 +957,7 @@ Every sprint from Sprint 28 onward carries this checklist. Copy it per sprint:
 
 ## Sprint 44: ★ Practice Sync — Phase 0: owner-stamped safe merge-import (v1.12.0) — ✅ 🚀 Shipped (PR #236, v1.12.0-web)
 
-> **Dossier:** [`sprints/sprint-44-practice-sync-p0/`](sprints/sprint-44-practice-sync-p0/README.md) —
+> **Dossier:** [`sprints/sprint-44-practice-sync-p0/`](docs/process/sprints/sprint-44-practice-sync-p0/README.md) —
 > spec authored (Kiro Web); Antigravity implementation complete; PR #236 open for Kiro Web review.
 >
 > **Scheduled via `/plan` (owner-confirmed).** Phase 0 of the **Practice Sync** epic — the
@@ -1020,7 +1006,7 @@ Every sprint from Sprint 28 onward carries this checklist. Copy it per sprint:
 
 ## Sprint 45: v1.12.1 fast-follow — Practice-Sync polish — ✅ 🚀 Shipped (PR #244, v1.12.1-web)
 
-> **Dossier:** [`sprints/sprint-45-practice-sync-polish/`](sprints/sprint-45-practice-sync-polish/README.md) —
+> **Dossier:** [`sprints/sprint-45-practice-sync-polish/`](docs/process/sprints/sprint-45-practice-sync-polish/README.md) —
 > spec authored (Kiro Web); Antigravity implemented with local green (analyze clean, 661 pass / 4
 > known CloudKit baseline / 0 regressions, +12 tests); Kiro Web reviewed the real diff and approved
 > PR #244. Merged to `main`; release pending (`/release-start v1.12.1`).
@@ -1055,7 +1041,7 @@ Every sprint from Sprint 28 onward carries this checklist. Copy it per sprint:
 
 ## Sprint 46: Web E2E Smoke Automation (Playwright, `vteial/saranidhi-e2e`) — ✅ Complete (e2e PR #1)
 
-> **Dossier:** [`sprints/sprint-46-e2e-automation/`](sprints/sprint-46-e2e-automation/README.md) —
+> **Dossier:** [`sprints/sprint-46-e2e-automation/`](docs/process/sprints/sprint-46-e2e-automation/README.md) —
 > spec authored (Kiro Web); Antigravity built the harness **in the separate repo
 > `vteial/saranidhi-e2e`** (scaffold + S1–S6 suite, 3× green run before PR); Kiro Web reviewed the
 > real code and approved [e2e PR #1](https://github.com/vteial/saranidhi-e2e/pull/1) (merged). §0
@@ -1064,7 +1050,7 @@ Every sprint from Sprint 28 onward carries this checklist. Copy it per sprint:
 > deliverable is a test harness in a **separate repo** (`vteial/saranidhi-e2e`), not app code.
 >
 > **Scheduled via `/plan` (owner-confirmed).** Origin: the v1.12.1-web smoke run took ~1h48m active
-> / ~2h total (see [Release Effort Reference](../testing/smoke-test-results.md#release-effort-reference--the-smoke-gate-is-mostly-fixed-cost-per-release)),
+> / ~2h total (see [Release Effort Reference](docs/testing/smoke-test-results.md#release-effort-reference--the-smoke-gate-is-mostly-fixed-cost-per-release)),
 > and an Antigravity post-mortem diagnosed the bottleneck as **ad-hoc CDP scripting** (on-the-fly
 > coordinate discovery, fixed `sleep()`s, a cookie-wipe SSO bounce, CanvasKit semantics toggling) —
 > not the number of scenarios. A pre-scripted, deterministic Playwright harness that tests the
@@ -1085,7 +1071,7 @@ Every sprint from Sprint 28 onward carries this checklist. Copy it per sprint:
 
 **Delivery Checklist (Definition of Done):**
 - [x] **Harness green** — Step 0 + S1–S6 pass deterministically against the deployed v1.12.1 preview, with per-step screenshot evidence.
-- [x] **Measured runtime recorded** — **1m24s (84s)** across all 7 scenarios (per-scenario timings in [`test-summary.md`](sprints/sprint-46-e2e-automation/test-summary.md)) — the real number, not the aspirational ~2 min. _(Release Effort Reference baseline NOT yet rewritten — this is on-demand automation, the ~2h **human** gate still stands; revisit if/when automation formally replaces part of the manual gate.)_
+- [x] **Measured runtime recorded** — **1m24s (84s)** across all 7 scenarios (per-scenario timings in [`test-summary.md`](docs/process/sprints/sprint-46-e2e-automation/test-summary.md)) — the real number, not the aspirational ~2 min. _(Release Effort Reference baseline NOT yet rewritten — this is on-demand automation, the ~2h **human** gate still stands; revisit if/when automation formally replaces part of the manual gate.)_
 - [x] **Scope honesty** — dev-workflow pointer + e2e README state the harness covers **scripted functional scenarios**; the **human visual / UX / Tamil-doctrinal eyeball still gates** each release.
 - [x] **Flakiness risk addressed** — `retries: 1` capped, stable semantic locators. _(Kiro review flagged two non-blocking follow-ups: a few soft `waitForTimeout` settle-waits + hardcoded pixel fallbacks in `navigateToSettings`/`goBackFromSettings` — logged in backlog to tighten before this ever becomes a blocking gate.)_
 - [x] **Docs** — `saranidhi-e2e` README + `dev-workflow.md` /release pointer added; backlog E2E rows flipped to ✅ (this PR).
@@ -1099,7 +1085,7 @@ Every sprint from Sprint 28 onward carries this checklist. Copy it per sprint:
 
 ## Sprint 47: ★ Practice Sync — Phase 1: on-demand cross-device sync (PocketBase) — ✅ Complete (PR #260)
 
-> **Dossier:** [`sprints/sprint-47-practice-sync-p1/`](sprints/sprint-47-practice-sync-p1/README.md) —
+> **Dossier:** [`sprints/sprint-47-practice-sync-p1/`](docs/process/sprints/sprint-47-practice-sync-p1/README.md) —
 > spec authored (Kiro Web); Antigravity implemented in `vteial/saranidhi` with local green (against
 > the Docker Compose PocketBase); Kiro Web reviewed the real diff and approved
 > [PR #260](https://github.com/vteial/saranidhi/pull/260) (merged). Ships as **v1.13.0** (release
@@ -1362,4 +1348,4 @@ are scheduled above. Remaining future/candidate sprints — **Accuracy Calibrati
 
 ---
 
-[← Back to Root](../../README.md)
+[← Back to Root](README.md)

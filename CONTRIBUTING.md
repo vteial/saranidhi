@@ -1,12 +1,14 @@
 # Contributing to Saranidhi
 
+> **Reviewed:** v1.13.0-web · Last verified 2026-12-22. Process and authority rules: [`AGENTS.md`](AGENTS.md). Current state: [`RESUME.md`](RESUME.md).
+
 Thank you for your interest in contributing to Saranidhi!
 
 ---
 
 ## Development Setup
 
-See [docs/dev-setup.md](docs/process/dev-setup.md) for full environment setup instructions (macOS).
+See [docs/process/dev-setup.md](docs/process/dev-setup.md) for full environment setup instructions (macOS).
 
 **Quick start:**
 ```bash
