@@ -273,6 +273,12 @@ Three-phase production promotion with smoke test quality gate.
 
 #### Phase 1: `/release-start`
 
+> **Release freeze (owner decision 2026-12-22, from Nidhi Seermai):** from the moment `/release-start`
+> opens the release PR until the owner pushes the `vX.Y.Z-web` tag, **nothing merges to `main` except
+> fixes for that release on the release branch.** This covers every PR, docs-only included. Other PRs
+> may be opened and reviewed but wait; the Operator says so when it writes a brief or a review during
+> a freeze. `RESUME.md` states when a freeze is on.
+
 Prepares the smoke test execution.
 
 1. Kiro creates branch `release/vX.Y.Z` from `main`

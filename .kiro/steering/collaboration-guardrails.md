@@ -156,6 +156,12 @@ the fact); branch `docs/tidy-<first>-<last>`. Details: `docs/process/dev-workflo
 
 ## 6. Release lifecycle (two-phase, owner-gated)
 
+**Release freeze (owner decision 2026-12-22, from Nidhi Seermai):** from the moment `/release-start`
+opens the release PR until the owner pushes the `vX.Y.Z-web` tag, **nothing merges to `main` except
+fixes for that release on the release branch.** This covers every PR, docs-only included. Other PRs
+may be opened and reviewed but wait; the Operator says so when it writes a brief or a review during
+a freeze. `RESUME.md` states when a freeze is on.
+
 `/release-start` (branch `release/vX.Y.Z`, **bump pubspec** first commit, author the
 rich-release dossier folder `docs/testing/releases/vX.Y.Z/` with smoke-test + release-notes
 + docs-audit + qa-verify-prompt, **pre-fill the deterministic preview URL AND the PR # so

@@ -90,6 +90,8 @@
   No per-unit close-out PR; `/sprint-update` is retired. `STATUS.md` is refreshed at
   `/release-update`; `RESUME.md` whenever state changes. The valuation and evaluation reports are
   retired and frozen.
+- **Release freeze (owner decision 2026-12-22):** from `/release-start` until the owner tags
+  `vX.Y.Z-web`, nothing merges to `main` except fixes for that release; docs-only PRs wait too.
 - **Batched tidy (owner decision 2026-12-22):** leftovers go into one docs-only tidy PR per working
   session or every 2 to 3 merges (sooner if the next brief or review needs the fact), branch
   `docs/tidy-<first>-<last>`. Historical records (completed sprint checkboxes, release audit stamps, past specs) keep

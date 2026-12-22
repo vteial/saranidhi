@@ -96,7 +96,8 @@ Unshipped `[Unreleased]` CHANGELOG entries go into the v2.0.0 notes.
      valuation and evaluation reports retired and frozen.
   3. **Adopted:** batched tidy (one docs PR per session or every 2 to 3 merges).
   4. **Adopted:** sprints retired; the release is the container (plan table below).
-  5. Pending: release freeze.
+  5. **Adopted:** release freeze for all PRs (docs included) from `/release-start` until the tag.
+- **Release freeze:** off (no release PR open).
 - **`validate-docs` is a scripted gate** (`scripts/validate_docs.py` + `scripts/validate-docs.config.json`):
   checks relative links, anchors, freshness stamps and deprecated command names; wired into
   `just validate-docs`, `scripts/validate-local.sh` and `.github/workflows/docs-check.yml` (`TSK-docsgate-01`).
