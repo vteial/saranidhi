@@ -415,7 +415,7 @@ macro-seal — for the citation fix + optional framing) · `nostril_pattern.dart
 | 🟡 | ⬜ | Notification de-duplication / cooldown to avoid repeats during a sustained window. |
 | 🟢 | ⬜ | Periodic staging-data / smoke-data hygiene as the app grows. |
 | 🟡 | ⬜ | Revisit the 19% coverage gate once UI/E2E coverage exists — raise it then. |
-| 🔴 | 🟡 Spec | **Commit `pubspec.lock`** (`TSK-lockfile-01`, Spec `lockfile-commit`) and add `--enforce-lockfile` to CI and Vercel (Plan A in `docs/process/toolchain-lockfile-plan.md`). Floating resolve caused the 2026-12-22 CI break. |
+| 🔴 | 👀 In Review | **Commit `pubspec.lock`** (`TSK-lockfile-01`, Spec `lockfile-commit`) and add `--enforce-lockfile` to CI and Vercel (Plan A in `docs/process/toolchain-lockfile-plan.md`). Floating resolve caused the 2026-12-22 CI break. |
 | 🟡 | ⬜ | **Upgrade the dependency set for current Dart** after v2.0.0 (Plan B in `docs/process/toolchain-lockfile-plan.md`); spike first. Until then Flutter is pinned to 3.47.5 (#328, #329). |
 | — | ✅ | Two-tier CI (fast PRs + full on merge/prod, with ci-full now also running on PRs to main) — in place. |
 
