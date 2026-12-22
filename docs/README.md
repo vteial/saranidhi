@@ -24,6 +24,7 @@ All project documentation, grouped by context. The AI team operating model lives
 | [doctrine-flows.md](process/doctrine-flows.md) | Saranidhi-only Knowledge Capture + CONF Resolution flows |
 | [dev-setup.md](process/dev-setup.md) | Local development environment setup |
 | [brief-template.md](process/brief-template.md) | Operator checklists: Spec pre-flight, handoff, PR review, common mistakes |
+| [toolchain-lockfile-plan.md](process/toolchain-lockfile-plan.md) | Flutter pin, `pubspec.lock` commit and the post-v2.0.0 dependency upgrade (proposed) |
 | [docs-cleanup-plan.md](process/docs-cleanup-plan.md) | Proposed cleanup of outdated docs and files, by wave (owner-gated) |
 | [RESUME.md](../RESUME.md) | Where we are, path to the next release, open decisions; read first in a new chat |
 | [SPRINT_TRACKER.md](../SPRINT_TRACKER.md) | Completed + in-progress sprints, overview table, Definition of Done |

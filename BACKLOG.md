@@ -1,4 +1,4 @@
-[← Back to Root](../../README.md)
+[← Back to Root](README.md)
 
 # Saranidhi — Sprint Backlog
 
@@ -10,8 +10,8 @@ named epics** rather than sprint number. Items graduate into the
 during `/plan`. Keep entries small and outcome-focused.
 
 > The product's Release Vision and current functional scope live in
-> [`docs/product/product-scope.md`](../product/product-scope.md); the technical
-> design lives in [`docs/reference/architecture.md`](../reference/architecture.md).
+> [`docs/product/product-scope.md`](docs/product/product-scope.md); the technical
+> design lives in [`docs/reference/architecture.md`](docs/reference/architecture.md).
 
 > Status legend: ⬜ Not started · 🔄 In progress · ✅ Done (moved to tracker)
 >
@@ -125,7 +125,7 @@ an always-on verdict** — with the Oracle becoming the deep-dive form of the sa
 
 | Priority | Status | Item |
 |----------|--------|------|
-| 🟡 | ✅ #196 | **Expandable "Why?" accordion** with doctrinal explanation + **provenance** (corpus practice + CONF citation). **SHIPPED as Sprint 39 (v1.9.0, PR #196)** — see [sprint-tracker](SPRINT_TRACKER.md#sprint-39-integrated-aruḍam-why-provenance-accordion-v190-shipped-pr-196) + [dossier](sprints/sprint-39-why-accordion/README.md). |
+| 🟡 | ✅ #196 | **Expandable "Why?" accordion** with doctrinal explanation + **provenance** (corpus practice + CONF citation). **SHIPPED as Sprint 39 (v1.9.0, PR #196)** — see [sprint-tracker](SPRINT_TRACKER.md#sprint-39-integrated-aruḍam-why-provenance-accordion-v190-shipped-pr-196) + [dossier](docs/process/sprints/sprint-39-why-accordion/README.md). |
 | 🟡 | ⬜ | **The "Now" Surface — native ambient** (Stage 2 phone widget → Stage 3 watch complication → Stage 4 macOS menu-bar). Native Swift/Kotlin extensions + app-group storage + method channels; zero-backend must hold. Widget tri-tap [L]/[R]/[Both] nostril input + freshness decay. |
 | 🟢 | ⬜ | Calendar-aware **proactive nudge** (opt-in, off by default; privacy-sensitive). |
 | 🟢 | ⬜ | Tune the readiness penalty (uniform ~0.75 → possibly window-dependent) using the 7-day 3-way data from the **Accuracy & Validation** epic. |
@@ -210,11 +210,11 @@ offline-first / zero-backend principle (`product-scope.md`) — consciously refr
 
 ## Chronobiology & Holistic Guidance
 
-> Spec: [`research/advanced_somatic_mastery.md`](../research/advanced_somatic_mastery.md) §2.
+> Spec: [`research/advanced_somatic_mastery.md`](docs/research/advanced_somatic_mastery.md) §2.
 >
 > **Status: core scoped as Sprint 40 (v1.10.0)** via `/plan` — see
 > [sprint-tracker](SPRINT_TRACKER.md#sprint-40-chronobiology--holistic-guidance-v1100--planned)
-> + [dossier](sprints/sprint-40-chronobiology/README.md). The five items below marked
+> + [dossier](docs/process/sprints/sprint-40-chronobiology/README.md). The five items below marked
 > `→ S40` are in that sprint; the remainder stay as fast-follows.
 
 | Priority | Status | Item |
@@ -385,7 +385,7 @@ macro-seal — for the citation fix + optional framing) · `nostril_pattern.dart
 
 | Priority | Status | Item |
 |----------|--------|------|
-| 📋 | → S37 | **CONF-PP-001/002 + re-migration + 003/004/005** — birth-bird engine correction. **Scheduled as Sprint 37 (v1.7.0)** — see [sprint-tracker](SPRINT_TRACKER.md) + [dossier](sprints/sprint-37-birth-bird/README.md). Implemented in the coding setup; Kiro Web reviews. |
+| 📋 | → S37 | **CONF-PP-001/002 + re-migration + 003/004/005** — birth-bird engine correction. **Scheduled as Sprint 37 (v1.7.0)** — see [sprint-tracker](SPRINT_TRACKER.md) + [dossier](docs/process/sprints/sprint-37-birth-bird/README.md). Implemented in the coding setup; Kiro Web reviews. |
 | 🟡 | ⬜ | **CONF-PP-006 fix** (deferred past Sprint 37) — `_subYamaDuration` supports both models: default equal 28.8-min (workshop), classical weighted (48/36/30/18/12) as a user-selectable option + settings toggle. *Owner-confirmed; a new user option, not a correction.* |
 | 🔴 | ✅ #299 | Collect 7 consecutive days of Align27 Pancha Pakshi states (all 10 yamas, times, moon phase) for Owl/Pushya *(owner's corrected bird per CONF-PP-001/002)* *[owner task]* |
 | 🔴 | ✅ #309 | Collect the same 7 days from a Tamil Panchangam (drikpanchang.com or physical calendar) *[owner task]* *(Drik Panchang used)* |
@@ -411,10 +411,12 @@ macro-seal — for the citation fix + optional framing) · `nostril_pattern.dart
 | 🟡 | ✅ S46 | Integrate E2E into CI — **done**: `workflow_dispatch` against a preview URL, OFF the Flutter PR path |
 | 🟢 | ⬜ | **Harden the E2E harness (Sprint 46 follow-ups, Kiro review):** replace the few soft `waitForTimeout` settle-waits with predicates; remove the hardcoded pixel fallbacks in `navigateToSettings`/`goBackFromSettings` (make the semantic gear/back locator reliable) — **required before E2E ever becomes a *blocking* release gate** (avoids the quarantined-ChromeDriver flake trap). |
 | 🟢 | ⬜ | Visual regression snapshots for key screens |
-| — | ✅ | **Ad-hoc-run stopgaps adopted (v1.12.1 post-mortem):** selective state-reset (never wipe the Vercel bypass cookie) + event-driven waiting (no fixed `sleep()`s), in [`qa-verify-agent-prompt.md`](../testing/qa-verify-agent-prompt.md). Superseded by the Sprint 46 harness. |
+| — | ✅ | **Ad-hoc-run stopgaps adopted (v1.12.1 post-mortem):** selective state-reset (never wipe the Vercel bypass cookie) + event-driven waiting (no fixed `sleep()`s), in [`qa-verify-agent-prompt.md`](docs/testing/qa-verify-agent-prompt.md). Superseded by the Sprint 46 harness. |
 | 🟡 | ⬜ | Notification de-duplication / cooldown to avoid repeats during a sustained window. |
 | 🟢 | ⬜ | Periodic staging-data / smoke-data hygiene as the app grows. |
 | 🟡 | ⬜ | Revisit the 19% coverage gate once UI/E2E coverage exists — raise it then. |
+| 🔴 | ⬜ | **Commit `pubspec.lock`** and add `--enforce-lockfile` to CI and Vercel (Plan A in `docs/process/toolchain-lockfile-plan.md`). Floating resolve caused the 2026-12-22 CI break. |
+| 🟡 | ⬜ | **Upgrade the dependency set for current Dart** after v2.0.0 (Plan B in `docs/process/toolchain-lockfile-plan.md`); spike first. Until then Flutter is pinned to 3.47.5 (#328, #329). |
 | — | ✅ | Two-tier CI (fast PRs + full on merge/prod, with ci-full now also running on PRs to main) — in place. |
 
 ### Process Hardening (post-v1.8.0 batch)
@@ -536,4 +538,4 @@ Standing decisions (also captured as Kiro learnings):
 
 ---
 
-[← Back to Root](../../README.md)
+[← Back to Root](README.md)
