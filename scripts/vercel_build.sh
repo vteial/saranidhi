@@ -2,7 +2,10 @@
 set -e
 
 echo "=== Installing Flutter SDK ==="
-git clone https://github.com/flutter/flutter.git --depth 1 -b stable /tmp/flutter
+# Pinned to the owner toolchain (same as .github/workflows). Floating `stable` broke
+# `flutter pub get` on 2026-12-22 (Dart 3.14.4). Bump deliberately, together with CI.
+FLUTTER_VERSION="${FLUTTER_VERSION:-3.47.5}"
+git clone https://github.com/flutter/flutter.git --depth 1 -b "$FLUTTER_VERSION" /tmp/flutter
 export PATH="/tmp/flutter/bin:$PATH"
 
 echo "=== Flutter Version ==="
