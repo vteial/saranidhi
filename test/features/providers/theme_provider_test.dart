@@ -10,7 +10,7 @@ void main() {
 
     test('each accent has a non-transparent seed color', () {
       for (final accent in ThemeAccent.values) {
-        expect(accent.seedColor.alpha, greaterThan(0));
+        expect(accent.seedColor.a, greaterThan(0));
       }
     });
 
@@ -20,8 +20,8 @@ void main() {
       }
     });
 
-    test('default is defaultPurple', () {
-      expect(ThemeAccent.defaultPurple.displayName, equals('Default'));
+    test('default is parchment', () {
+      expect(ThemeAccent.parchment.displayName, equals('Default'));
     });
   });
 
@@ -61,7 +61,7 @@ void main() {
     });
 
     test('tap target size is padded for accessibility', () {
-      final theme = AppTheme.lightTheme(ThemeAccent.defaultPurple);
+      final theme = AppTheme.lightTheme(ThemeAccent.parchment);
       expect(
         theme.materialTapTargetSize,
         equals(MaterialTapTargetSize.padded),

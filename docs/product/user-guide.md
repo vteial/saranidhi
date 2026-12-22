@@ -168,7 +168,7 @@ Your breath data is sacred and personal. It never leaves your device unless you 
 All export lives in one place — **Settings → Data Export / Import**: a full **JSON** export/import of everything (profile, journal, preferences) for backup or moving to another device, plus a **journal CSV** export for opening your log in a spreadsheet. Both share via your device's standard share sheet (and download on the web).
 
 ### 🌙 Beautiful Themes
-Four handcrafted visual themes to match your mood and practice: Light (clarity), Dark (night practice), Emerald (growth), and Gold (abundance).
+Parchment is the default warm palette across Light, Dark, and System modes — switch anytime using the brightness icon menu in the top bar. Four accent choices are available in Settings: Default (Parchment), Emerald (growth), Gold (abundance), and Purple.
 
 ### 🌐 Bilingual
 Full support for English and Tamil (தமிழ்), honoring the Tamil origins of Sara Kalai science.

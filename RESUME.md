@@ -58,7 +58,7 @@
 
 | Unit | Tier | Status |
 | :-- | :-- | :-- |
-| `TSK-theme-01` Parchment theme (MH-012 A): default palette from tokens, "Default" accent becomes Parchment, icon theme menu, drift gate, smoke-plan rows | Brief | ⬜ brief to write |
+| `TSK-theme-01` Parchment theme (MH-012 A): default palette from tokens, "Default" accent becomes Parchment, icon theme menu, drift gate, smoke-plan rows | Brief | ✅ |
 | End-to-end feature-integration testing (all layers together) | to route (Spec if it adds integration tests that gate CI; Brief otherwise) | ⬜ not started |
 | `/release-start` v2.0.0: pubspec bump, release dossier (notes, docs-audit, qa-verify prompt) | release | ⬜ |
 | Owner smoke run on the release PR preview | owner | ⬜ |

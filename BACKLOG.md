@@ -439,7 +439,7 @@ macro-seal — for the citation fix + optional framing) · `nostril_pattern.dart
 
 | Priority | Status | Item |
 |----------|--------|------|
-| 🔴 | ⬜ | **`TSK-theme-01` Parchment theme** (MyHome MH-012 A; Brief tier; ships in v2.0.0): ColorScheme from `parchment.tokens.json` roles, "Default" accent becomes Parchment (saved Emerald/Gold/Purple kept), icon theme menu, `check_tokens.py` in `validate-local`, smoke rows. No new Tamil. |
+| 🔴 | ✅ | **`TSK-theme-01` Parchment theme** (MyHome MH-012 A; Brief tier; ships in v2.0.0): ColorScheme from `parchment.tokens.json` roles, "Default" accent becomes Parchment (saved Emerald/Gold/Purple kept), icon theme menu, `check_tokens.py` in `validate-local`, smoke rows. No new Tamil. |
 | 🔴 | ⬜ | End-to-end feature integration testing (all layers together) |
 | 🟡 | ✅ #315 | Performance optimization (startup time, animation smoothness) (`performance-pass`) |
 | 🔴 | ✅ #322 | Comprehensive smoke test plan for v2.0.0 (all features) (`smoke-plan-v2.0.0`; owner run pending) |

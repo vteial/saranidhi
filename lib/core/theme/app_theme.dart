@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:saranidhi/core/theme/parchment_tokens.dart';
 
 /// Color accent options for the app.
 enum ThemeAccent {
-  defaultPurple,
+  parchment,
   emerald,
   gold,
   purple;
 
   String get displayName => switch (this) {
-    ThemeAccent.defaultPurple => 'Default',
+    ThemeAccent.parchment => 'Default',
     ThemeAccent.emerald => 'Emerald',
     ThemeAccent.gold => 'Gold',
     ThemeAccent.purple => 'Purple',
   };
 
   Color get seedColor => switch (this) {
-    ThemeAccent.defaultPurple => const Color(0xFF6750A4),
+    ThemeAccent.parchment => parchmentLightAccent,
     ThemeAccent.emerald => const Color(0xFF2E7D32),
     ThemeAccent.gold => const Color(0xFFFF8F00),
     ThemeAccent.purple => const Color(0xFF7B1FA2),
@@ -44,12 +45,19 @@ enum ThemeBrightness {
 /// Generates Material 3 [ThemeData] for accent + brightness combinations.
 /// Total: 4 accents × 2 brightness = 8 variants + system mode.
 ///
+/// Parchment uses explicit role tokens from `parchment_tokens.dart` overlaid
+/// on a `fromSeed` base (only for roles without a token). Emerald, Gold, and
+/// Purple continue to use `ColorScheme.fromSeed`.
+///
 /// Accessibility: All themes ensure WCAG AA contrast ratios via Material 3
 /// color system, and text styles respect user font scaling preferences.
 class AppTheme {
   const AppTheme._();
 
   static ThemeData lightTheme(ThemeAccent accent) {
+    if (accent == ThemeAccent.parchment) {
+      return _buildParchmentLight();
+    }
     return ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(seedColor: accent.seedColor),
@@ -65,11 +73,121 @@ class AppTheme {
   }
 
   static ThemeData darkTheme(ThemeAccent accent) {
+    if (accent == ThemeAccent.parchment) {
+      return _buildParchmentDark();
+    }
     return ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(
         seedColor: accent.seedColor,
         brightness: Brightness.dark,
+      ),
+      fontFamily: 'Roboto',
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+      tooltipTheme: const TooltipThemeData(
+        preferBelow: true,
+        waitDuration: Duration(milliseconds: 500),
+      ),
+    );
+  }
+
+  static ThemeData _buildParchmentLight() {
+    final base = ColorScheme.fromSeed(
+      seedColor: parchmentLightAccent,
+    );
+    final colorScheme = base.copyWith(
+      primary: parchmentLightAccent,
+      onPrimary: parchmentLightOnAccent,
+      secondary: parchmentLightAccentHover,
+      onSecondary: parchmentLightOnAccent,
+      surface: parchmentLightSurface,
+      onSurface: parchmentLightText,
+      onSurfaceVariant: parchmentLightMuted,
+      surfaceContainerLowest: parchmentLightSurface,
+      surfaceContainerLow: parchmentLightBg,
+      surfaceContainer: parchmentLightSurface2,
+      surfaceContainerHigh: parchmentLightSurfaceHover,
+      surfaceContainerHighest: parchmentLightSurfaceHover,
+      primaryContainer: parchmentLightSurface2,
+      onPrimaryContainer: parchmentLightText,
+      outline: parchmentLightBorderStrong,
+      outlineVariant: parchmentLightBorder,
+    );
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: parchmentLightBg,
+      dividerTheme: const DividerThemeData(color: parchmentLightBorder),
+      cardTheme: CardThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: parchmentLightBorder),
+        ),
+      ),
+      inputDecorationTheme: const InputDecorationTheme(
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: parchmentLightBorderStrong),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: parchmentLightFocus, width: 2),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: parchmentLightLink),
+      ),
+      fontFamily: 'Roboto',
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+      tooltipTheme: const TooltipThemeData(
+        preferBelow: true,
+        waitDuration: Duration(milliseconds: 500),
+      ),
+    );
+  }
+
+  static ThemeData _buildParchmentDark() {
+    final base = ColorScheme.fromSeed(
+      seedColor: parchmentDarkAccent,
+      brightness: Brightness.dark,
+    );
+    final colorScheme = base.copyWith(
+      primary: parchmentDarkAccent,
+      onPrimary: parchmentDarkOnAccent,
+      secondary: parchmentDarkAccentHover,
+      onSecondary: parchmentDarkOnAccent,
+      surface: parchmentDarkSurface,
+      onSurface: parchmentDarkText,
+      onSurfaceVariant: parchmentDarkMuted,
+      surfaceContainerLowest: parchmentDarkSurface,
+      surfaceContainerLow: parchmentDarkBg,
+      surfaceContainer: parchmentDarkSurface2,
+      surfaceContainerHigh: parchmentDarkSurfaceHover,
+      surfaceContainerHighest: parchmentDarkSurfaceHover,
+      primaryContainer: parchmentDarkSurface2,
+      onPrimaryContainer: parchmentDarkText,
+      outline: parchmentDarkBorderStrong,
+      outlineVariant: parchmentDarkBorder,
+    );
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: parchmentDarkBg,
+      dividerTheme: const DividerThemeData(color: parchmentDarkBorder),
+      cardTheme: CardThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: parchmentDarkBorder),
+        ),
+      ),
+      inputDecorationTheme: const InputDecorationTheme(
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: parchmentDarkBorderStrong),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: parchmentDarkFocus, width: 2),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: parchmentDarkLink),
       ),
       fontFamily: 'Roboto',
       materialTapTargetSize: MaterialTapTargetSize.padded,
