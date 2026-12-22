@@ -120,8 +120,11 @@ Unshipped `[Unreleased]` CHANGELOG entries go into the v2.0.0 notes.
   checks relative links, anchors, freshness stamps and deprecated command names; wired into
   `just validate-docs`, `scripts/validate-local.sh` and `.github/workflows/docs-check.yml` (`TSK-docsgate-01`).
 - **Sync backend:** PocketBase on Fly.io (`saranidhi-pb.fly.dev`) is live and its URL is baked into
-  the web build. Post-boundary hardening (token-rotation UX, cert pinning, at-rest encryption) is
-  accepted, deferred risk (Sprint-47 security review).
+  the web build. `pocketbase-v040-upgrade` (`TSK-pbupgrade-01`) code is merged/in PR (v0.40.6
+  pinned with SHA-256, idempotent v0.40 migration, runbook §C4); **the live Fly upgrade itself is
+  pending the owner running `docs/deployment/pocketbase-hosting.md` §C4** (V5). Post-boundary
+  hardening (token-rotation UX, cert pinning, at-rest encryption) is accepted, deferred risk
+  (Sprint-47 security review).
 - Docs and file cleanup (`docs/process/docs-cleanup-plan.md`): Waves 0, 1, 2 and 4 done; Wave 3
   done for `../saranidhi-bkp`; `saranidhi-ide`, `saranidhi-e2e` and `saranidhi-book` are kept.
 

@@ -23,11 +23,15 @@ PocketBase will start on port `8090`:
 
 Data is persisted locally in `tool/dev/pb_data/` (this folder is `.gitignore`d).
 
-## 2. Admin & User Setup
+## 2. Superuser & User Setup (PocketBase v0.40.6)
 
-1. Open `http://localhost:8090/_/` in your browser.
-2. Follow the on-screen prompt to create your local admin credentials (e.g. `admin@saranidhi.local` / `passphrase12345`).
-3. Under the **Collections** view, verify that `sessions` and `journal` collections were automatically provisioned by `pb_migrations/1710000000_init_practice_sync.js`.
+1. Either create a superuser from the CLI:
+   ```bash
+   /pb/pocketbase superuser upsert admin@saranidhi.local passphrase12345 --dir=/pb/pb_data
+   ```
+   (or via `podman exec -it saranidhi_pocketbase /usr/local/bin/pocketbase superuser upsert admin@saranidhi.local passphrase12345 --dir=/pb/pb_data`), or open the one-time installer URL printed in the container logs.
+2. Open `http://localhost:8090/_/` in your browser and sign in.
+3. Under the **Collections** view, verify that `sessions` and `journal` collections were automatically provisioned by `pb_migrations/1797947000_practice_sync_v040.js`.
 4. In the `users` collection, create a test user (e.g. `practitioner@saranidhi.local` / `passphrase12345`).
 
 ## 3. Run Saranidhi against Local PocketBase
@@ -59,8 +63,9 @@ podman compose down -v       # Docker fallback: docker compose down -v
 rm -rf pb_data
 ```
 
-> **Podman image note:** the compose file uses the fully-qualified image
-> `ghcr.io/muchobien/pocketbase:latest`, so Podman pulls it without prompting for a registry.
+> **Podman image note:** the compose file pins the fully-qualified image
+> `ghcr.io/muchobien/pocketbase:0.40.6` (matching `deploy/pocketbase/Dockerfile`).
+> Bump the Dockerfile, this compose file, and the private deploy together.
 
 
 ---
