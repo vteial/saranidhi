@@ -8,7 +8,7 @@
 > frozen historical records and keep their original command names. Only forward-looking text is
 > edited.
 
-## Wave 0 — Owner decision, before anything else (privacy)
+## Wave 0 — Privacy: tracked export (DONE 2026-12-22: file removed from the tree, `data/exports/*` gitignored, history kept by owner decision)
 
 | Finding | Evidence | Why it matters |
 | :-- | :-- | :-- |
