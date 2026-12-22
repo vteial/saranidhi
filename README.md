@@ -1,5 +1,7 @@
 # Saranidhi
 
+> **Reviewed:** v1.13.0-web · Last verified 2026-12-22. New here or resuming after a break? Read [`RESUME.md`](RESUME.md), then [`AGENTS.md`](AGENTS.md).
+
 **The Treasure House of Breath** — A spiritual life-guidance app rooted in ancient Sara Kalai science.
 
 ---

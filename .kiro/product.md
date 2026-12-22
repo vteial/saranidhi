@@ -1,5 +1,8 @@
 # Saranidhi — Product Requirements
 
+> Refreshed 2026-12-22 for **v1.13.0-web plus `main` through #324 (unreleased v2.0 work)** (previously last edited at v1.6.0). The living, fuller
+> scope is `docs/product/product-scope.md`; if the two disagree, the code and that file win.
+
 ## Vision
 
 Saranidhi ("The Treasure House of Breath") is a spiritual life-guidance app enabling users to track and align their breath flow with cosmic rhythms based on the ancient sciences of Siva Swarodaya (Sara Kalai), Panja Pakshi Shastra, and Vedic time systems.
@@ -43,6 +46,8 @@ Saranidhi ("The Treasure House of Breath") is a spiritual life-guidance app enab
 ### Privacy & Sync
 - As a user, my data stays on-device by default (zero cloud dependency)
 - As a user, I can optionally sync via iCloud across Apple devices
+- As a user, I can opt in (default OFF) to Practice Sync across my devices through my own self-hosted PocketBase; it merges by UUID, never deletes, and works offline-first
+- As a user, I can merge-import another device's export under a Practice ID owner guard
 - As a user, no developer can access my breath or location data
 
 ### i18n
@@ -59,11 +64,17 @@ Saranidhi ("The Treasure House of Breath") is a spiritual life-guidance app enab
 - As a user, I can ask a critical question and get an instant tactical prediction
 - As a user, the app validates my breath state is fresh before calculating (30-min gate)
 - As a user, I hold a 3-second intention anchor before the calculation runs
-- As a user, I see a clear tiered result (Strong Yes / Favorable / Caution / Delay / Hard No)
+- As a user, I see a clear banded result (Siddha, Vardhana, Mandha, Stambhana, Sunya) with the doctrinal reasons that drove it
 - As a user, I see the diagnostic snapshot (breath, bird, hora, tattva) that drove the prediction
 - As a user, I can browse past queries chronologically and add outcome notes
-- As a user, Rahu Kaal + Dying state triggers a mandatory "Hard No" floor lockout
+- As a user, Rahu Kaal + Dying state triggers a mandatory floor lockout on the result
 - The Oracle is a dedicated 4th bottom-nav tab (`/prasanam`); history is co-located there
+
+### Aruḍam, Swara Clock and Chronobiology (v1.8.0 to v1.11.0; Adhikara/Padu on `main`)
+- As a user, I see an ambient "Aruḍam Now" card on Home with the verdict and its reasons
+- As a user, I see the expected swara on a 1-hour clock seeded by the weekday Udhaya rule
+- As a user, I see nostril stagnancy insights and thermal advice from my journal history
+- As a user, my bird's Adhikara or Padu day status adjusts the scoring (on `main`, ships in v2.0.0)
 
 ### Somatic Interventions (Sprint 35 — active correction)
 - As a user, when my breath flow is unaligned, I'm offered a guided intervention to shift it
@@ -71,6 +82,11 @@ Saranidhi ("The Treasure House of Breath") is a spiritual life-guidance app enab
 - As a user, I follow a guided, time-bound timer room (with an equal-ratio Sama Vritti pacer) during the intervention
 - As a user, after the session the app verifies my new nostril flow and records whether the shift succeeded
 - As a user, my intervention history is logged so I can see what works for me
+
+### Engagement (on `main` since #312, ships in v2.0.0)
+- As a user, I can pin or star journal entries and see pinned entries first
+- As a user, I see a celebration when my streak reaches 7, 30, 100 or 365 days
+- As a user, I can pick a breath preset to see its target rhythm (guidance only; my captured durations are never overwritten)
 
 ### What's New & Onboarding
 - As a user, after an app update I see a "What's New" screen summarizing this release's changes

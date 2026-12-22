@@ -2,6 +2,8 @@
 
 # Saranidhi — Production Deployment Guide
 
+> **Reviewed:** v1.13.0-web · Release flow aligned with `collaboration-guardrails.md` §6 on 2026-12-22.
+
 ## Architecture
 
 ```
@@ -114,9 +116,9 @@ feature branch → PR → main (staging) → smoke test PR → main → release 
 4. Owner reviews on preview URL + merges PR to `main`
 5. Vercel auto-deploys `main` to **staging** (preview only, not public production)
 6. Verify on staging
-7. When ready for release: `/release-start` → smoke test on staging
-8. Smoke test results committed via PR → merged to `main`
-9. `/release-complete` → PR from `main` → `prod`
+7. When ready for release: `/release-start` → `release/vX.Y.Z` branch and PR; the owner runs the smoke test on **that PR's Vercel preview** (staging deploys from `main`, so it does not show the release branch)
+8. Smoke results and fixes land on the same release branch; the owner merges the release PR to `main`
+9. `/release-finish` → PR from `main` → `prod`
 10. Owner merges release PR → Vercel deploys to **production**
 11. Owner creates GitHub Release (tag `vX.Y.Z-web`)
 
@@ -126,11 +128,11 @@ feature branch → PR → main (staging) → smoke test PR → main → release 
 
 ```
 Phase 1: /release-start
-  → Smoke test branch + PR (targeting main)
-  → User tests on staging, commits results
-  → User merges smoke test PR
+  → release/vX.Y.Z branch + PR (targeting main), pubspec bump, release dossier
+  → User runs the smoke test on the PR's Vercel preview
+  → Bugs are fixed on the same branch and re-verified; user merges the release PR
 
-Phase 2: /release-complete
+Phase 2: /release-finish
   → Kiro creates PR: main → prod (with release notes)
   → User merges → Vercel deploys production
   → User creates GitHub Release (tags the version)
@@ -140,9 +142,9 @@ Phase 2: /release-complete
 
 ### Promotion Checklist
 
-Before promoting to production (`/release-complete`):
+Before promoting to production (`/release-finish`):
 
-- [ ] Smoke test PR merged to `main` (all sections PASS)
+- [ ] Release PR merged to `main` with the smoke test all PASS (run on the PR preview)
 - [ ] CI pipeline passes (GitHub Actions: analyze, test, coverage, build)
 - [ ] No open blocker issues
 - [ ] Privacy policy accessible at `/privacy.html`

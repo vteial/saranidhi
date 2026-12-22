@@ -19,7 +19,9 @@ Options for the owner (the Operator does not rewrite history):
 2. If it is personal: `git rm` it, add the ignore rule, and decide whether to purge history (`git filter-repo` plus a force push needs the owner's explicit go-ahead, and forks or clones keep old copies).
 3. Either way, add a one-line rule to `AGENTS.md`: never commit exports.
 
-## Wave 1 — Stale docs refresh (docs fast-path, one PR)
+## Wave 1 — Stale docs refresh (DONE 2026-12-22 on branch `docs/wave1-stale-docs-refresh`)
+
+> Done: `.kiro/design.md`, `structure.md`, `product.md` refreshed against the code (schema v7, 15 modules, Practice Sync, integrated Aruḍam, Swara Clock, chronobiology, golden fixtures); `deployment.md` release flow aligned with guardrails §6 (`/release-finish`, smoke on the PR preview); `dev-setup.md`, `README.md`, `CONTRIBUTING.md` stamped; `SPRINT_TRACKER.md` current-state block replaced and its relative links repaired (they pointed at the pre-move location). The table below is the original plan.
 
 | File | Problem | Action |
 | :-- | :-- | :-- |
