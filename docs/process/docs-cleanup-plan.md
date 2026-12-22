@@ -1,0 +1,69 @@
+<!-- Canonical path: ~/dev-home/personal/saranidhi/docs/process/docs-cleanup-plan.md -->
+
+# Docs and Files Cleanup Plan
+
+> **Status:** PROPOSED 2026-12-22. Nothing here is executed. Each wave is its own PR and starts only
+> on the owner's go-ahead. **Last verified:** 2026-12-22 (against `main` at #324).
+> Rule for all waves: completed sprint dossiers, release dossiers, past specs and audit stamps are
+> frozen historical records and keep their original command names. Only forward-looking text is
+> edited.
+
+## Wave 0 — Owner decision, before anything else (privacy)
+
+| Finding | Evidence | Why it matters |
+| :-- | :-- | :-- |
+| A real app export is tracked in a **public** repo | `data/exports/saranidhi_backup_2026-07-15-1034.json` (22 KB; 1 profile, 46 journal entries, 4 preferences; app v1.2.1). Added in commits `2a4ee14`, `70d047f`. `gh repo view` reports `PUBLIC`. | The steering says user data never touches developer infrastructure, and the app's guarantee is privacy by architecture. A journal export may hold birth data, location and notes. |
+
+Options for the owner (the Operator does not rewrite history):
+1. Read the file. If it is test data you accept as public, record that and add `data/exports/*.json` to `.gitignore`.
+2. If it is personal: `git rm` it, add the ignore rule, and decide whether to purge history (`git filter-repo` plus a force push needs the owner's explicit go-ahead, and forks or clones keep old copies).
+3. Either way, add a one-line rule to `AGENTS.md`: never commit exports.
+
+## Wave 1 — Stale docs refresh (docs fast-path, one PR)
+
+| File | Problem | Action |
+| :-- | :-- | :-- |
+| `.kiro/design.md`, `.kiro/structure.md` | Stamped "as of v1.6.0" (last edited 2026-09-10); seven releases behind | Refresh from the code, or mark clearly as superseded by `docs/reference/architecture.md` |
+| `.kiro/product.md` | No stamp; last edited 2026-09-10 | Refresh or point to `docs/product/product-scope.md` |
+| `docs/deployment/deployment.md` (lines 119, 133, 143) | Uses the deprecated `/release-complete` in forward-looking steps | Change to `/release-finish`; add a `> Reviewed:` stamp |
+| `docs/process/dev-workflow.md`, `dev-setup.md` | `dev-setup.md` has no stamp and was last edited 2026-09-07 | Re-verify against `just setup-local`; stamp |
+| `README.md`, `CONTRIBUTING.md` | No freshness stamp; last edited 2026-10-03 | Re-read, stamp, link `RESUME.md` and `AGENTS.md` |
+| `SPRINT_TRACKER.md` overview note (the "Next (to schedule via `/plan`)" block, written at v1.12) | Lists Practice Sync Phase 1 and the Accuracy calibration as upcoming; both have shipped | Replace with a pointer to `RESUME.md` |
+| `docs/README.md` | Index lacks `RESUME.md` and the Operator checklists | Added in this PR (index rows only) |
+
+Not touched: `SPRINT_TRACKER.md` lines containing `/sprint-finish` inside completed sprint
+checklists, `PROCESS_MIGRATION.md`, `DECISION-JOURNAL.md`, `CHANGELOG.md`, `docs/process/sprints/**`,
+`docs/testing/releases/**`.
+
+## Wave 2 — Consolidate overlapping process docs (docs fast-path, one PR)
+
+Process text lives in several places: `AGENTS.md`, `.kiro/steering/collaboration-guardrails.md`,
+`AI_COLLABORATION_FRAMEWORK.md`, `ANTIGRAVITY_ONBOARDING.md`, `docs/process/dev-workflow.md`,
+`docs/process/doctrine-flows.md`, `docs/process/dx-commands.md`. Proposal:
+- Keep `AGENTS.md` (entry), steering (rules), and `dev-workflow.md` (protocol detail).
+- Reduce `AI_COLLABORATION_FRAMEWORK.md` to its unique narrative and lessons; link instead of restating the rules.
+- Decide whether `ANTIGRAVITY_ONBOARDING.md` and `CONTRIBUTING.md` stay at the root or move to `docs/process/`.
+- Owner decision needed on the move: it changes inbound links and the AGENTS.md convention for the Executor.
+
+## Wave 3 — Files and folders (owner decision per item)
+
+| Item | Observation | Proposal |
+| :-- | :-- | :-- |
+| `.kiro/reports/golden-fixture-gate-investigation.md` | One-off Workflows report. Cited as the source by `golden-fixture-gate-v2/requirements.md` | Keep (it is a cited source). Add it to the specs README as provenance |
+| `docs/research/accuracy-collection*/day-0N.md` | Collected calibration data, referenced by #309 | Keep. Mark as frozen data in `docs/research/README` |
+| `../saranidhi-bkp` (24 MB) | Sibling folder outside this repo; an older copy of the project | Owner decides: archive or move to Trash after confirming it holds nothing unique |
+| `../saranidhi-ide` | A separate Kiro IDE working copy used by agent-harness Workflows | Keep. Document it in `RESUME.md` if the owner still uses it |
+| `build/` (912 MB), `coverage/` | Ignored, regenerable | `flutter clean` when disk matters. No repo change |
+| `.DS_Store` files | Ignored | None |
+
+## Wave 4 — Needs its own Spec (sprint deliverable)
+
+- **Real `just validate-docs` script.** The recipe only echoes text today, yet the process docs
+  and `/validate-docs` treat it as a gate. A script should check internal links and anchors and
+  `> Reviewed:` stamps against the current prod tag. It touches tooling, so it takes the full gate.
+
+## Order of work
+
+Wave 0 first (owner reads one file), then Wave 1, then Wave 2, with Wave 3 per item as the owner
+decides. Wave 4 is planned through `/plan-start` when the owner wants it. v2.0.0 release work does
+not depend on any wave except Wave 1's stamps, which `/release-update` bumps anyway.

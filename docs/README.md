@@ -23,6 +23,9 @@ All project documentation, grouped by context. The AI team operating model lives
 | [dev-workflow.md](process/dev-workflow.md) | Sprint/release protocols (`/plan-start` · `/plan-done` · `/sprint-*` · `/spec-run` · `/release-*`), branching, CI gates, lessons/gotchas |
 | [doctrine-flows.md](process/doctrine-flows.md) | Saranidhi-only Knowledge Capture + CONF Resolution flows |
 | [dev-setup.md](process/dev-setup.md) | Local development environment setup |
+| [brief-template.md](process/brief-template.md) | Operator checklists: Spec pre-flight, handoff, PR review, common mistakes |
+| [docs-cleanup-plan.md](process/docs-cleanup-plan.md) | Proposed cleanup of outdated docs and files, by wave (owner-gated) |
+| [RESUME.md](../RESUME.md) | Where we are, path to the next release, open decisions; read first in a new chat |
 | [SPRINT_TRACKER.md](../SPRINT_TRACKER.md) | Completed + in-progress sprints, overview table, Definition of Done |
 | [BACKLOG.md](../BACKLOG.md) | Candidate/future work, epics, open decisions, ideas |
 | [project-valuation-report.md](process/project-valuation-report.md) | Time investment, sprint delivery, hours |
