@@ -50,6 +50,7 @@ Owner: **Eialarasu (@vteial)** for all sprints (solo, AI-assisted via Kiro).
 | — | Performance Pass — Startup & Animations (`performance-pass`) | *v2.0 release polish* | ✅ Done (PR #315) |
 | — | Localization Polish Sweep (`l10n-polish-sweep`) | *v2.0 polish* | ✅ Done (PR #317) |
 | — | User Guide Light Refresh (`user-guide-refresh`) | *v2.0 user-facing content* | ✅ Done (PR #319) |
+| — | Commit `pubspec.lock` and enforce it (`lockfile-commit`, `TSK-lockfile-01`) | *CI and deploy hardening* | 🟡 Spec authored (merge-first) |
 | 48+ | Native "Now" surface (next — owner-chosen), Accuracy Calibration, v2.0 polish, App Store | *see [backlog](BACKLOG.md)* | ⬜ |
 
 > **Current state (refreshed 2026-12-22):** **v1.13.0-web is live** (Sprint 47, Practice Sync
