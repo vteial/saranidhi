@@ -21,7 +21,7 @@ way. Production still serves the last good build.
 **Standing rule until the upgrade lands:** do not run `brew upgrade --cask flutter` on a machine
 you build Saranidhi on. Local, CI and Vercel must all use 3.47.5.
 
-## Plan A — Commit `pubspec.lock` (do first; small)
+## Plan A — Commit `pubspec.lock` (**DONE** — `lockfile-commit` / `TSK-lockfile-01`)
 
 Why: `publish_to: 'none'` makes this an application. Reproducible builds are the norm for apps, and
 this outage was a floating resolve. The lock only matches the SDK that produced it, so the lock and
