@@ -32,8 +32,27 @@
 
   <title>saranidhi</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    body { background-color: #faf8f5; margin: 0; }
+    @media (prefers-color-scheme: dark) {
+      body { background-color: #181614; }
+    }
+  </style>
 </head>
 <body>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('flutter.theme_brightness');
+        var mode = raw ? JSON.parse(raw) : 'system';
+        var isDark =
+          mode === 'dark' ||
+          ((mode === 'system' || !mode) &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.body.style.backgroundColor = isDark ? '#181614' : '#faf8f5';
+      } catch (_) {}
+    })();
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

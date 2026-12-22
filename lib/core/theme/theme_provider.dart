@@ -8,7 +8,7 @@ const _brightnessKey = 'theme_brightness';
 /// Combined theme state.
 class ThemeState {
   const ThemeState({
-    this.accent = ThemeAccent.defaultPurple,
+    this.accent = ThemeAccent.parchment,
     this.brightness = ThemeBrightness.system,
   });
 
@@ -33,12 +33,14 @@ class ThemeNotifier extends Notifier<ThemeState> {
     final accentName = prefs.getString(_accentKey);
     final brightnessName = prefs.getString(_brightnessKey);
 
+    // Legacy 'defaultPurple', null, or unknown values map to parchment without
+    // rewriting prefs on read.
     final accent = accentName != null
         ? ThemeAccent.values.firstWhere(
             (e) => e.name == accentName,
-            orElse: () => ThemeAccent.defaultPurple,
+            orElse: () => ThemeAccent.parchment,
           )
-        : ThemeAccent.defaultPurple;
+        : ThemeAccent.parchment;
 
     final brightness = brightnessName != null
         ? ThemeBrightness.values.firstWhere(

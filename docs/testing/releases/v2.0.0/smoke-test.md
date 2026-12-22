@@ -88,6 +88,15 @@
    - **Journal pin affordance:** star tooltip (`பின் அகற்று` / `பின் செய்`).
    - **In-app User Guide screen:** Prasanam Oracle section, updated navigation overview (Home, Journal, Oracle, Analytics), Practice Sync FAQ entry.
 
+### S9 — Parchment Theme (`TSK-theme-01`, MyHome MH-012 A)
+> Covers token-driven Parchment default palette, legacy accent migration, icon-only theme menu, and responsive EN/TA parity.
+1. [ ] **Fresh install = Parchment:** Clear site storage and open the app. Verify the default palette is Parchment (cream `#faf8f5` light / espresso `#181614` dark, terracotta primary `#bf5333`) with no purple/white flash on first paint.
+2. [ ] **Icon-only theme menu:** Verify the app bar shows a single icon-only theme brightness button (Light / Dark / System) before the Settings gear on both narrow (`360 px`) and wide (`1280 px`) screens, with the current mode checked. Settings no longer shows the brightness `SegmentedButton`.
+3. [ ] **Legacy accent migration:** Set `flutter.theme_accent` to `"defaultPurple"` in `localStorage` and reload → renders Parchment without rewriting the stored value.
+4. [ ] **Saved accent preserved:** Set `flutter.theme_accent` to `"emerald"` in `localStorage` and reload → renders Emerald as saved.
+5. [ ] **Tamil mode menu:** Switch language to Tamil and open the theme menu → all three labels render in pure Tamil with no English leakage.
+6. [ ] **Responsive check:** Spot-check light, dark, and System at `360 px` and `1280 px` (background, primary button, focused text field border, menu icon).
+
 ## Result
 
 - **Smoke:** ⬜ **Pending owner execution** on release PR preview against live Fly PocketBase.
@@ -103,6 +112,7 @@
 | S6 | Practice Sync: Auto-on-Open Fast-Follow & Cross-Device Round-Trip | ⬜ | |
 | S7 | Standing Regression Sweep (Full Surface) | ⬜ | |
 | S8 | Bilingual (EN/TA) Sweep (Pure Tamil Gate) | ⬜ | |
+| S9 | Parchment Theme (`TSK-theme-01`, MH-012 A) | ⬜ | |
 
 ## Known-Defect Handling & Release Doctrine
 

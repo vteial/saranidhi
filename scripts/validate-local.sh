@@ -10,6 +10,7 @@
 #   3. coverage >= COVERAGE_MIN     (ci-full.yml threshold)
 #   4. flutter build web            (compiles)
 #   5. validate_docs.py             (--selftest + docs gate, non-strict)
+#   6. check_tokens.py              (Parchment palette drift check, if linked)
 #
 # This is the Executor's gate: /spec-run runs it GREEN before the PR (v1.2.1
 # lesson — CI-only is not sufficient). Exit 0 only if all gates pass.
@@ -102,6 +103,19 @@ else
   bad "docs gate failed:"; sed 's/^/      /' "$docs_log" | tail -25
 fi
 rm -f "$docs_log"
+
+echo
+echo "Gate 6 — Parchment token drift check:"
+if [ -f _my_works/design/check_tokens.py ]; then
+  if out="$(python3 _my_works/design/check_tokens.py lib/core/theme/parchment_tokens.dart 2>&1)"; then
+    ok "$out"
+  else
+    bad "parchment token drift check failed:"
+    printf '%s\n' "$out" | sed 's/^/      /'
+  fi
+else
+  echo "  PARCHMENT CHECK SKIPPED"
+fi
 
 echo
 [ "$fail" -eq 0 ] && { echo "✔ all gates green — safe to open the PR"; exit 0; } || { echo "✖ $fail gate(s) failed — fix before the PR (CI-only is NOT sufficient)"; exit 1; }

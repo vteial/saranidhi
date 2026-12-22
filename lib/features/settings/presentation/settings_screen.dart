@@ -38,31 +38,6 @@ class SettingsScreen extends ConsumerWidget {
         const ProfileCard(),
         const Divider(height: 32),
 
-        // Theme Brightness (Light/Dark/System)
-        Text(l10n.appearance, style: theme.textTheme.titleSmall),
-        const SizedBox(height: 12),
-        SegmentedButton<ThemeBrightness>(
-          segments: [
-            ButtonSegment<ThemeBrightness>(
-              value: ThemeBrightness.light,
-              label: Text(l10n.light),
-            ),
-            ButtonSegment<ThemeBrightness>(
-              value: ThemeBrightness.dark,
-              label: Text(l10n.dark),
-            ),
-            ButtonSegment<ThemeBrightness>(
-              value: ThemeBrightness.system,
-              label: Text(l10n.system),
-            ),
-          ],
-          selected: {themeState.brightness},
-          onSelectionChanged: (selected) {
-            ref.read(themeProvider.notifier).setBrightness(selected.first);
-          },
-        ),
-        const SizedBox(height: 16),
-
         // Theme Accent Color
         Text(l10n.colorAccent, style: theme.textTheme.titleSmall),
         const SizedBox(height: 8),
@@ -188,7 +163,7 @@ class SettingsScreen extends ConsumerWidget {
 
   String _localizedAccentName(ThemeAccent accent, AppLocalizations l10n) =>
       switch (accent) {
-        ThemeAccent.defaultPurple => l10n.accentDefault,
+        ThemeAccent.parchment => l10n.accentDefault,
         ThemeAccent.emerald => l10n.accentEmerald,
         ThemeAccent.gold => l10n.accentGold,
         ThemeAccent.purple => l10n.accentPurple,
