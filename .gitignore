@@ -115,3 +115,7 @@ _my_works
 
 # KiroCrew CLI live tool state (per-machine, regenerated — never source)
 .kiro/settings/
+
+# User data exports are never committed (privacy: data stays on the owner device)
+data/exports/*
+!data/exports/.gitkeep

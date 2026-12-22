@@ -113,7 +113,7 @@ placeholder that only prints guidance; the scripted gate is a pending Spec).
 - Local-first and zero-backend: user data stays on-device or in the user's own cloud. Sync goes
   only to the user's own self-hosted PocketBase, opt-in, default OFF.
 - Calculations are pure Dart with no network dependency.
-- Never commit generated files (`*.g.dart`, `*.freezed.dart`), `.env`, secrets or user data.
+- Never commit generated files (`*.g.dart`, `*.freezed.dart`), `.env`, secrets or user data. App exports and backups (`data/exports/*`, `saranidhi_backup_*.json`) are gitignored; this repo is public.
 - Never loosen a lint rule or lower a gate to go green. `very_good_analysis`, zero issues.
 - The per-yama bird-state sequence tables stay byte-unchanged until CONF-PP-007 is ruled.
 - The branch selected at session start may not be `main`; if so, commit and push to it.
