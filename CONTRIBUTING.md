@@ -14,10 +14,12 @@ See [docs/process/dev-setup.md](docs/process/dev-setup.md) for full environment 
 ```bash
 git clone https://github.com/vteial/saranidhi.git
 cd saranidhi
-flutter pub get
-dart run build_runner build --delete-conflicting-outputs
-flutter run
+just setup-local      # flutter pub get + build_runner codegen, then env-doctor
+just start-local      # Flutter web dev server
+just validate-local   # analyze --fatal-infos + test (coverage 19%) + build web
 ```
+Flutter is pinned to **3.47.5** and `pubspec.lock` is committed; see `docs/process/dev-setup.md`.
+Without `just`, the underlying commands are in `scripts/` and the `justfile`.
 
 ---
 
@@ -25,15 +27,18 @@ flutter run
 
 | Type | Pattern | Example |
 |------|---------|---------|
-| Sprint feature | `feature/sprintX-topic` | `feature/sprint20-ui-polish` |
-| Bug fix | `fix/sprintX-topic` | `fix/sprint14-overflow` |
-| Documentation | `docs/topic` | `docs/sprint19-update` |
-| Test coverage | `test/topic` | `test/widget-coverage` |
+| Spec build (gets a Vercel preview) | `sprint/<spec-id>` | `sprint/lockfile-commit` |
+| Bug fix or CI fix (preview) | `fix/<topic>` | `fix/ci-pin-flutter` |
+| Release (preview) | `release/vX.Y.Z` | `release/v2.0.0` |
+| Documentation (no deploy) | `docs/<topic>` | `docs/wave1-stale-docs-refresh` |
+| Planning (no deploy) | `plan/<topic>` | `plan/v2-scope` |
 
 **Rules:**
 - Always branch from `main`
 - Never push directly to `main` or `prod`
-- One PR per sprint (or logical unit of work)
+- One PR per unit of work; fixes found in review go on the same PR
+- Open every PR against `main`; do not stack PRs on each other's branches
+- The owner is the sole merge and tag authority; contributors and agents open PRs only
 
 ---
 
@@ -111,7 +116,10 @@ Key principles:
 
 This project uses [Kiro](https://kiro.dev) for AI-assisted development:
 
-- **`.kiro/steering/saranidhi-spec.md`** — Auto-loaded rules for every session
+- **`AGENTS.md`** — Entry point: roles, process, standing Definition-of-Done criteria
+- **`RESUME.md`** — Where the project stands; read first when returning after a break
+- **`.kiro/steering/`** — Auto-loaded rules (`collaboration-guardrails.md`, `executor-antigravity.md`, `saranidhi-spec.md`, `test-authoring.md`)
+- **`.kiro/specs/<id>/`** — Kiro Specs: the contract for each unit of work
 - **`.kiro/product.md`** — Product requirements
 - **`.kiro/design.md`** — Technical design
 - **`.kiro/structure.md`** — File structure map

@@ -37,7 +37,9 @@ Not touched: `SPRINT_TRACKER.md` lines containing `/sprint-finish` inside comple
 checklists, `PROCESS_MIGRATION.md`, `DECISION-JOURNAL.md`, `CHANGELOG.md`, `docs/process/sprints/**`,
 `docs/testing/releases/**`.
 
-## Wave 2 — Consolidate overlapping process docs (docs fast-path, one PR)
+## Wave 2 — Consolidate overlapping process docs (DONE 2026-12-22 on branch `docs/wave2-process-doc-consolidation`)
+
+> Done: `AI_COLLABORATION_FRAMEWORK.md` slimmed from 471 to about 250 lines (obsolete persona seats, dedicated windows, Feature Brief template and the old feature lifecycle removed; Flows 1 and 2 left to `doctrine-flows.md`; repo family, release and CI-gate narrative, learnings and an updated doc map kept). The file stays at the root, so its 8 inbound links still resolve. `CONTRIBUTING.md` branch table, quick start and Kiro section aligned with the current conventions. `dev-workflow.md` gained the toolchain lesson. **Decision (default, no moves):** `ANTIGRAVITY_ONBOARDING.md` and `CONTRIBUTING.md` stay at the root, because the first is a unique environment checklist linked from steering and `AGENTS.md`, and the second is the public-repo convention. **Left for a later wave:** `docs/testing/qa-verify-agent-prompt.md` still describes the older seat model (Developer Agent = Kiro Web). The original plan follows.
 
 Process text lives in several places: `AGENTS.md`, `.kiro/steering/collaboration-guardrails.md`,
 `AI_COLLABORATION_FRAMEWORK.md`, `ANTIGRAVITY_ONBOARDING.md`, `docs/process/dev-workflow.md`,
