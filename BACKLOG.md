@@ -439,6 +439,7 @@ macro-seal — for the citation fix + optional framing) · `nostril_pattern.dart
 
 | Priority | Status | Item |
 |----------|--------|------|
+| 🔴 | ⬜ | **`TSK-theme-01` Parchment theme** (MyHome MH-012 A; Brief tier; ships in v2.0.0): ColorScheme from `parchment.tokens.json` roles, "Default" accent becomes Parchment (saved Emerald/Gold/Purple kept), icon theme menu, `check_tokens.py` in `validate-local`, smoke rows. No new Tamil. |
 | 🔴 | ⬜ | End-to-end feature integration testing (all layers together) |
 | 🟡 | ✅ #315 | Performance optimization (startup time, animation smoothness) (`performance-pass`) |
 | 🔴 | ✅ #322 | Comprehensive smoke test plan for v2.0.0 (all features) (`smoke-plan-v2.0.0`; owner run pending) |
@@ -468,6 +469,7 @@ macro-seal — for the citation fix + optional framing) · `nostril_pattern.dart
 
 | Priority | Status | Item |
 |----------|--------|------|
+| 🟡 | ⬜ | **`TSK-private-01` private deploy on the iMac** (MyHome MH-012 B; Spec tier): Caddy 9820, PocketBase 9826 (starts empty), `svc:saranidhi`, nightly backup + iCloud copy, production guard hook, `deploy` / `deploy-status` / `deploy-logs` with machine-role guard and `app.prev` rollback. |
 | 🟢 | ⬜ | **Google Drive sync** (web + Android) — deferred to v1.1+ (architecture stub exists). |
 | 🟢 | ⬜ | **Ayanamsa variants** (Raman, KP, Vakya) — deferred to v2.0 (Lahiri sufficient for ~99%). |
 | 🟢 | ⬜ | **Derive nakshatra from DOB + Time** — deferred to v2.0. |

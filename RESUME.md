@@ -19,9 +19,9 @@
 - **`main`** is at PR #338 (2026-12-22). The last feature code merges were the v2.0 polish batch
   (#312 to #322, 2026-10-27). On 2026-12-22 only process, docs and CI tooling changed (#325 to #339).
 - **Next milestone: `v2.0.0`.** No release branch exists yet and `pubspec` is not bumped.
-- **Paused, then resumed 2026-12-22.** The last commit before the gap is 2026-12-03. On
-  2026-12-09 the owner excluded Saranidhi from the Parchment theme and private-deploy rollout
-  (owner decision).
+- **Paused, then resumed 2026-12-22.** The last commit before the gap is 2026-12-03. The owner lifted
+  the build pause on 2026-12-22 (owner decision). The 2026-12-09 exclusion from the Parchment theme and
+  private deploy was reversed the same day for MyHome MH-012 (owner decision).
 
 ## What shipped since v1.13.0-web (all on `main`, none released)
 
@@ -58,6 +58,7 @@
 
 | Unit | Tier | Status |
 | :-- | :-- | :-- |
+| `TSK-theme-01` Parchment theme (MH-012 A): default palette from tokens, "Default" accent becomes Parchment, icon theme menu, drift gate, smoke-plan rows | Brief | ⬜ brief to write |
 | End-to-end feature-integration testing (all layers together) | to route (Spec if it adds integration tests that gate CI; Brief otherwise) | ⬜ not started |
 | `/release-start` v2.0.0: pubspec bump, release dossier (notes, docs-audit, qa-verify prompt) | release | ⬜ |
 | Owner smoke run on the release PR preview | owner | ⬜ |
@@ -98,6 +99,19 @@ Unshipped `[Unreleased]` CHANGELOG entries go into the v2.0.0 notes.
   4. **Adopted:** sprints retired; the release is the container (plan table below).
   5. **Adopted:** release freeze for all PRs (docs included) from `/release-start` until the tag.
 - **Release freeze:** off (no release PR open).
+- **MyHome MH-012 (home-lab theme and private deploy), owner decisions 2026-12-22:**
+  - Adopt both the Parchment theme and the private deploy (reverses the 2026-12-09 exclusion).
+  - Theme (`TSK-theme-01`, Brief tier) ships **inside v2.0.0**. A saved "Default" accent becomes
+    Parchment; saved Emerald, Gold and Purple stay. Parchment takes the existing "Default" label, so
+    no new Tamil. Stone, Forest and Ink are not offered (each would need new Tamil).
+  - Private deploy (`TSK-private-01`, Spec tier): `~/prod-home/saranidhi`, `local.saranidhi`, Caddy on
+    127.0.0.1:9820, PocketBase on 9826, Tailscale Service `svc:saranidhi`. The private PocketBase
+    **starts empty**; **nightly backup with an iCloud copy** and a staleness check; a **production
+    guard hook** (absolute `--hooksDir`, confirmed by a FATAL run). No OAuth redirect is needed
+    (email and password sign-in). Vercel and Fly stay unchanged. The owner runs every `tailscale`
+    and `launchctl` command.
+  - Repo hygiene (MH-012 C): GitHub settings are the owner's to change.
+  - After the deploy: a note to the home-hub chat for Saranidhi's card (MH-012 D).
 - **`validate-docs` is a scripted gate** (`scripts/validate_docs.py` + `scripts/validate-docs.config.json`):
   checks relative links, anchors, freshness stamps and deprecated command names; wired into
   `just validate-docs`, `scripts/validate-local.sh` and `.github/workflows/docs-check.yml` (`TSK-docsgate-01`).
